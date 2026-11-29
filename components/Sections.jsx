@@ -381,7 +381,7 @@ export function Testimonials({ locale, h, settings }) {
         </Marquee>
       ) : null}
       <div className="wrap">
-        <p className="tcm-note">{h.testi.note}</p>
+        {items.length ? <p className="tcm-note">{h.testi.note}</p> : null}
       </div>
     </section>
   );
