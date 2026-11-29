@@ -1585,3 +1585,25 @@ html, body { overflow-x: clip; }
   .yt-frame { margin-inline: -4px; }
   .bmi-gauge { width: 70%; }
 }
+
+/* Biography page */
+.bio-wrap { display: grid; gap: 22px; }
+.bio-card { padding: 34px; border-radius: 28px; background: var(--glass, rgba(255,255,255,.75)); border: 1px solid var(--glass-border, var(--line)); box-shadow: var(--glass-shadow, 0 16px 40px rgba(45,106,96,.06)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.bio-card > .h2 { margin-bottom: 14px; }
+.bio-areas { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.bio-areas li { position: relative; padding-left: 22px; line-height: 1.65; color: var(--body, var(--ink)); }
+.bio-areas li::before { content: ''; position: absolute; left: 4px; top: .7em; width: 8px; height: 8px; border-radius: 50%; background: var(--gold, #69D1C7); }
+.bio-tl { list-style: none; margin: 6px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+.bio-tl li { position: relative; display: grid; gap: 4px; }
+.bio-tl li::before { content: ''; position: absolute; left: -30px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); }
+.bio-tl li:first-child::before { background: var(--gold, #69D1C7); border-color: var(--navy); }
+.bio-tl-when { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--gold-text, #1E8076); }
+.bio-tl strong { color: var(--navy); font-size: 16.5px; line-height: 1.45; }
+.bio-tl p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.bio-pubs { display: grid; gap: 10px; margin-top: 12px; }
+.bio-pubs details { border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.6); }
+.bio-pubs summary { cursor: pointer; padding: 16px 18px; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; gap: 12px; list-style: none; }
+.bio-pubs summary::-webkit-details-marker { display: none; }
+.bio-pubs summary span { flex: none; min-width: 28px; height: 24px; padding: 0 8px; border-radius: 12px; display: grid; place-items: center; font-size: 12.5px; background: rgba(105,209,199,.18); color: var(--gold-text, #1E8076); }
+.bio-pubs ol { margin: 0; padding: 0 22px 18px 40px; display: grid; gap: 8px; font-size: 14px; line-height: 1.6; color: var(--body, var(--ink)); }
+@media (max-width: 640px) { .bio-card { padding: 22px; border-radius: 22px; } .bio-pubs ol { padding: 0 14px 14px 32px; font-size: 13.5px; } }

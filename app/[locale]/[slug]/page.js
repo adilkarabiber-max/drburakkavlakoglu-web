@@ -5,6 +5,7 @@ import { WhyUs, Quality, ContactV, formProps, VideoSection } from '@/components/
 import { isLocale, getDict, LOCALES, CATEGORY_KEYS } from '@/lib/i18n';
 import { getHome, PAGE_SLUGS, pageKeyFromSlug, residenceOptions } from '@/lib/home-content';
 import { getBio } from '@/lib/bio';
+import { PUBLICATIONS } from '@/lib/publications';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
 import TreatmentPage from '@/components/TreatmentPage';
@@ -191,20 +192,39 @@ export default async function SlugPage({ params, searchParams }) {
       </section>
       <WhyUs locale={locale} h={h} />
       <section className="sec">
-        <div className="wrap prose-page stack-lg">
-          <h2 className="h2">{bio.areasH}</h2>
-          <ul className="bio-list">{bio.areas.map((x) => <li key={x}>{x}</li>)}</ul>
-          <h2 className="h2">{bio.careerH}</h2>
-          <div>
-            {bio.jobs.map((j) => (
-              <div key={j.title} className="bio-job">
-                <strong>{j.title}</strong>
-                <span>{j.when}</span>
-              </div>
-            ))}
+        <div className="wrap bio-wrap">
+          <div className="bio-card">
+            <h2 className="h2">{bio.areasH}</h2>
+            <ul className="bio-areas">{bio.areas.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
-          <h2 className="h2">{bio.adminH}</h2>
-          <ul className="bio-list">{bio.admin.map((x) => <li key={x}>{x}</li>)}</ul>
+          <div className="bio-card">
+            <h2 className="h2">{bio.careerH}</h2>
+            <ol className="bio-tl">
+              {bio.jobs.map((j) => (
+                <li key={j.title}>
+                  <span className="bio-tl-when">{j.when}</span>
+                  <strong>{j.title}</strong>
+                  {j.detail ? <p>{j.detail}</p> : null}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="bio-card">
+            <h2 className="h2">{bio.adminH}</h2>
+            <ul className="bio-areas">{bio.admin.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+          <div className="bio-card">
+            <h2 className="h2">{bio.pubH}</h2>
+            <p className="lead">{bio.pubS}</p>
+            <div className="bio-pubs">
+              {PUBLICATIONS.map((g, i) => (
+                <details key={g.key} open={i === 0}>
+                  <summary>{g[locale] || g.en} <span>{g.items.length}</span></summary>
+                  <ol>{g.items.map((x) => <li key={x}>{x}</li>)}</ol>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
       <Quality h={h} />
