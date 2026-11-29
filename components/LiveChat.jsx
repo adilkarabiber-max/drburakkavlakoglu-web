@@ -42,7 +42,7 @@ const T = {
     hi: 'Hello 👋 How can we help? Choose a topic:', other: 'Something else',
     ask: 'Happy to help! Leave your details and our team will get back to you.',
     name: 'Your name', phone: 'Phone / WhatsApp', msg: 'Your message', send: 'Send',
-    consent: 'I consent to Prof. Dr. Burak Kavlakoğlu's team processing my details (including health data if needed) to handle my enquiry (Art. 9 GDPR).',
+    consent: 'I consent to Prof. Dr. Burak Kavlakoğlu’s team processing my details (including health data if needed) to handle my enquiry (Art. 9 GDPR).',
     thanks: 'Thank you! Your message has reached us. Our team will get back to you as soon as possible.',
     wa: 'Continue on WhatsApp', reply: 'Write a message…', err: 'Could not send. Please try again.',
     need: 'Please enter your name, phone number and tick the consent box.', topic: 'Topic', team: 'Patient team', newchat: 'New conversation',
