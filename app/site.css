@@ -1497,3 +1497,20 @@ html, body { overflow-x: clip; }
 .bio-job { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .bio-job strong { color: var(--ink); }
 .bio-job span { color: var(--muted); font-size: 14px; }
+
+/* YouTube videos (click to load) */
+.ytl { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0b1f1b; box-shadow: 0 10px 30px rgba(31, 76, 68, .12); }
+.ytl--short { aspect-ratio: 9 / 16; }
+.ytl iframe, .ytl-btn { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ytl-btn { padding: 0; cursor: pointer; background: none; }
+.ytl-btn img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.ytl-btn:hover img { transform: scale(1.04); }
+.ytl-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(45, 106, 96, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .5); }
+.yt-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.yt-grid figcaption, .yt-row figcaption { margin-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--ink, #14231f); }
+.yt-row { list-style: none; margin: 0; padding: 4px 2px 12px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.yt-row > li { flex: 0 0 auto; scroll-snap-align: start; width: 200px; }
+.yt-row > li.wide { width: 340px; }
+.yt-h3 { font-size: 18px; font-weight: 700; margin: 8px 0 0; }
+.yt-more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+@media (max-width: 640px) { .yt-row > li { width: 160px; } .yt-row > li.wide { width: 280px; } }

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import InquiryForm from '@/components/InquiryForm';
 import Icon from '@/components/Icon';
-import { WhyUs, Quality, ContactV, formProps } from '@/components/Sections';
+import { WhyUs, Quality, ContactV, formProps, VideoSection } from '@/components/Sections';
 import { isLocale, getDict, LOCALES, CATEGORY_KEYS } from '@/lib/i18n';
 import { getHome, PAGE_SLUGS, pageKeyFromSlug, residenceOptions } from '@/lib/home-content';
 import { getBio } from '@/lib/bio';
@@ -208,6 +208,7 @@ export default async function SlugPage({ params, searchParams }) {
         </div>
       </section>
       <Quality h={h} />
+      <VideoSection locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
     </>
   );

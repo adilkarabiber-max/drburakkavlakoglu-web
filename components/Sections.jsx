@@ -1,5 +1,7 @@
 // Homepage sections (server components). Order follows the Rememore IA.
 import Link from 'next/link';
+import YouTubeLite from '@/components/YouTubeLite';
+import { MEDIA_VIDEOS, PATIENT_VIDEOS, VIDEO_TEXT, CHANNEL_URL } from '@/lib/videos';
 import { treatmentHref } from '@/lib/treatments';
 import Icon from '@/components/Icon';
 import Marquee from '@/components/Marquee';
@@ -269,13 +271,49 @@ export function Journey({ locale, d, h }) {
   );
 }
 
+/* Videos from the doctor's YouTube channel (TV, conferences, information) */
+export function VideoSection({ locale }) {
+  const vt = VIDEO_TEXT[locale] || VIDEO_TEXT.en;
+  const wide = MEDIA_VIDEOS.filter((v) => !v.short);
+  const shorts = MEDIA_VIDEOS.filter((v) => v.short);
+  return (
+    <section className="sec" id="videos">
+      <div className="wrap stack-xl">
+        <SecHead eyebrow={vt.eyebrow} title={vt.h} text={vt.s}>
+          <a className="btn btn--ghost yt-more" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">{vt.channel} →</a>
+        </SecHead>
+        <ul className="yt-grid">
+          {wide.map((v) => (
+            <li key={v.id}>
+              <figure style={{ margin: 0 }}>
+                <YouTubeLite id={v.id} title={v.t[locale] || v.t.en} playLabel={vt.play} />
+                <figcaption>{v.t[locale] || v.t.en}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        {shorts.length ? (
+          <ul className="yt-row">
+            {shorts.map((v) => (
+              <li key={v.id}>
+                <YouTubeLite id={v.id} short title={v.t[locale] || v.t.en} playLabel={vt.play} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 /* Scrolling customer reviews (real reviews, stored in site_settings.testimonials) */
 const T_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z';
 export function Testimonials({ locale, h, settings }) {
   const manual = (settings?.testimonials?.items || []).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale)));
   const items = [...(settings?.google_reviews?.items || []), ...manual];
   const videos = (settings?.patient_videos?.items || []).filter((v) => v?.url && (v.locales || []).includes(locale));
-  if (!items.length && !videos.length) return null;
+  const vt = VIDEO_TEXT[locale] || VIDEO_TEXT.en;
+  if (!items.length && !videos.length && !PATIENT_VIDEOS.length) return null;
   const tp = settings?.reviews?.trustpilot_url;
   const g = settings?.google_reviews?.url || settings?.reviews?.google_url;
   const fmt = (v) => {
@@ -323,6 +361,18 @@ export function Testimonials({ locale, h, settings }) {
           <ReviewChips settings={settings} t={h.reviews} className="reviews reviews--light" />
         </SecHead>
         {videos.length ? <PatientVideos items={videos} label={h.testi.video} title={h.testi.videos} /> : null}
+        {PATIENT_VIDEOS.length ? (
+          <div>
+            <h3 className="yt-h3">{vt.patients}</h3>
+            <ul className="yt-row">
+              {PATIENT_VIDEOS.map((v, i) => (
+                <li key={v.id} className={v.short ? '' : 'wide'}>
+                  <YouTubeLite id={v.id} short={v.short} title={`${vt.patients} ${i + 1}`} playLabel={vt.play} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
       {items.length ? (
         <Marquee>

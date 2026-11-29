@@ -3,7 +3,7 @@ import { isLocale, getDict, LOCALES } from '@/lib/i18n';
 import { getHome, residenceOptions } from '@/lib/home-content';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
-import { formProps, Hero, Treatments, WhyUs, Journey, Testimonials, Stats, Quality, ContactV, BeforeAfter, BlogTeaser } from '@/components/Sections';
+import { formProps, Hero, Treatments, WhyUs, Journey, Testimonials, Stats, Quality, ContactV, BeforeAfter, BlogTeaser, VideoSection } from '@/components/Sections';
 import { listCases } from '@/lib/before-after';
 import { listPosts } from '@/lib/blog';
 
@@ -40,6 +40,7 @@ export default async function Home({ params }) {
       <WhyUs locale={locale} h={h} />
       <Journey locale={locale} d={d} h={h} />
       <Testimonials locale={locale} h={h} settings={settings} />
+      <VideoSection locale={locale} />
       <Stats locale={locale} h={h} settings={settings} />
       <Quality h={h} />
       <BeforeAfter locale={locale} d={d} cases={cases} />
