@@ -1520,3 +1520,27 @@ html, body { overflow-x: clip; }
 .yt-row--one > li.is-short figcaption { font-size: 13px; font-weight: 500; }
 .yt-more svg { flex: 0 0 auto; }
 @media (max-width: 640px) { .yt-row--one > li.is-wide { width: 82vw; } .yt-row--one > li.is-short { width: 26vw; } }
+
+/* Video frame (glass card with YouTube header), captions on the video, row arrows */
+.yt-frame { background: rgba(255, 255, 255, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .9); border-radius: 26px; box-shadow: 0 18px 50px rgba(31, 76, 68, .09); padding: 18px 18px 8px; }
+.yt-frame-head { display: inline-flex; align-items: center; gap: 10px; padding: 4px 6px 14px; color: var(--ink, #14231f); text-decoration: none; }
+.yt-frame-head strong { font-size: 17px; }
+.yt-frame-head span { font-size: 14px; color: var(--muted); }
+.yt-frame-head:hover strong { color: #cc0000; }
+.yt-row--one > li.is-wide { width: 400px; }
+.yt-row--one > li.is-short { width: 127px; }
+.ytl-logo { position: absolute; top: 12px; left: 12px; line-height: 0; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .3)); }
+.ytl--short .ytl-logo svg { width: 24px; height: 17px; }
+.ytl-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 12px; text-align: left; color: #fff; font-size: 14.5px; font-weight: 600; line-height: 1.35; background: linear-gradient(180deg, transparent, rgba(8, 24, 21, .82)); }
+.ytl--short .ytl-cap { font-size: 12.5px; padding: 30px 10px 10px; }
+.vrow { position: relative; }
+.vrow-arrow { position: absolute; top: calc(50% - 30px); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .9); color: var(--navy, #2D6A60); box-shadow: 0 8px 22px rgba(31, 76, 68, .18); cursor: pointer; z-index: 2; }
+.vrow-arrow[hidden] { display: none; }
+.vrow-arrow--prev { left: -6px; }
+.vrow-arrow--next { right: -6px; }
+@media (max-width: 640px) {
+  .yt-frame { padding: 14px 12px 6px; border-radius: 22px; }
+  .yt-row--one > li.is-wide { width: 78vw; }
+  .yt-row--one > li.is-short { width: 24.6vw; }
+  .vrow-arrow { width: 40px; height: 40px; }
+}
