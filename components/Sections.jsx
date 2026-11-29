@@ -125,7 +125,7 @@ export function Hero({ d, h, fp, settings }) {
             <h1 className="hero-h1">
               {h.h1.pre} <strong>{h.h1.em}</strong>{h.h1.post ? ` ${h.h1.post}` : ''}
             </h1>
-            <p className="hero-sub">{h.heroSub}</p>
+            {h.heroSub ? <p className="hero-sub">{h.heroSub}</p> : null}
           </div>
           <ReviewChips settings={settings} t={h.reviews} className="reviews reviews--hero" />
         </div>
@@ -688,7 +688,7 @@ export function WhyUs({ locale, h }) {
   const hrefs = [pageHref(locale, 'about'), `/${locale}#journey`, `/${locale}#quality`];
   return (
     <section className="sec sec--soft" id="why">
-      <div className="wrap whyus whyus--solo">
+      <div className="wrap"><div className="whyus whyus--solo">
         <div className="whyus-copy">
           <h2 className="h2">{h.why.h}</h2>
           <p className="lead">{h.about.p}</p>
@@ -707,7 +707,7 @@ export function WhyUs({ locale, h }) {
             ))}
           </ul>
         </div>
-      </div>
+      </div></div>
     </section>
   );
 }
