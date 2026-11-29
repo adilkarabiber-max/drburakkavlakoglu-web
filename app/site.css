@@ -1617,3 +1617,11 @@ html, body { overflow-x: clip; }
 .bio-pubs ol { margin: 0; padding: 0 22px 18px 40px; display: grid; gap: 8px; font-size: 14px; line-height: 1.6; color: var(--body, var(--ink)); }
 @media (max-width: 640px) { .bio-card { padding: 22px; border-radius: 22px; } .bio-pubs ol { padding: 0 14px 14px 32px; font-size: 13.5px; } }
 .bmi-in > * { animation: none !important; }
+
+/* Mobile: one video fills the row width */
+@media (max-width: 640px) {
+  .yt-row--one { gap: 12px; padding-left: 0; padding-right: 0; scroll-snap-type: x mandatory; }
+  .yt-row--one > li.is-wide { width: 100%; flex: 0 0 100%; scroll-snap-align: center; }
+  .vrow-arrow--prev { left: 6px; }
+  .vrow-arrow--next { right: 6px; }
+}
