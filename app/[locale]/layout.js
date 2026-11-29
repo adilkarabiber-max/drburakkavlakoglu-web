@@ -220,7 +220,7 @@ export default async function SiteLayout({ children, params }) {
           <div className="wrap">
             <div className="ftr-top">
               <div className="stack">
-                <Logo height={64} className="logo--ftr" />
+                <Link href={`/${locale}`} aria-label="Prof. Dr. Burak Kavlakoğlu"><Logo height={64} className="logo--ftr" /></Link>
                 <div className="stack-sm">
                   <span className="ftr-label">{h.footer.social}</span>
                   <div className="social">
