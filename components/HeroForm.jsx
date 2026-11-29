@@ -3,7 +3,7 @@
 import { attribution } from '@/components/SiteEvents';
 
 import { useEffect, useState } from 'react';
-import { bmiValue } from '@/lib/bmi';
+import { bmiValue, BMI } from '@/lib/bmi';
 import Link from 'next/link';
 import Flag from '@/components/Flag';
 import Icon from '@/components/Icon';
@@ -16,7 +16,7 @@ import { useCountries, useWhatsApp } from '@/components/SiteConfig';
 
 const WA_TXT = { de: 'Oder direkt per WhatsApp schreiben', tr: "Ya da WhatsApp'tan yazın", en: 'Or message us on WhatsApp', es: 'O escríbanos por WhatsApp' };
 
-export default function HeroForm({ locale, t, errors, done, countries, treatmentNames, inquiryHref, residence: residenceAll = [], idp = 'hf', variant = 'card', initialCategory = '', procOptions = null, initialProc = '', bmiL = null, withFiles = false }) {
+export default function HeroForm({ locale, t, errors, done, countries, treatmentNames, inquiryHref, residence: residenceAll = [], idp = 'hf', variant = 'card', initialCategory = '', procOptions = null, initialProc = '', bmiL: bmiProp = null, withFiles = false, listenBmi = false }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const enabledCc = useCountries();
@@ -30,14 +30,16 @@ export default function HeroForm({ locale, t, errors, done, countries, treatment
   const [files, setFiles] = useState([]);
   const [hCm, setHCm] = useState('');
   const [wKg, setWKg] = useState('');
+  // Height / weight (optional) for obesity surgery: on bariatric pages or when that topic is chosen
+  const bmiL = bmiProp || (category === 'bariatric' ? BMI[locale] || BMI.tr : null);
   const bmi = bmiL ? bmiValue(hCm, wKg) : 0;
 
   useEffect(() => {
-    if (!bmiL) return undefined;
-    const on = (e) => { setHCm(String(e.detail.h)); setWKg(String(e.detail.w)); };
+    if (!bmiProp && !listenBmi) return undefined;
+    const on = (e) => { setHCm(String(e.detail.h)); setWKg(String(e.detail.w)); if (!procOptions) setCategory((c) => c || 'bariatric'); };
     window.addEventListener('esv-bmi', on);
     return () => window.removeEventListener('esv-bmi', on);
-  }, [bmiL]);
+  }, [bmiProp, listenBmi, procOptions]);
   const [residenceCountry, setResidenceCountry] = useState('');
   const [consent, setConsent] = useState(false);
   const [marketing, setMarketing] = useState(false);

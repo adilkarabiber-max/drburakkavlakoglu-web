@@ -129,8 +129,8 @@ export function Hero({ d, h, fp, settings }) {
           </div>
           <ReviewChips settings={settings} t={h.reviews} className="reviews reviews--hero" />
         </div>
-        <div className="hero-form">
-          <HeroForm {...fp} idp="hf" variant="hero" />
+        <div className="hero-form" id="form">
+          <HeroForm {...fp} idp="hf" variant="hero" listenBmi />
         </div>
       </div>
     </section>
