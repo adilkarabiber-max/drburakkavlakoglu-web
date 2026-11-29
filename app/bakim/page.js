@@ -24,19 +24,19 @@ export default async function Maintenance({ searchParams }) {
   return (
     <main className="mt">
       <style>{`
-        .mt{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--font-gsans),system-ui,sans-serif;color:#061D49;
-          background:radial-gradient(900px 520px at 100% -10%,rgba(201,154,80,.14),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(6,29,73,.08),transparent 60%),#F7F9FC}
-        .mt-card{max-width:560px;width:100%;text-align:center;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 16px 48px rgba(6,29,73,.08);padding:40px 32px}
-        .mt-brand{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 auto 22px}
-        .mt-line{width:48px;height:3px;border-radius:3px;background:#C99A50;margin:0 auto 22px}
+        .mt{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--font-gsans),system-ui,sans-serif;color:#2D6A60;
+          background:radial-gradient(900px 520px at 100% -10%,rgba(105, 209, 199,.14),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(45, 106, 96,.08),transparent 60%),#F7F9FC}
+        .mt-card{max-width:560px;width:100%;text-align:center;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 16px 48px rgba(45, 106, 96,.08);padding:40px 32px}
+        .mt-logo{height:52px;width:auto;max-width:100%;display:block;margin:0 auto 26px}
+        .mt-line{width:48px;height:3px;border-radius:3px;background:#69D1C7;margin:0 auto 22px}
         .mt h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0 0 12px}
         .mt p{font-size:16px;line-height:1.6;color:#3A4660;margin:0}
         .mt-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
-        .mt-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#061D49;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
-        .mt-btn--wa{background:#1F8F4E}.mt-btn--ghost{background:#fff;color:#061D49;border:1px solid #DCE2EA}
+        .mt-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#2D6A60;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+        .mt-btn--wa{background:#1F8F4E}.mt-btn--ghost{background:#fff;color:#2D6A60;border:1px solid #DCE2EA}
       `}</style>
       <div className="mt-card">
-        <div className="mt-brand">Prof. Dr. Burak Kavlakoğlu</div>
+        <img className="mt-logo" src="/logo-200.png" alt="Prof. Dr. Burak Kavlakoğlu" width="231" height="52" />
         <div className="mt-line" />
         <h1>{h}</h1>
         <p>{p}</p>

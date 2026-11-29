@@ -168,7 +168,7 @@ export default function HairAnalysis({ locale, L, form, errors, wa, initialArea 
           ) : (
             <form onSubmit={step === 3 ? submit : (e) => { e.preventDefault(); next(); }} noValidate aria-label={L.h} data-ev="hair">
               <div className="ha-top">
-                <img className="ha-brand" src="/logo-esviora-200.png" alt="Esviora Health Travel" width="114" height="32" />
+                <img className="ha-brand" src="/logo-200.png" alt="Prof. Dr. Burak Kavlakoğlu" width="142" height="32" />
                 <span className="ha-badge"><Icon name="shield" size={14} /> {L.badge}</span>
               </div>
               <div className="ha-progress" aria-hidden="true"><span style={{ width: `${(step / 3) * 100}%` }} /></div>

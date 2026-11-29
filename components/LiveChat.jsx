@@ -165,7 +165,7 @@ export default function LiveChat({ locale, topics, wa }) {
         {open ? (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         ) : (
-          <svg className="lc-fab-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5c-4.97 0-9 3.36-9 7.5 0 2.2 1.14 4.18 2.96 5.55L5.2 20.2c-.1.45.38.8.78.56l3.6-2.18c.78.17 1.6.27 2.42.27 4.97 0 9-3.36 9-7.5S16.97 3.5 12 3.5z" fill="currentColor" /><path d="M8.2 9.6h7.6M8.2 12.6h4.8" stroke="#0E3272" strokeWidth="1.7" strokeLinecap="round" /></svg>
+          <svg className="lc-fab-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5c-4.97 0-9 3.36-9 7.5 0 2.2 1.14 4.18 2.96 5.55L5.2 20.2c-.1.45.38.8.78.56l3.6-2.18c.78.17 1.6.27 2.42.27 4.97 0 9-3.36 9-7.5S16.97 3.5 12 3.5z" fill="currentColor" /><path d="M8.2 9.6h7.6M8.2 12.6h4.8" stroke="#3A7D72" strokeWidth="1.7" strokeLinecap="round" /></svg>
         )}
         {unread && !open ? <span className="lc-badge">{unread}</span> : null}
       </button>

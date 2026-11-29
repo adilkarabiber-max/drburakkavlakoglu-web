@@ -41,7 +41,7 @@ export default function SeoEditor({ action, path, url, defaults, initial }) {
       <section className="card">
         <h2 className="h2">Google önizlemesi</h2>
         <div className="serp">
-          <div className="serp-site"><img src="/icon-64.png" alt="" width="26" height="26" /><span><strong>Esviora Health Travel</strong><small>{url.replace(/^https?:\/\//, '')}</small></span></div>
+          <div className="serp-site"><img src="/icon-64.png" alt="" width="26" height="26" /><span><strong>Prof. Dr. Burak Kavlakoğlu</strong><small>{url.replace(/^https?:\/\//, '')}</small></span></div>
           <div className="serp-title">{cut(shownTitle, 62)}</div>
           <div className="serp-desc">{cut(shownDesc, 158)}</div>
         </div>

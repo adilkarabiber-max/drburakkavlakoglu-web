@@ -6,7 +6,7 @@
   "scope": "/admin",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#061D49",
+  "theme_color": "#2D6A60",
   "lang": "tr",
   "icons": [
     {

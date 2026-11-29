@@ -69,8 +69,8 @@ export default async function Shell({ profile, active, children }) {
     <div className="shell">
       <MobileNav newCount={newCount} />
       <aside className="side" id="admin-side">
-        <Link href="/admin" className="side-brand" aria-label="Esviora Health Travel – Yönetim Paneli">
-          <img src="/logo-esviora-200.png" alt="Esviora Health Travel" width="124" height="35" />
+        <Link href="/admin" className="side-brand" aria-label="Prof. Dr. Burak Kavlakoğlu – Yönetim Paneli">
+          <img src="/logo-200.png" alt="Prof. Dr. Burak Kavlakoğlu" width="155" height="35" />
           <small>YÖNETİM PANELİ</small>
         </Link>
         <nav className="side-nav" aria-label="Admin menü">

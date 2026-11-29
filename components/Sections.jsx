@@ -66,9 +66,9 @@ export function HeroLines() {
           <stop offset="1" stopColor="#FFFFFF" stopOpacity=".3" />
         </linearGradient>
         <linearGradient id="hgold" x1="0" x2="1">
-          <stop offset="0" stopColor="#C99A50" stopOpacity="0" />
-          <stop offset=".5" stopColor="#C99A50" stopOpacity=".45" />
-          <stop offset="1" stopColor="#C99A50" stopOpacity="0" />
+          <stop offset="0" stopColor="#69D1C7" stopOpacity="0" />
+          <stop offset=".5" stopColor="#69D1C7" stopOpacity=".45" />
+          <stop offset="1" stopColor="#69D1C7" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="hblue" x1="0" x2="1">
           <stop offset="0" stopColor="#7E9CCE" stopOpacity="0" />
@@ -79,7 +79,7 @@ export function HeroLines() {
       </defs>
       <ellipse cx="1150" cy="170" rx="420" ry="260" fill="#7E9CCE" opacity=".16" filter="url(#hsoft)" />
       <ellipse cx="180" cy="520" rx="380" ry="240" fill="#9FABBE" opacity=".14" filter="url(#hsoft)" />
-      <ellipse cx="560" cy="120" rx="260" ry="140" fill="#C99A50" opacity=".06" filter="url(#hsoft)" />
+      <ellipse cx="560" cy="120" rx="260" ry="140" fill="#69D1C7" opacity=".06" filter="url(#hsoft)" />
       <path d="M-40 600 C 300 470, 640 760, 1000 640 S 1400 380, 1500 430 L1500 960 L-40 960 Z" fill="url(#hw1)" />
       <path d="M-40 600 C 300 470, 640 760, 1000 640 S 1400 380, 1500 430" fill="none" stroke="url(#hblue)" strokeWidth="1.2" />
       <path d="M-40 760 C 380 650, 760 860, 1120 760 S 1430 610, 1500 640 L1500 960 L-40 960 Z" fill="url(#hw2)" />

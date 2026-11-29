@@ -46,7 +46,7 @@ export default function LoginPage() {
     <div className="login">
       <div className="login-bg" aria-hidden="true" />
       <form className="card login-card" onSubmit={onSubmit} aria-busy={loading}>
-        <img className="login-logo" src="/logo-esviora-200.png" alt="Esviora Health Travel" width="172" height="48" />
+        <img className="login-logo" src="/logo-200.png" alt="Prof. Dr. Burak Kavlakoğlu" width="213" height="48" />
         <p className="eyebrow" style={{ textAlign: 'center', margin: 0 }}>Yönetim Paneli</p>
         <h1 className="h1">Giriş yap</h1>
         <label className="field">

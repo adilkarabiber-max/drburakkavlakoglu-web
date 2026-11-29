@@ -26,7 +26,7 @@ export default function MobileNav({ newCount = 0 }) {
           </svg>
           {newCount && !open ? <span className="topbar-dot" aria-label={`${newCount} yeni talep`} /> : null}
         </button>
-        <a href="/admin" className="topbar-logo" aria-label="Genel Bakış"><img src="/logo-esviora-200.png" alt="Esviora" width="104" height="29" /></a>
+        <a href="/admin" className="topbar-logo" aria-label="Genel Bakış"><img src="/logo-200.png" alt="Prof. Dr. Burak Kavlakoğlu" width="129" height="29" /></a>
         <div className="topbar-end">
           <button type="button" className={`topbar-btn topbar-reload${busy ? ' is-busy' : ''}`} onClick={() => { setBusy(true); window.location.reload(); }} disabled={busy} aria-label="Sayfayı yenile">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 11-2.34-5.66" /><path d="M20 4v5h-5" /></svg>
