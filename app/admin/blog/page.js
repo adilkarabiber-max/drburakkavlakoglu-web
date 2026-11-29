@@ -1,0 +1,95 @@
+import Link from 'next/link';
+import Shell from '@/components/admin/Shell';
+import NoAccess from '@/components/admin/NoAccess';
+import FilterBar from '@/components/admin/FilterBar';
+import { getStaff, formatDate, CAT_LABEL } from '@/lib/admin';
+import { blogScore } from '@/lib/seo-score';
+
+export const dynamic = 'force-dynamic';
+
+const LANG = { de: 'Almanca', tr: 'Türkçe', en: 'İngilizce' };
+const STATE = { published: 'Yayında', draft: 'Taslak', planned: 'Zamanlanmış' };
+
+export default async function BlogList({ searchParams }) {
+  const sp = (await searchParams) || {};
+  const { supabase, user, profile } = await getStaff();
+  if (!profile?.is_active || !['admin', 'developer', 'editor'].includes(profile.role)) {
+    return (
+      <Shell profile={profile || { email: user.email }} active="blog">
+        <NoAccess email={user.email} />
+      </Shell>
+    );
+  }
+  const { data } = await supabase
+    .from('blog_posts')
+    .select('id, locale, slug, title, excerpt, body, category, cover_url, cover_alt, meta_title, meta_description, focus_keyword, noindex, status, published_at, updated_at')
+    .order('updated_at', { ascending: false })
+    .limit(500);
+  const now = Date.now();
+  const all = (data || []).map((p) => {
+    const state = p.status === 'published' ? (new Date(p.published_at).getTime() > now ? 'planned' : 'published') : 'draft';
+    return { ...p, state, sc: blogScore(p) };
+  });
+  const dil = LANG[sp.dil] ? sp.dil : null;
+  const durum = STATE[sp.durum] ? sp.durum : null;
+  const q = typeof sp.q === 'string' ? sp.q.trim().toLowerCase().slice(0, 80) : '';
+  const posts = all.filter((p) => (!dil || p.locale === dil) && (!durum || p.state === durum) && (!q || p.title.toLowerCase().includes(q) || (p.focus_keyword || '').toLowerCase().includes(q)));
+  const pub = all.filter((p) => p.state === 'published');
+  const avg = all.length ? Math.round(all.reduce((n, p) => n + p.sc.score, 0) / all.length) : 0;
+
+  return (
+    <Shell profile={profile} active="blog">
+      <div className="page-head">
+        <div>
+          <span className="eyebrow">İçerik</span>
+          <h1 className="h1">Blog</h1>
+        </div>
+        <Link href="/admin/blog/yeni" className="btn btn--gold">+ Yeni yazı</Link>
+      </div>
+      {sp.silindi ? <p className="note-ok" role="status">Yazı silindi.</p> : null}
+      {sp.hata === 'yetki' ? <p className="form-error" role="alert">Silme yetkisi yalnızca web geliştiricide.</p> : null}
+
+      <div className="kpis">
+        <div className="card kpi"><span className="kpi-top">Toplam yazı</span><strong>{all.length}</strong><small>{Object.keys(LANG).map((l) => `${l.toUpperCase()} ${all.filter((p) => p.locale === l).length}`).join(' · ')}</small></div>
+        <div className="card kpi"><span className="kpi-top">Yayında</span><strong>{pub.length}</strong><small>{all.filter((p) => p.state === 'planned').length} zamanlanmış</small></div>
+        <div className="card kpi"><span className="kpi-top">Taslak</span><strong>{all.filter((p) => p.state === 'draft').length}</strong><small>Henüz yayınlanmadı</small></div>
+        <div className="card kpi"><span className="kpi-top">Ortalama SEO puanı</span><strong className={`score-num score-num--${avg >= 80 ? 'ok' : avg >= 50 ? 'warn' : 'bad'}`}>{all.length ? avg : '—'}</strong><small>100 üzerinden</small></div>
+      </div>
+
+      <FilterBar
+        search={{ name: 'q', label: 'Ara', placeholder: 'Başlık veya kelime ara…', value: q }}
+        fields={[
+          { name: 'dil', label: 'Dil', value: dil, options: Object.entries(LANG) },
+          { name: 'durum', label: 'Durum', value: durum, options: Object.entries(STATE) },
+        ]}
+        count={`${posts.length} yazı`}
+      />
+
+      {posts.length ? (
+        <section className="card card--flush">
+          <div className="table-scroll">
+            <table className="tbl">
+              <thead><tr><th>Yazı</th><th>Dil</th><th>Durum</th><th>Tarih</th><th>SEO</th></tr></thead>
+              <tbody>
+                {posts.map((p) => (
+                  <tr key={p.id}>
+                    <td style={{ minWidth: 280 }}>
+                      <Link className="strong-link" href={`/admin/blog/${p.id}`}>{p.title}</Link>
+                      <small className="muted" style={{ display: 'block' }}>/{p.locale}/blog/{p.slug}{p.category ? ` · ${CAT_LABEL[p.category]}` : ''}</small>
+                    </td>
+                    <td>{LANG[p.locale]}</td>
+                    <td><span className={`chip ${p.state === 'published' ? 'chip--ok' : p.state === 'planned' ? 'chip--gold' : ''}`}>{STATE[p.state]}</span></td>
+                    <td className="muted" style={{ whiteSpace: 'nowrap' }}>{formatDate(p.state === 'draft' ? p.updated_at : p.published_at)}</td>
+                    <td><span className={`score-pill score-pill--${p.sc.tone}`}>{p.sc.score}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : (
+        <p className="empty">{all.length ? 'Bu filtrede yazı yok.' : 'Henüz blog yazısı yok.'}</p>
+      )}
+    </Shell>
+  );
+}

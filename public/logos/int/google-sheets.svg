@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 66" width="48" height="66">
+  <title>Google Sheets</title>
+  <path d="M29.6 0H4.4C2 0 0 2 0 4.5v57C0 64 2 66 4.4 66h39.2c2.4 0 4.4-2 4.4-4.5V18L29.6 0z" fill="#0F9D58"/>
+  <path d="M30.9 16.7L48 33.2V18.1z" fill="#0A7E46" opacity=".55"/>
+  <path d="M29.6 0v13.5c0 2.5 2 4.5 4.5 4.5H48L29.6 0z" fill="#87CEAC"/>
+  <path d="M11 32v20h26V32H11zm11.4 17H14v-4.5h8.4V49zm0-7.5H14V35h8.4v6.5zM34 49h-8.6v-4.5H34V49zm0-7.5h-8.6V35H34v6.5z" fill="#F1F1F1"/>
+</svg>

@@ -1,0 +1,174 @@
+import { notFound } from 'next/navigation';
+import InquiryForm from '@/components/InquiryForm';
+import Icon from '@/components/Icon';
+import { WhyUs, Quality, ContactV, formProps } from '@/components/Sections';
+import { isLocale, getDict, LOCALES, CATEGORY_KEYS } from '@/lib/i18n';
+import { getHome, PAGE_SLUGS, pageKeyFromSlug, residenceOptions } from '@/lib/home-content';
+import { getSettings, whatsappNumber } from '@/lib/settings';
+import { withSeo } from '@/lib/seo';
+import TreatmentPage from '@/components/TreatmentPage';
+import LegalPage from '@/components/LegalPage';
+import { LEGAL_SLUGS, LEGAL_TITLES, legalKeyFromSlug } from '@/lib/legal';
+import { TREATMENTS, TREATMENT_SLUGS, treatmentKeyFromSlug } from '@/lib/treatments';
+
+function resolve(locale, slug) {
+  const d = getDict(locale);
+  if (slug === d.inquiryPath) return 'inquiry';
+  const tk = treatmentKeyFromSlug(locale, slug);
+  if (tk) return `t:${tk}`;
+  const lk = legalKeyFromSlug(locale, slug);
+  if (lk) return `l:${lk}`;
+  return pageKeyFromSlug(locale, slug);
+}
+
+function slugFor(key, l) {
+  if (key === 'inquiry') return getDict(l).inquiryPath;
+  if (key.startsWith('t:')) return TREATMENT_SLUGS[key.slice(2)][l];
+  if (key.startsWith('l:')) return LEGAL_SLUGS[key.slice(2)][l];
+  return PAGE_SLUGS[key][l];
+}
+
+export async function generateMetadata({ params }) {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
+  const key = resolve(locale, slug);
+  if (!key) return {};
+  const d = getDict(locale);
+  const h = getHome(locale);
+  const languages = {};
+  LOCALES.forEach((l) => {
+    languages[l] = `/${l}/${slugFor(key, l)}`;
+  });
+  if (key.startsWith('t:')) {
+    const c = TREATMENTS[key.slice(2)][locale];
+    return withSeo({ title: c.title, description: c.meta, alternates: { canonical: `/${locale}/${slug}`, languages }, openGraph: { title: c.title, description: c.meta } }, `/${locale}/${slug}`, await getSettings());
+  }
+  if (key.startsWith('l:')) {
+    const t = LEGAL_TITLES[key.slice(2)][locale];
+    return withSeo({ title: t, description: t, alternates: { canonical: `/${locale}/${slug}`, languages } }, `/${locale}/${slug}`, await getSettings());
+  }
+  const meta = {
+    inquiry: { title: d.form.h, description: d.form.s },
+    about: { title: h.nav.about, description: h.about.p },
+    contact: { title: h.nav.contact, description: h.free.p },
+  }[key];
+  return withSeo({ ...meta, alternates: { canonical: `/${locale}/${slug}`, languages } }, `/${locale}/${slug}`, await getSettings());
+}
+
+export default async function SlugPage({ params, searchParams }) {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const key = resolve(locale, slug);
+  if (!key) notFound();
+  const d = getDict(locale);
+  const h = getHome(locale);
+
+  if (key === 'inquiry') {
+    const sp = (await searchParams) || {};
+    const initialCategory = CATEGORY_KEYS.includes(sp.t) ? sp.t : 'bariatric';
+    const treatmentNames = {};
+    CATEGORY_KEYS.forEach((k) => {
+      treatmentNames[k] = d.treatments[k].n;
+    });
+    return (
+      <section className="sec sec--soft">
+        <div className="wrap grid g2 inquiry">
+          <div className="stack-lg">
+            <span className="eyebrow">{d.form.eyebrow}</span>
+            <h1 className="h1 h1--sm">{d.form.h}</h1>
+            <p className="lead">{d.form.s}</p>
+            <ul className="checks">
+              {d.form.why.map((w) => (
+                <li key={w}>
+                  <Icon name="check" strokeWidth={3} /> {w}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <InquiryForm
+            locale={locale}
+            t={d.form}
+            countries={d.countries}
+            treatmentNames={treatmentNames}
+            initialCategory={initialCategory}
+          />
+        </div>
+      </section>
+    );
+  }
+
+  const settings = await getSettings();
+  const wa = whatsappNumber(settings);
+
+  if (key.startsWith('l:')) return <LegalPage k={key.slice(2)} locale={locale} settings={settings} />;
+
+  if (key.startsWith('t:')) {
+    const k = key.slice(2);
+    const c = TREATMENTS[k][locale];
+    const fp = formProps(locale, d, h, residenceOptions(locale));
+    const ld = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Esviora', item: `/${locale}` },
+          { '@type': 'ListItem', position: 2, name: d.treatments[k].n, item: `/${locale}/${slug}` },
+        ],
+      },
+    ];
+    return (
+      <>
+        <TreatmentPage k={k} locale={locale} d={d} h={h} fp={fp} settings={settings} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      </>
+    );
+  }
+
+  if (key === 'contact') {
+    const fp = formProps(locale, d, h, residenceOptions(locale));
+    return (
+      <>
+        <ContactV locale={locale} d={d} h={h} fp={fp} settings={settings} wa={wa} headingTag="h1" />
+      </>
+    );
+  }
+
+  // about
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  };
+  return (
+    <>
+      <section className="pagehead">
+        <div className="wrap stack-lg">
+          <span className="eyebrow">Esviora Health Travel</span>
+          <h1 className="h1">{h.about.h}</h1>
+          <p className="lead">{h.about.p}</p>
+        </div>
+      </section>
+      <WhyUs locale={locale} h={h} />
+      <Quality h={h} />
+      <section className="sec">
+        <div className="wrap faq-wrap">
+          <h2 className="h2">{d.faq.h}</h2>
+          <div>
+            {d.faq.items.map(([q, a]) => (
+              <details key={q} className="faq">
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+    </>
+  );
+}
