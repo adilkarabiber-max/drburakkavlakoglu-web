@@ -274,33 +274,26 @@ export function Journey({ locale, d, h }) {
 /* Videos from the doctor's YouTube channel (TV, conferences, information) */
 export function VideoSection({ locale }) {
   const vt = VIDEO_TEXT[locale] || VIDEO_TEXT.en;
-  const wide = MEDIA_VIDEOS.filter((v) => !v.short);
-  const shorts = MEDIA_VIDEOS.filter((v) => v.short);
+  if (!MEDIA_VIDEOS.length) return null;
   return (
     <section className="sec" id="videos">
       <div className="wrap stack-xl">
         <SecHead eyebrow={vt.eyebrow} title={vt.h} text={vt.s}>
-          <a className="btn btn--ghost yt-more" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">{vt.channel} →</a>
+          <a className="btn btn--ghost yt-more" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+            <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000" /><path d="M11 5.5v9l7.8-4.5z" fill="#fff" /></svg>
+            YouTube
+          </a>
         </SecHead>
-        <ul className="yt-grid">
-          {wide.map((v) => (
-            <li key={v.id}>
+        <ul className="yt-row yt-row--one" aria-label={vt.h}>
+          {MEDIA_VIDEOS.map((v) => (
+            <li key={v.id} className={v.short ? 'is-short' : 'is-wide'}>
               <figure style={{ margin: 0 }}>
-                <YouTubeLite id={v.id} title={v.t[locale] || v.t.en} playLabel={vt.play} />
+                <YouTubeLite id={v.id} short={v.short} title={v.t[locale] || v.t.en} playLabel={vt.play} />
                 <figcaption>{v.t[locale] || v.t.en}</figcaption>
               </figure>
             </li>
           ))}
         </ul>
-        {shorts.length ? (
-          <ul className="yt-row">
-            {shorts.map((v) => (
-              <li key={v.id}>
-                <YouTubeLite id={v.id} short title={v.t[locale] || v.t.en} playLabel={vt.play} />
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </div>
     </section>
   );

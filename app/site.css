@@ -1514,3 +1514,9 @@ html, body { overflow-x: clip; }
 .yt-h3 { font-size: 18px; font-weight: 700; margin: 8px 0 0; }
 .yt-more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
 @media (max-width: 640px) { .yt-row > li { width: 160px; } .yt-row > li.wide { width: 280px; } }
+.yt-row--one { align-items: flex-start; padding-bottom: 16px; }
+.yt-row--one > li.is-wide { width: 420px; }
+.yt-row--one > li.is-short { width: 133px; }
+.yt-row--one > li.is-short figcaption { font-size: 13px; font-weight: 500; }
+.yt-more svg { flex: 0 0 auto; }
+@media (max-width: 640px) { .yt-row--one > li.is-wide { width: 82vw; } .yt-row--one > li.is-short { width: 26vw; } }
