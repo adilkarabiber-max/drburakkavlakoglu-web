@@ -38,7 +38,6 @@ export default async function Home({ params }) {
       <Hero d={d} h={h} fp={fp} settings={settings} />
       <Treatments locale={locale} d={d} h={h} />
       <WhyUs locale={locale} h={h} />
-      <Journey locale={locale} d={d} h={h} />
       <Testimonials locale={locale} h={h} settings={settings} />
       <VideoSection locale={locale} />
       <Stats locale={locale} h={h} settings={settings} />

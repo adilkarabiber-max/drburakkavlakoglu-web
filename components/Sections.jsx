@@ -1,7 +1,10 @@
 // Homepage sections (server components). Order follows the Rememore IA.
 import Link from 'next/link';
 import YouTubeLite from '@/components/YouTubeLite';
-import { GOOGLE_REVIEW_ITEMS } from '@/lib/reviews-data';
+import { GOOGLE_REVIEW_ITEMS, TRUSTPILOT_REVIEW_ITEMS } from '@/lib/reviews-data';
+
+// Trustpilot and Google reviews alternating
+const mixReviews = (a, b) => { const out = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); } return out; };
 import { MEDIA_VIDEOS, PATIENT_VIDEOS, VIDEO_TEXT, CHANNEL_URL } from '@/lib/videos';
 import { treatmentHref } from '@/lib/treatments';
 import Icon from '@/components/Icon';
@@ -301,9 +304,13 @@ export function VideoSection({ locale }) {
 }
 
 /* Scrolling customer reviews (real reviews, stored in site_settings.testimonials) */
+const regionName = (cc, l) => {
+  if (!/^[A-Z]{2}$/.test(cc)) return cc;
+  try { return new Intl.DisplayNames([l], { type: 'region' }).of(cc) || cc; } catch { return cc; }
+};
 const T_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z';
 export function Testimonials({ locale, h, settings }) {
-  const manual = (settings?.testimonials?.items?.length ? settings.testimonials.items : GOOGLE_REVIEW_ITEMS).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale)));
+  const manual = (settings?.testimonials?.items?.length ? settings.testimonials.items : mixReviews(TRUSTPILOT_REVIEW_ITEMS, GOOGLE_REVIEW_ITEMS)).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale)));
   const items = [...(settings?.google_reviews?.items || []), ...manual].slice(0, 36);
   const videos = (settings?.patient_videos?.items || []).filter((v) => v?.url && (v.locales || []).includes(locale));
   const vt = VIDEO_TEXT[locale] || VIDEO_TEXT.en;
@@ -341,7 +348,7 @@ export function Testimonials({ locale, h, settings }) {
         <span className="tcm-who">
           <span className="tcm-avatar" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span>
           <span className="tcm-meta">
-            <strong>{r.author_url ? <a href={r.author_url} target="_blank" rel="noopener noreferrer">{r.name}</a> : r.name}{r.country ? <span className="tcm-cc"> · {r.country}</span> : null}</strong>
+            <strong>{r.author_url ? <a href={r.author_url} target="_blank" rel="noopener noreferrer">{r.name}</a> : r.name}{r.country ? <span className="tcm-cc"> · {regionName(r.country, locale)}</span> : null}</strong>
             {r.date ? <span>{fmt(r.date)}</span> : null}
           </span>
         </span>
