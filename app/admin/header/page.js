@@ -5,8 +5,9 @@ import NoAccess from '@/components/admin/NoAccess';
 import HeroEditor from '@/components/admin/HeroEditor';
 import TreatmentMediaEditor from '@/components/admin/TreatmentMediaEditor';
 import PatientVideosEditor from '@/components/admin/PatientVideosEditor';
+import TestimonialsEditor from '@/components/admin/TestimonialsEditor';
 import { getStaff, CAT_LABEL } from '@/lib/admin';
-import { saveHero, saveTreatmentMedia, savePatientVideos } from './actions';
+import { saveHero, saveTreatmentMedia, savePatientVideos, saveTestimonials } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,10 +20,11 @@ export default async function HeaderAdmin() {
       </Shell>
     );
   }
-  const { data: rows } = await supabase.from('site_settings').select('key, value').in('key', ['hero', 'treatment_media', 'patient_videos']);
+  const { data: rows } = await supabase.from('site_settings').select('key, value').in('key', ['hero', 'treatment_media', 'patient_videos', 'testimonials']);
   const v = rows?.find((r) => r.key === 'hero')?.value || {};
   const tm = rows?.find((r) => r.key === 'treatment_media')?.value || {};
   const pv = rows?.find((r) => r.key === 'patient_videos')?.value?.items;
+  const ts = rows?.find((r) => r.key === 'testimonials')?.value?.items;
   return (
     <Shell profile={profile} active="hero">
       <header className="page-head">
@@ -34,6 +36,8 @@ export default async function HeaderAdmin() {
       <HeroEditor initial={{ slides: Array.isArray(v.slides) ? v.slides : [], video_url: v.video_url || null }} save={saveHero} allowRemove={canDelete(profile.role)} />
       <div style={{ height: 18 }} />
       <PatientVideosEditor initial={Array.isArray(pv) ? pv : []} save={savePatientVideos} allowRemove={canDelete(profile.role)} />
+      <div style={{ height: 18 }} />
+      <TestimonialsEditor initial={Array.isArray(ts) ? ts : []} save={saveTestimonials} />
       <div style={{ height: 18 }} />
       <TreatmentMediaEditor initial={tm} labels={CAT_LABEL} save={saveTreatmentMedia} allowRemove={canDelete(profile.role)} />
     </Shell>

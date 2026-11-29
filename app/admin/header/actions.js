@@ -110,3 +110,33 @@ export async function savePatientVideos(payload) {
   revalidatePath('/admin/header');
   return { ok: true };
 }
+
+// Patient reviews copied from Google / Trustpilot (home + treatment pages)
+const clean = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+export async function saveTestimonials(payload) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/admin/login');
+  const { data: p } = await supabase.from('profiles').select('role, is_active').eq('id', user.id).maybeSingle();
+  if (!p?.is_active || !isAdmin(p.role)) return { ok: false, error: 'Bu işlem için yönetici yetkisi gerekli.' };
+
+  const items = (Array.isArray(payload?.items) ? payload.items : [])
+    .map((x) => ({
+      source: x?.source === 'trustpilot' ? 'trustpilot' : 'google',
+      name: clean(x?.name, 60),
+      country: clean(x?.country, 40),
+      rating: Math.min(5, Math.max(1, Math.round(Number(x?.rating) || 5))),
+      date: /^\d{4}-\d{2}$/.test(String(x?.date || '')) ? x.date : '',
+      text: clean(x?.text, 900),
+      locales: (Array.isArray(x?.locales) ? x.locales : []).filter((l) => LANGS.includes(l)),
+    }))
+    .filter((x) => x.name && x.text)
+    .slice(0, 40);
+
+  const { error } = await supabase.from('site_settings').upsert({ key: 'testimonials', value: { items }, is_public: true, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) return { ok: false, error: 'Kaydedilemedi. Lütfen tekrar deneyin.' };
+  revalidateTag('site_settings');
+  revalidatePath('/', 'layout');
+  revalidatePath('/admin/header');
+  return { ok: true };
+}

@@ -272,7 +272,7 @@ export function Journey({ locale, d, h }) {
 /* Scrolling customer reviews (real reviews, stored in site_settings.testimonials) */
 const T_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z';
 export function Testimonials({ locale, h, settings }) {
-  const items = (settings?.testimonials?.items || []).filter((x) => x && x.text && x.name);
+  const items = (settings?.testimonials?.items || []).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale)));
   const videos = (settings?.patient_videos?.items || []).filter((v) => v?.url && (v.locales || []).includes(locale));
   if (!items.length && !videos.length) return null;
   const tp = settings?.reviews?.trustpilot_url;
