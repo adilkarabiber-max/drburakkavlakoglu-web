@@ -1544,3 +1544,4 @@ html, body { overflow-x: clip; }
   .yt-row--one > li.is-short { width: 24.6vw; }
   .vrow-arrow { width: 40px; height: 40px; }
 }
+.ytl-btn { font-family: inherit; }
