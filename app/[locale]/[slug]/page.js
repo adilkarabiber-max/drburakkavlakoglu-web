@@ -194,7 +194,7 @@ export default async function SlugPage({ params, searchParams }) {
         <div className="wrap bio-wrap">
           <div className="bio-card">
             <p className="lead" style={{ margin: 0 }}>{h.about.p}</p>
-            {h.about.quote ? <blockquote className="whyus-quote" style={{ marginTop: 16 }}>“{h.about.quote}”</blockquote> : null}
+            {h.about.quote ? <blockquote className="whyus-quote" style={{ marginTop: 16 }}><p>{h.about.quote}</p><cite>Prof. Dr. Burak Kavlakoğlu</cite></blockquote> : null}
           </div>
           <div className="bio-card">
             <h2 className="h2">{bio.areasH}</h2>

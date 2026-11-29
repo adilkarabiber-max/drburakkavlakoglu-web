@@ -693,7 +693,7 @@ export function WhyUs({ locale, h }) {
         <div className="whyus-copy">
           <h2 className="h2">{h.why.h}</h2>
           <p className="lead">{h.about.p}</p>
-          {h.about.quote ? <blockquote className="whyus-quote">“{h.about.quote}”</blockquote> : null}
+          {h.about.quote ? <blockquote className="whyus-quote"><p>{h.about.quote}</p><cite>Prof. Dr. Burak Kavlakoğlu</cite></blockquote> : null}
           <ul className="llist">
             {h.about.links.slice(0, 1).map(([title, text], i) => (
               <li key={title}>
