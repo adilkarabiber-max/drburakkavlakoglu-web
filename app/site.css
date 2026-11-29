@@ -1545,3 +1545,11 @@ html, body { overflow-x: clip; }
   .vrow-arrow { width: 40px; height: 40px; }
 }
 .ytl-btn { font-family: inherit; }
+
+/* Review cards: equal height, long texts clamped with "read more" */
+.marquee-track { align-items: flex-start; }
+.tcm-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.tcm-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.tcm-more { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: var(--gold-text, #1E8076); }
+.tcm-more:hover { text-decoration: underline; }
+.tcm { min-height: 300px; }

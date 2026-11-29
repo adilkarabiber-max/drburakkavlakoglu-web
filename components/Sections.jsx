@@ -2,6 +2,9 @@
 import Link from 'next/link';
 import YouTubeLite from '@/components/YouTubeLite';
 import VideoRow from '@/components/VideoRow';
+import ReviewText from '@/components/ReviewText';
+
+const RT = { tr: { more: 'Devamını gör', less: 'Daha az göster' }, en: { more: 'Read more', less: 'Show less' }, de: { more: 'Weiterlesen', less: 'Weniger anzeigen' } };
 import { GOOGLE_REVIEW_ITEMS, TRUSTPILOT_REVIEW_ITEMS } from '@/lib/reviews-data';
 
 // Trustpilot and Google reviews alternating
@@ -343,7 +346,7 @@ export function Testimonials({ locale, h, settings }) {
             <span className="tcm-src"><img src={logo} alt="" width="18" height="18" />{src}</span>
           )}
         </span>
-        <p className="tcm-text">“{r.text}”</p>
+        <ReviewText text={r.text} more={RT[locale]?.more || RT.en.more} less={RT[locale]?.less || RT.en.less} />
         <span className="tcm-who">
           <span className="tcm-avatar" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span>
           <span className="tcm-meta">
