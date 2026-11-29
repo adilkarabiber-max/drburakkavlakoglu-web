@@ -128,14 +128,6 @@ export function Hero({ d, h, fp, settings }) {
             <p className="hero-sub">{h.heroSub}</p>
           </div>
           <ReviewChips settings={settings} t={h.reviews} className="reviews reviews--hero" />
-          <ul className="hero-trust">
-            {h.heroTrust.map(([icon, a, b]) => (
-              <li key={icon}>
-                <Icon name={icon} size={22} />
-                <span>{a}<br />{b}</span>
-              </li>
-            ))}
-          </ul>
         </div>
         <div className="hero-form">
           <HeroForm {...fp} idp="hf" variant="hero" />
