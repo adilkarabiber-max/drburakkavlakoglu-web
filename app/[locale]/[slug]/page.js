@@ -190,9 +190,12 @@ export default async function SlugPage({ params, searchParams }) {
           <p className="lead">{bio.role}</p>
         </div>
       </section>
-      <WhyUs locale={locale} h={h} />
       <section className="sec">
         <div className="wrap bio-wrap">
+          <div className="bio-card">
+            <p className="lead" style={{ margin: 0 }}>{h.about.p}</p>
+            {h.about.quote ? <blockquote className="whyus-quote" style={{ marginTop: 16 }}>“{h.about.quote}”</blockquote> : null}
+          </div>
           <div className="bio-card">
             <h2 className="h2">{bio.areasH}</h2>
             <ul className="bio-areas">{bio.areas.map((x) => <li key={x}>{x}</li>)}</ul>
