@@ -11,7 +11,7 @@ export default async function Maintenance({ searchParams }) {
   let l = ['de', 'tr', 'en', 'es'].includes(sp.l) ? sp.l : null;
   if (!l) {
     const al = ((await headers()).get('accept-language') || '').toLowerCase();
-    l = al.startsWith('tr') ? 'tr' : al.startsWith('en') ? 'en' : al.startsWith('es') ? 'es' : 'de';
+    l = al.startsWith('de') ? 'de' : al.startsWith('en') ? 'en' : 'tr';
   }
   const s = await getSettings();
   const m = s.maintenance?.messages?.[l] || {};
@@ -27,7 +27,7 @@ export default async function Maintenance({ searchParams }) {
         .mt{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--font-gsans),system-ui,sans-serif;color:#061D49;
           background:radial-gradient(900px 520px at 100% -10%,rgba(201,154,80,.14),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(6,29,73,.08),transparent 60%),#F7F9FC}
         .mt-card{max-width:560px;width:100%;text-align:center;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 16px 48px rgba(6,29,73,.08);padding:40px 32px}
-        .mt-logo{height:52px;width:auto;display:block;margin:0 auto 26px}
+        .mt-brand{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 auto 22px}
         .mt-line{width:48px;height:3px;border-radius:3px;background:#C99A50;margin:0 auto 22px}
         .mt h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0 0 12px}
         .mt p{font-size:16px;line-height:1.6;color:#3A4660;margin:0}
@@ -36,7 +36,7 @@ export default async function Maintenance({ searchParams }) {
         .mt-btn--wa{background:#1F8F4E}.mt-btn--ghost{background:#fff;color:#061D49;border:1px solid #DCE2EA}
       `}</style>
       <div className="mt-card">
-        <img className="mt-logo" src="/logo-esviora-200.png" alt="Esviora Health Travel" width="186" height="52" />
+        <div className="mt-brand">Prof. Dr. Burak Kavlakoğlu</div>
         <div className="mt-line" />
         <h1>{h}</h1>
         <p>{p}</p>
