@@ -4,6 +4,8 @@ import { getHome, residenceOptions } from '@/lib/home-content';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
 import { formProps, Hero, Treatments, WhyUs, Journey, Testimonials, Stats, Quality, ContactV, BeforeAfter, BlogTeaser, VideoSection } from '@/components/Sections';
+import BmiCalculator from '@/components/BmiCalculator';
+import { BMI } from '@/lib/bmi';
 import { listCases } from '@/lib/before-after';
 import { listPosts } from '@/lib/blog';
 
@@ -37,6 +39,7 @@ export default async function Home({ params }) {
     <>
       <Hero d={d} h={h} fp={fp} settings={settings} />
       <Treatments locale={locale} d={d} h={h} />
+      <BmiCalculator L={BMI[locale]} />
       <WhyUs locale={locale} h={h} />
       <Testimonials locale={locale} h={h} settings={settings} />
       <VideoSection locale={locale} />
