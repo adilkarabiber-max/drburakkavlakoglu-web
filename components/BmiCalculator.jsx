@@ -6,6 +6,7 @@ import Icon from '@/components/Icon';
 import { bmiValue, bmiClass } from '@/lib/bmi';
 
 const STOPS = [15, 18.5, 25, 30, 35, 40, 50];
+const RANGES = ['< 18,5', '18,5 – 24,9', '25 – 29,9', '30 – 34,9', '35 – 39,9', '≥ 40'];
 
 export default function BmiCalculator({ L }) {
   const [h, setH] = useState('');
@@ -53,11 +54,20 @@ export default function BmiCalculator({ L }) {
               {b ? <span className="bmi-pin" style={{ left: `${pos}%` }} /> : null}
             </div>
             <div className="bmi-ticks">
-              {STOPS.slice(1, -1).map((s) => (
-                <span key={s} style={{ left: `${((s - 15) / 35) * 100}%` }}>{s}</span>
+              {STOPS.map((s, i) => (
+                <span key={s} className={i === 0 ? 'first' : i === STOPS.length - 1 ? 'last' : ''} style={{ left: `${((s - 15) / 35) * 100}%` }}>{i === STOPS.length - 1 ? `${s}+` : s}</span>
               ))}
             </div>
           </div>
+          <ul className="bmi-legend">
+            {RANGES.map((r, i) => (
+              <li key={r} className={c === i ? 'on' : ''}>
+                <span className={`bmi-dot bmi-dot--${i}`} />
+                <b>{r}</b>
+                <span>{L.classes[i]}</span>
+              </li>
+            ))}
+          </ul>
           {c !== null ? <p className="bmi-note">{L.notes[c]}</p> : null}
           <a href="#form" className="btn btn--dark btn--block">{L.cta} <Icon name="arrow" size={16} /></a>
         </div>
