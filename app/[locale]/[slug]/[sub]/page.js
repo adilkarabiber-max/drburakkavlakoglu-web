@@ -57,9 +57,9 @@ export default async function ProcedurePage({ params }) {
       description: c.meta,
       inLanguage: locale,
       url: `${base}/${slug}/${sub}`,
-      about: { '@type': 'MedicalProcedure', name: c.name, howPerformed: c.steps.map(([n, x]) => `${n}: ${x}`).join(' '), preparation: c.steps[0][1] },
+      about: { '@type': 'MedicalProcedure', name: c.name, howPerformed: (c.steps || []).map(([n, x]) => `${n}: ${x}`).join(' ') },
     },
-    {
+    (c.faq || []).length && {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
@@ -68,12 +68,12 @@ export default async function ProcedurePage({ params }) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Esviora', item: base },
+        { '@type': 'ListItem', position: 1, name: 'Prof. Dr. Burak Kavlakoğlu', item: base },
         { '@type': 'ListItem', position: 2, name: d.treatments[k].n, item: `${base}/${slug}` },
         { '@type': 'ListItem', position: 3, name: c.name, item: `${base}/${slug}/${sub}` },
       ],
     },
-  ];
+  ].filter(Boolean);
   return (
     <>
       <TreatmentPage k={k} locale={locale} d={d} h={h} fp={fp} settings={settings} proc={proc} />

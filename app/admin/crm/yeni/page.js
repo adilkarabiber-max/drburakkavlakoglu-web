@@ -67,7 +67,6 @@ export default async function NewPatient({ searchParams }) {
                   <option value="de">Almanca</option>
                   <option value="tr">Türkçe</option>
                   <option value="en">İngilizce</option>
-                  <option value="es">İspanyolca</option>
                 </select>
               </label>
               <label className="field">

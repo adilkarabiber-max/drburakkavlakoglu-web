@@ -12,7 +12,7 @@ import { SITE_URL } from '@/lib/i18n';
 
 const LANG = { de: 'Almanca', tr: 'Türkçe', en: 'İngilizce' };
 const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB' };
-const CATS = { bariatric: 'Obezite cerrahisi', plastic: 'Plastik cerrahi', hair: 'Saç ekimi', dental: 'Diş tedavisi', eye: 'Göz', face: 'Yüz & boyun' };
+const CATS = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
 const SITE = SITE_URL.replace(/^https?:\/\//, '');
 
 function Ring({ score, tone }) {

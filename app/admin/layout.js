@@ -4,10 +4,10 @@ import './admin.css';
 const googleSans = localFont({ src: '../fonts/GoogleSans-Variable.woff', weight: '400 700', variable: '--font-gsans', display: 'swap' });
 
 export const metadata = {
-  title: 'Esviora Yönetim Paneli',
+  title: 'Kavlakoğlu Yönetim Paneli',
   robots: { index: false, follow: false },
   manifest: '/admin.webmanifest',
-  appleWebApp: { capable: true, title: 'Esviora', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Kavlakoğlu', statusBarStyle: 'default' },
   icons: { apple: '/app/apple-180.png', icon: [{ url: '/app/icon-192.png', sizes: '192x192', type: 'image/png' }] },
 };
 

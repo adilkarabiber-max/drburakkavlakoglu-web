@@ -8,7 +8,7 @@ const BTN = { de: ['WhatsApp', 'E-Mail', 'Anrufen'], tr: ['WhatsApp', 'E-posta',
 
 export default async function Maintenance({ searchParams }) {
   const sp = (await searchParams) || {};
-  let l = ['de', 'tr', 'en', 'es'].includes(sp.l) ? sp.l : null;
+  let l = ['tr', 'en', 'de'].includes(sp.l) ? sp.l : null;
   if (!l) {
     const al = ((await headers()).get('accept-language') || '').toLowerCase();
     l = al.startsWith('de') ? 'de' : al.startsWith('en') ? 'en' : 'tr';

@@ -38,7 +38,7 @@ export async function saveMaintenanceText(formData) {
   const { data } = await supabase.from('site_settings').select('value').eq('key', 'maintenance').maybeSingle();
   const cur = data?.value || {};
   const msg = {};
-  ['de', 'tr', 'en', 'es'].forEach((l) => {
+  ['tr', 'en', 'de'].forEach((l) => {
     const h = String(formData.get(`h_${l}`) || '').trim().slice(0, 120);
     const p = String(formData.get(`p_${l}`) || '').trim().slice(0, 600);
     if (h || p) msg[l] = { h, p };
@@ -47,7 +47,7 @@ export async function saveMaintenanceText(formData) {
   redirect(`/admin/ayarlar?b=bakim&${ok ? 'ok=1' : 'hata=1'}`);
 }
 
-const LOCS = ['de', 'tr', 'en', 'es'];
+const LOCS = ['tr', 'en', 'de'];
 
 export async function saveLocales(formData) {
   const { supabase } = await admin();

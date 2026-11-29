@@ -4,6 +4,7 @@ import Icon from '@/components/Icon';
 import { WhyUs, Quality, ContactV, formProps } from '@/components/Sections';
 import { isLocale, getDict, LOCALES, CATEGORY_KEYS } from '@/lib/i18n';
 import { getHome, PAGE_SLUGS, pageKeyFromSlug, residenceOptions } from '@/lib/home-content';
+import { getBio } from '@/lib/bio';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
 import TreatmentPage from '@/components/TreatmentPage';
@@ -51,6 +52,7 @@ export async function generateMetadata({ params }) {
     inquiry: { title: d.form.h, description: d.form.s },
     about: { title: h.nav.about, description: h.about.p },
     contact: { title: h.nav.contact, description: h.free.p },
+    faq: { title: d.faq.h, description: d.faq.items[0][1] },
   }[key];
   return withSeo({ ...meta, alternates: { canonical: `/${locale}/${slug}`, languages } }, `/${locale}/${slug}`, await getSettings());
 }
@@ -116,7 +118,7 @@ export default async function SlugPage({ params, searchParams }) {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Esviora', item: `/${locale}` },
+          { '@type': 'ListItem', position: 1, name: 'Prof. Dr. Burak Kavlakoğlu', item: `/${locale}` },
           { '@type': 'ListItem', position: 2, name: d.treatments[k].n, item: `/${locale}/${slug}` },
         ],
       },
@@ -138,37 +140,75 @@ export default async function SlugPage({ params, searchParams }) {
     );
   }
 
-  // about
-  const faqJsonLd = {
+  if (key === 'faq') {
+    const faqJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: d.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    };
+    return (
+      <>
+        <section className="pagehead">
+          <div className="wrap stack-lg">
+            <h1 className="h1">{d.faq.h}</h1>
+          </div>
+        </section>
+        <section className="sec">
+          <div className="wrap faq-wrap">
+            <div>
+              {d.faq.items.map(([q, a]) => (
+                <details key={q} className="faq">
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+            <p className="tp-disc">{d.footer.facil}</p>
+          </div>
+        </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      </>
+    );
+  }
+
+  // about (biography)
+  const bio = getBio(locale);
+  const personJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: d.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    '@type': 'Physician',
+    name: 'Prof. Dr. Burak Kavlakoğlu',
+    medicalSpecialty: ['Surgical', 'Oncologic'],
+    address: { '@type': 'PostalAddress', streetAddress: 'Vital Fulya Plaza, Teşvikiye Mh.', addressLocality: 'Şişli, İstanbul', addressCountry: 'TR' },
   };
   return (
     <>
       <section className="pagehead">
         <div className="wrap stack-lg">
-          <span className="eyebrow">Esviora Health Travel</span>
-          <h1 className="h1">{h.about.h}</h1>
-          <p className="lead">{h.about.p}</p>
+          <span className="eyebrow">{bio.eyebrow}</span>
+          <h1 className="h1">{bio.h}</h1>
+          <p className="lead">{bio.role}</p>
         </div>
       </section>
       <WhyUs locale={locale} h={h} />
-      <Quality h={h} />
       <section className="sec">
-        <div className="wrap faq-wrap">
-          <h2 className="h2">{d.faq.h}</h2>
+        <div className="wrap prose-page stack-lg">
+          <h2 className="h2">{bio.areasH}</h2>
+          <ul className="bio-list">{bio.areas.map((x) => <li key={x}>{x}</li>)}</ul>
+          <h2 className="h2">{bio.careerH}</h2>
           <div>
-            {d.faq.items.map(([q, a]) => (
-              <details key={q} className="faq">
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
+            {bio.jobs.map((j) => (
+              <div key={j.title} className="bio-job">
+                <strong>{j.title}</strong>
+                <span>{j.when}</span>
+              </div>
             ))}
           </div>
+          <h2 className="h2">{bio.adminH}</h2>
+          <ul className="bio-list">{bio.admin.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
       </section>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <Quality h={h} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
     </>
   );
 }

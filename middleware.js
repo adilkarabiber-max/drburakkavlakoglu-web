@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './lib/supabase/env';
 
-const LOCALES = ['de', 'tr', 'en', 'es'];
-const DEFAULT_LOCALE = 'de';
+const LOCALES = ['tr', 'en', 'de'];
+const DEFAULT_LOCALE = 'tr';
 
 export async function middleware(request) {
   const { pathname } = request.nextUrl;

@@ -96,7 +96,7 @@ export default function NotifySetup({ devices, onboarding = false }) {
                   <ol>
                     <li>Safari’nin alt çubuğundaki <b>Paylaş</b> <Share /> düğmesine dokunun.</li>
                     <li><b>Ana Ekrana Ekle</b> <Plus /> seçeneğini seçin, sonra <b>Ekle</b>’ye dokunun.</li>
-                    <li>Ana ekrandaki <b>Esviora</b> simgesinden paneli açıp bu sayfaya dönün.</li>
+                    <li>Ana ekrandaki <b>Kavlakoğlu</b> simgesinden paneli açıp bu sayfaya dönün.</li>
                   </ol>
                 </div>
               ) : install ? (

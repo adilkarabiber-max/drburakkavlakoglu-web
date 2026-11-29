@@ -1,4 +1,4 @@
-/* Esviora admin – service worker for push notifications */
+/* Kavlakoğlu admin – service worker for push notifications */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
@@ -7,9 +7,9 @@ self.addEventListener('push', (event) => {
   try {
     d = event.data ? event.data.json() : {};
   } catch {
-    d = { title: 'Esviora', body: event.data ? event.data.text() : '' };
+    d = { title: 'Kavlakoğlu', body: event.data ? event.data.text() : '' };
   }
-  const title = d.title || 'Esviora';
+  const title = d.title || 'Kavlakoğlu';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: d.body || '',

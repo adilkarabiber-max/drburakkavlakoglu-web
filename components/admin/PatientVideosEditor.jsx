@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-const LANGS = [['de', 'Almanca'], ['tr', 'Türkçe'], ['en', 'İngilizce'], ['es', 'İspanyolca']];
+const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca']];
 const MAX = 12;
 const rid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -60,7 +60,7 @@ export default function PatientVideosEditor({ initial, save, allowRemove = true 
         if (!pe) posterUrl = sb().storage.from('site-media').getPublicUrl(`videos/${id}.webp`).data.publicUrl;
       }
       const url = sb().storage.from('site-media').getPublicUrl(`videos/${id}.${ext}`).data.publicUrl;
-      change(() => setItems((a) => [...a, { url, poster: posterUrl, title: '', locales: ['de', 'tr', 'en', 'es'] }]));
+      change(() => setItems((a) => [...a, { url, poster: posterUrl, title: '', locales: ['tr', 'en', 'de'] }]));
       setMsg({ t: 'Video yüklendi. Dilleri seçip Kaydet’e basın.' });
     } catch {
       setMsg({ bad: true, t: 'Video yüklenemedi. Lütfen tekrar deneyin.' });

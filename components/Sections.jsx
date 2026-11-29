@@ -5,18 +5,16 @@ import Icon from '@/components/Icon';
 import Marquee from '@/components/Marquee';
 import HeroForm from '@/components/HeroForm';
 import { ReviewChips } from '@/components/TrustChips';
-import { CERT_LOGOS } from '@/lib/settings';
 import { CATEGORY_KEYS } from '@/lib/i18n';
-import { pageHref } from '@/lib/home-content';
+import { pageHref, DEFAULT_ADDRESS } from '@/lib/home-content';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 import HeroSlides from '@/components/HeroSlides';
 import PatientVideos from '@/components/PatientVideos';
-import TrustIcon from '@/components/TrustIcon';
 import JourneyFx from '@/components/JourneyFx';
 import { BLOG_TEXT } from '@/lib/blog';
 
-const JOURNEY_ICONS = ['clipboard', 'file', 'plane', 'pulse', 'calendar'];
-const WHY_ICONS = ['badge', 'chat', 'route'];
+const JOURNEY_ICONS = ['clipboard', 'stetho', 'file', 'hospital', 'calendar'];
+const WHY_ICONS = ['pulse', 'hospital', 'badge'];
 const SERVICE_ICONS = ['camera', 'doctor', 'whatsapp'];
 
 export function formProps(locale, d, h, residence, extra = {}) {
@@ -115,7 +113,7 @@ export function Hero({ d, h, fp, settings }) {
         <div className="hero-copy">
           <div className="hero-text">
             <h1 className="hero-h1">
-              {h.h1.pre} <strong>{h.h1.em}</strong> {h.h1.post}
+              {h.h1.pre} <strong>{h.h1.em}</strong>{h.h1.post ? ` ${h.h1.post}` : ''}
             </h1>
             <p className="hero-sub">{h.heroSub}</p>
           </div>
@@ -123,7 +121,7 @@ export function Hero({ d, h, fp, settings }) {
           <ul className="hero-trust">
             {h.heroTrust.map(([icon, a, b]) => (
               <li key={icon}>
-                <TrustIcon name={icon} />
+                <Icon name={icon} size={22} />
                 <span>{a}<br />{b}</span>
               </li>
             ))}
@@ -158,7 +156,7 @@ export function Treatments({ locale, d, h }) {
               <span className="tcard-body">
                 <span className="tcard-name">{d.treatments[k].n}</span>
                 <span className="tcard-tags">
-                  {(d.form.subs[k] || []).filter((x) => !/bilmiyorum|weiß|know/i.test(x)).slice(0, 4).map((x) => (
+                  {(d.form.subs[k] || []).filter((x) => !/bilmiyorum|weiß|know|görüş|meinung|opinion/i.test(x)).slice(0, 4).map((x) => (
                     <span key={x} className="tcard-tag">{x}</span>
                   ))}
                 </span>
@@ -215,7 +213,7 @@ export function About({ locale, h, settings }) {
   );
 }
 
-/* 4 — Why Esviora */
+/* 4 — Why (unused) */
 export function Why({ h }) {
   return (
     <section className="sec" id="why">
@@ -281,7 +279,7 @@ export function Testimonials({ locale, h, settings }) {
   const g = settings?.reviews?.google_url;
   const fmt = (v) => {
     try {
-      return new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : locale === 'es' ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${v}-01`));
+      return new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${v}-01`));
     } catch {
       return v;
     }
@@ -338,7 +336,7 @@ export function Testimonials({ locale, h, settings }) {
   );
 }
 
-/* 4+5 — Why Esviora + Your journey on one full-bleed image (Rememore layout) */
+/* 4+5 — Why + journey on one image (unused) */
 export function WhyJourney({ locale, d, h, settings }) {
   const img = settings?.why?.image_url;
   const image = typeof img === 'string' && img.startsWith('https://') ? img : '';
@@ -393,10 +391,10 @@ export function WhyJourney({ locale, d, h, settings }) {
   );
 }
 
-/* 6 — Esviora in numbers (only with real figures from the admin panel) */
+/* 6 — In numbers (only with real figures from the admin panel) */
 export function Stats({ locale, h, settings }) {
   const stats = settings.stats.items
-    .map((s) => ({ value: s.value, label: (s.label && (s.label[locale] || (locale === 'es' && s.label.en) || s.label.de)) || '' }))
+    .map((s) => ({ value: s.value, label: (s.label && (s.label[locale] || s.label.tr || s.label.en)) || '' }))
     .filter((s) => s.value && s.label)
     .slice(0, 4);
   if (!stats.length) return null;
@@ -466,8 +464,8 @@ export function Quality({ h }) {
         <div className="qgrid">
           {h.quality.certs.map(([title, by], i) => (
             <div key={title} className="qcard">
-              <span className={CERT_LOGOS[i] ? 'qcard-logo' : 'qcard-logo qcard-logo--icon'}>
-                {CERT_LOGOS[i] ? <img src={CERT_LOGOS[i]} alt="" /> : <Icon name="hospital" size={44} strokeWidth={1.4} />}
+              <span className="qcard-logo qcard-logo--icon">
+                <Icon name="badge" size={36} strokeWidth={1.4} />
               </span>
               <span className="qcard-text">
                 <strong>{title}</strong>
@@ -531,7 +529,7 @@ export function Services({ locale, d, h, wa }) {
   );
 }
 
-/* — Before / after: only TR + EN, only real cases uploaded in the admin (never on DE: HWG §11) */
+/* — Before / after: only TR + EN, only real cases uploaded in the admin (not on DE: HWG §11). Legal review pending. */
 const BA_TEXT = {
   tr: { h: 'Önce ve sonra', s: 'Hastalarımızın izniyle paylaştığımız gerçek sonuçlar. Karşılaştırmak için çizgiyi kaydırın.', before: 'Önce', after: 'Sonra', slider: 'Önce ve sonra fotoğrafını karşılaştır', note: 'Fotoğraflar hastalarımızın yazılı onayıyla paylaşılmıştır. Sonuçlar kişiden kişiye farklılık gösterir ve bir garanti niteliği taşımaz.', cta: 'Ücretsiz değerlendirme isteyin' },
   en: { h: 'Before and after', s: 'Real results, shared with our patients’ permission. Drag the line to compare.', before: 'Before', after: 'After', slider: 'Compare before and after photo', note: 'Photos are shared with our patients’ written consent. Results vary from person to person and are not a guarantee.', cta: 'Request a free assessment' },
@@ -569,8 +567,8 @@ export function BeforeAfter({ locale, d, cases }) {
 export function BlogTeaser({ locale, d, posts }) {
   if (!posts?.length) return null;
   const t = BLOG_TEXT[locale];
-  const H = { de: 'Aus unserem Blog', tr: 'Blogdan', en: 'From our blog', es: 'De nuestro blog' }[locale];
-  const S = { de: 'Wissenswertes zu Behandlung, Reise und Nachsorge.', tr: 'Tedavi, seyahat ve tedavi sonrası süreç hakkında bilmeniz gerekenler.', en: 'What to know about treatment, travel and aftercare.', es: 'Lo que conviene saber sobre el tratamiento, el viaje y el seguimiento.' }[locale];
+  const H = { de: 'Artikel', tr: 'Makaleler', en: 'Articles' }[locale];
+  const S = { de: 'Wissenswertes zu Adipositas, Diabetes und Behandlung.', tr: 'Obezite, diyabet ve tedavi süreci hakkında bilmeniz gerekenler.', en: 'What to know about obesity, diabetes and treatment.' }[locale];
   const fmt = new Intl.DateTimeFormat(t.date, { dateStyle: 'long', timeZone: 'Europe/Istanbul' });
   return (
     <section className="sec" id="blog">
@@ -605,7 +603,7 @@ export function BlogTeaser({ locale, d, posts }) {
 export function ContactBlock({ h, fp, settings, headingTag = 'h2' }) {
   const phone = settings.contact?.phone || '';
   const email = settings.contact?.email || '';
-  const address = settings.contact?.address || 'Antalya, Türkiye';
+  const address = settings.contact?.address || DEFAULT_ADDRESS;
   const H = headingTag;
   return (
     <section className="sec sec--soft" id="contact">
@@ -639,7 +637,7 @@ export function ContactBlock({ h, fp, settings, headingTag = 'h2' }) {
   );
 }
 
-/* — Why Esviora (merged with About): intro + links on the left, three reasons on the right */
+/* — About the doctor: intro + quote + link on the left, focus areas and milestones on the right */
 export function WhyUs({ locale, h }) {
   const hrefs = [pageHref(locale, 'about'), `/${locale}#journey`, `/${locale}#quality`];
   return (
@@ -648,6 +646,7 @@ export function WhyUs({ locale, h }) {
         <div className="whyus-copy">
           <h2 className="h2">{h.why.h}</h2>
           <p className="lead">{h.about.p}</p>
+          {h.about.quote ? <blockquote className="whyus-quote">“{h.about.quote}”</blockquote> : null}
           <ul className="llist">
             {h.about.links.slice(0, 1).map(([title, text], i) => (
               <li key={title}>
@@ -672,7 +671,7 @@ export function WhyUs({ locale, h }) {
               </span>
             </li>
           ))}
-          {h.facts.slice(2, 3).map(([title, text]) => (
+          {h.facts.map(([title, text]) => (
             <li key={title} className="reason">
               <span className="reason-icon"><Icon name="file" size={20} /></span>
               <span className="reason-text">
@@ -691,7 +690,7 @@ export function WhyUs({ locale, h }) {
 export function ContactV({ locale, d, h, fp, settings, wa, headingTag = 'h2' }) {
   const phone = settings.contact?.phone || '';
   const email = settings.contact?.email || '';
-  const address = settings.contact?.address || 'Antalya, Türkiye';
+  const address = settings.contact?.address || DEFAULT_ADDRESS;
   const inquiryHref = `/${locale}/${d.inquiryPath}`;
   const H = headingTag;
   const ways = [

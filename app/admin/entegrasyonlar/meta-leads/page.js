@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 const ENDPOINT = `${process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://YOUR_PROJECT_REF.supabase.co'}/functions/v1/sheet-import`;
 
-const script = (token) => `// Esviora — Meta lead formu → CRM aktarımı
+const script = (token) => `// Kavlakoğlu — Meta lead formu → CRM aktarımı
 // Kurulum: bu kodu yapıştırın, üstten "kur" fonksiyonunu seçip bir kez Çalıştır'a basın.
 const ENDPOINT = '${ENDPOINT}';
 const TOKEN = '${token}';

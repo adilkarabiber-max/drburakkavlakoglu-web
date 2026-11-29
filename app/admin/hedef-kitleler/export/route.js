@@ -15,7 +15,7 @@ export async function GET(request) {
 
   const sp = request.nextUrl.searchParams;
   const kat = Object.keys(CAT_LABEL).includes(sp.get('kat')) ? sp.get('kat') : null;
-  const dil = ['de', 'tr', 'en', 'es'].includes(sp.get('dil')) ? sp.get('dil') : null;
+  const dil = ['tr', 'en', 'de'].includes(sp.get('dil')) ? sp.get('dil') : null;
   const ulke = /^[A-Z]{2}$/.test(sp.get('ulke') || '') ? sp.get('ulke') : null;
 
   const { data: leads } = await supabase.from('leads').select('id, full_name, phone_e164, email, locale, status, created_at, details, treatment_categories(key)').limit(10000);
@@ -34,7 +34,7 @@ export async function GET(request) {
     const last = parts.join(' ');
     lines.push([esc(c.email), esc(c.phone, false), esc(first), esc(last), esc(c.country === 'OTHER' ? '' : c.country)].join(','));
   }
-  const name = `esviora-kitle${kat ? `-${kat}` : ''}${dil ? `-${dil}` : ''}${ulke ? `-${ulke}` : ''}-${new Date().toISOString().slice(0, 10)}.csv`;
+  const name = `kavlakoglu-kitle${kat ? `-${kat}` : ''}${dil ? `-${dil}` : ''}${ulke ? `-${ulke}` : ''}-${new Date().toISOString().slice(0, 10)}.csv`;
   return new NextResponse('﻿' + lines.join('\n'), {
     headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="${name}"`, 'Cache-Control': 'no-store' },
   });

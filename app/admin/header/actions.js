@@ -43,7 +43,7 @@ export async function saveHero(payload) {
   return { ok: true };
 }
 
-const CATS = ['bariatric', 'plastic', 'hair', 'dental', 'eye', 'face'];
+const CATS = ['bariatric', 'metabolic', 'oncologic'];
 
 export async function saveTreatmentMedia(map) {
   const supabase = await createClient();
@@ -73,7 +73,7 @@ export async function saveTreatmentMedia(map) {
 }
 
 // Patient testimonial videos (home page, reviews section)
-const LANGS = ['de', 'tr', 'en', 'es'];
+const LANGS = ['tr', 'en', 'de'];
 const ownVideo = (u) => typeof u === 'string' && ((u.startsWith(BASE) && /^videos\/[a-z0-9-]+\.(mp4|webm)$/.test(u.slice(BASE.length))) || /^\/videos\/[a-z0-9-]+\.mp4$/.test(u));
 const ownPoster = (u) => typeof u === 'string' && ((u.startsWith(BASE) && /^videos\/[a-z0-9-]+\.webp$/.test(u.slice(BASE.length))) || /^\/videos\/[a-z0-9-]+\.jpg$/.test(u));
 

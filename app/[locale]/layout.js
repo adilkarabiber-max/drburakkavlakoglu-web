@@ -6,12 +6,11 @@ import Link from 'next/link';
 import localFont from 'next/font/local';
 import '../site.css';
 import Logo from '@/components/Logo';
-import { LicenceLogos } from '@/components/TrustChips';
 import Icon from '@/components/Icon';
 import MenuCloser from '@/components/MenuCloser';
 import Flag from '@/components/Flag';
 import { LOCALES, isLocale, getDict, SITE_URL, CATEGORY_KEYS } from '@/lib/i18n';
-import { getHome, pageHref } from '@/lib/home-content';
+import { getHome, pageHref, DEFAULT_ADDRESS } from '@/lib/home-content';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { blogLocales, BLOG_TEXT } from '@/lib/blog';
 import { cleanTracking, gtmIds } from '@/lib/tracking';
@@ -22,9 +21,9 @@ import SiteEvents from '@/components/SiteEvents';
 import { SiteConfigProvider } from '@/components/SiteConfig';
 import { localeConfig, enabledCountries } from '@/lib/site-config';
 
-const CC_LABEL = { de: 'Cookie-Einstellungen', tr: 'Çerez ayarları', en: 'Cookie settings', es: 'Configuración de cookies' };
+const CC_LABEL = { de: 'Cookie-Einstellungen', tr: 'Çerez ayarları', en: 'Cookie settings' };
 
-// Google Sans (OFL) – variable 400–700, subset to Latin + Latin Extended-A (DE/TR/EN/ES)
+// Google Sans (OFL) – variable 400–700, Latin + Latin Extended-A (TR/EN/DE)
 const googleSans = localFont({
   src: '../fonts/GoogleSans-Variable.woff',
   weight: '400 700',
@@ -33,7 +32,8 @@ const googleSans = localFont({
   display: 'swap',
 });
 
-const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB', es: 'ES' };
+const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB' };
+const BRAND = 'Prof. Dr. Burak Kavlakoğlu';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -50,9 +50,9 @@ export async function generateMetadata({ params }) {
   return {
     ...(tr.gsc ? { verification: { google: tr.gsc } } : {}),
     metadataBase: new URL(SITE_URL),
-    title: { default: d.meta.title, template: '%s | Esviora Health Travel' },
+    title: { default: d.meta.title, template: `%s | ${BRAND}` },
     description: d.meta.description,
-    openGraph: { siteName: 'Esviora Health Travel', locale, type: 'website', images: [{ url: '/icon-512.png', width: 512, height: 512 }] },
+    openGraph: { siteName: BRAND, locale, type: 'website', images: [{ url: '/icon-512.png', width: 512, height: 512 }] },
     icons: { icon: [{ url: '/icon-64.png', sizes: '64x64', type: 'image/png' }, { url: '/icon-512.png', sizes: '512x512', type: 'image/png' }], apple: '/apple-icon.png' },
   };
 }
@@ -61,7 +61,6 @@ const LEGAL_LINK = {
   de: { imprint: 'Impressum', privacy: 'Datenschutz', cookies: 'Cookie-Richtlinie' },
   tr: { imprint: 'Künye', privacy: 'Gizlilik ve KVKK', cookies: 'Çerez politikası' },
   en: { imprint: 'Imprint', privacy: 'Privacy policy', cookies: 'Cookie policy' },
-  es: { imprint: 'Aviso legal', privacy: 'Política de privacidad', cookies: 'Política de cookies' },
 };
 
 export default async function SiteLayout({ children, params }) {
@@ -77,16 +76,18 @@ export default async function SiteLayout({ children, params }) {
   const wa = whatsappNumber(settings);
   const phone = settings.contact?.phone || '';
   const email = settings.contact?.email || '';
-  const address = settings.contact?.address || 'Antalya, Türkiye';
+  const address = settings.contact?.address || DEFAULT_ADDRESS;
+  const faqHref = pageHref(locale, 'faq');
   const social = settings.social || {};
-  const socialLinks = ['instagram', 'facebook', 'youtube', 'linkedin'].filter((k) => typeof social[k] === 'string' && social[k].startsWith('https://'));
+  const socialLinks = ['instagram', 'facebook', 'youtube', 'tiktok', 'linkedin'].filter((k) => typeof social[k] === 'string' && social[k].startsWith('https://'));
   // Always-visible buttons; links come from site_settings (social.facebook / social.instagram / contact.whatsapp) once entered
   const link = (k) => (typeof social[k] === 'string' && social[k].startsWith('https://') ? social[k] : '#');
   const socialButtons = [
-    { k: 'facebook', label: 'Facebook', href: link('facebook') },
     { k: 'instagram', label: 'Instagram', href: link('instagram') },
+    { k: 'facebook', label: 'Facebook', href: link('facebook') },
+    { k: 'youtube', label: 'YouTube', href: link('youtube') },
     { k: 'whatsapp', label: 'WhatsApp', href: wa ? `https://wa.me/${wa}` : '#' },
-  ];
+  ].filter((b) => b.href !== '#');
 
   const { enabled: activeLocales } = localeConfig(settings);
   const countries = enabledCountries(settings);
@@ -95,12 +96,12 @@ export default async function SiteLayout({ children, params }) {
 
   const orgJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalBusiness',
-    name: 'Esviora Health Travel',
+    '@type': 'Physician',
+    name: BRAND,
     url: SITE_URL,
-    areaServed: ['DE', 'AT', 'CH', 'TR', 'GB'],
-    address: { '@type': 'PostalAddress', addressLocality: 'Antalya', addressCountry: 'TR' },
-    availableLanguage: ['de', 'tr', 'en'],
+    ...(phone ? { telephone: phone } : {}),
+    address: { '@type': 'PostalAddress', streetAddress: 'Vital Fulya Plaza, Teşvikiye Mh.', addressLocality: 'Şişli, İstanbul', addressCountry: 'TR' },
+    availableLanguage: ['tr', 'en', 'de'],
     ...(socialLinks.length ? { sameAs: socialLinks.map((k) => social[k]) } : {}),
   };
 
@@ -126,7 +127,7 @@ export default async function SiteLayout({ children, params }) {
 
         <header className="hdr">
           <div className="wrap hdr-in">
-            <Link href={`/${locale}`} aria-label="Esviora Health Travel" className="hdr-logo">
+            <Link href={`/${locale}`} aria-label={BRAND} className="hdr-logo">
               <Logo height={38} />
             </Link>
             <nav className="mainnav hide-m" aria-label="Main">
@@ -159,8 +160,7 @@ export default async function SiteLayout({ children, params }) {
                 </div>
               </div>
               <Link href={aboutHref}>{h.nav.about}</Link>
-              <a href={`/${locale}#journey`}>{h.nav.journey}</a>
-              <a href={`/${locale}#quality`}>{h.nav.quality}</a>
+              <Link href={faqHref}>{h.nav.faq}</Link>
               {hasBlog ? <Link href={`/${locale}/blog`}>{BLOG_TEXT[locale].nav}</Link> : null}
               <Link href={inquiryHref}>{h.nav.ask}</Link>
             </nav>
@@ -202,8 +202,7 @@ export default async function SiteLayout({ children, params }) {
                   ))}
                   <hr />
                   <Link href={aboutHref}>{h.nav.about}</Link>
-                  <a href={`/${locale}#journey`}>{h.nav.journey}</a>
-                  <a href={`/${locale}#quality`}>{h.nav.quality}</a>
+                  <Link href={faqHref}>{h.nav.faq}</Link>
                   {hasBlog ? <Link href={`/${locale}/blog`}>{BLOG_TEXT[locale].nav}</Link> : null}
                   <Link href={inquiryHref}>{h.nav.ask}</Link>
                   <Link href={contactHref} className="btn btn--dark btn--block">{h.nav.contact}</Link>
@@ -232,7 +231,6 @@ export default async function SiteLayout({ children, params }) {
                   </div>
                 </div>
               </div>
-              <LicenceLogos certs={d.certs} className="licences licences--footer" footer />
               <div className="ftr-actions">
                 {phone ? (
                   <a className="btn btn--outlineLight" href={`tel:${phone.replace(/\s/g, '')}`}>
@@ -252,8 +250,7 @@ export default async function SiteLayout({ children, params }) {
               <div className="stack">
                 <strong>{h.footer.links}</strong>
                 <Link href={aboutHref}>{h.nav.about}</Link>
-                <a href={`/${locale}#journey`}>{h.nav.journey}</a>
-                <a href={`/${locale}#quality`}>{h.nav.quality}</a>
+                <Link href={faqHref}>{h.nav.faq}</Link>
                 {hasBlog ? <Link href={`/${locale}/blog`}>{BLOG_TEXT[locale].nav}</Link> : null}
                 <Link href={inquiryHref}>{h.nav.ask}</Link>
                 <Link href={contactHref}>{h.nav.contact}</Link>
@@ -280,7 +277,7 @@ export default async function SiteLayout({ children, params }) {
             </div>
 
             <div className="ftr-bottom">
-              <span>© {new Date().getFullYear()} Esviora Health Travel</span>
+              <span>© {new Date().getFullYear()} {BRAND}</span>
             </div>
             <p className="ftr-facil">{d.footer.facil}</p>
           </div>

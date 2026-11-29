@@ -19,7 +19,7 @@ const SECTIONS = [
   ['diller', 'Site dilleri', 'Dilleri aç / kapat'],
   ['ulkeler', 'Ülke kodları', 'Formlardaki ülke listesi'],
 ];
-const LANGS = [['de', 'Almanca'], ['tr', 'Türkçe'], ['en', 'İngilizce'], ['es', 'İspanyolca']];
+const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca']];
 const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB', es: 'ES', fr: 'FR' };
 const SOON = [['fr', 'Fransızca']];
 
@@ -87,12 +87,12 @@ export default async function Settings({ searchParams }) {
           <div className="form-grid">
             <label className="field">Telefon<input className="inp" name="phone" defaultValue={c.phone || ''} placeholder="+90 553 771 78 10" maxLength={40} inputMode="tel" /></label>
             <label className="field">WhatsApp numarası<input className="inp" name="whatsapp" defaultValue={c.whatsapp || ''} placeholder="+905537717810" maxLength={30} inputMode="tel" /><span className="hint">Ülke koduyla, boşluksuz. Sağ alttaki WhatsApp butonu bu numaraya gider.</span></label>
-            <label className="field">E-posta<input className="inp" type="email" name="email" defaultValue={c.email || ''} placeholder="info@esviora.com" maxLength={160} /></label>
-            <label className="field">Adres<input className="inp" name="address" defaultValue={c.address || ''} placeholder="Muratpaşa, Antalya, Türkiye" maxLength={200} /></label>
+            <label className="field">E-posta<input className="inp" type="email" name="email" defaultValue={c.email || ''} placeholder="info@drburakkavlakoglu.com" maxLength={160} /></label>
+            <label className="field">Adres<input className="inp" name="address" defaultValue={c.address || ''} placeholder="Şişli, İstanbul" maxLength={200} /></label>
           </div>
           <h3 className="h2" style={{ fontSize: 14 }}>Sosyal medya</h3>
           <div className="form-grid">
-            {[['instagram', 'Instagram', 'https://instagram.com/esviora'], ['facebook', 'Facebook', 'https://facebook.com/esviora'], ['youtube', 'YouTube', 'https://youtube.com/@esviora'], ['linkedin', 'LinkedIn', 'https://linkedin.com/company/esviora']].map(([k, l, ph]) => (
+            {[['instagram', 'Instagram', 'https://instagram.com/...'], ['facebook', 'Facebook', 'https://facebook.com/...'], ['youtube', 'YouTube', 'https://youtube.com/...'], ['linkedin', 'LinkedIn', 'https://linkedin.com/company/esviora']].map(([k, l, ph]) => (
               <label key={k} className="field">{l}<input className="inp" name={k} defaultValue={so[k] || ''} placeholder={ph} maxLength={300} /></label>
             ))}
           </div>

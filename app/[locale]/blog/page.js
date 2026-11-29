@@ -35,7 +35,7 @@ export default async function BlogIndex({ params }) {
         <div className="blog-hero-bg" aria-hidden="true"><HeroLines /></div>
         <div className="wrap blog-hero-in">
           <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href={`/${locale}`}>Esviora</Link>
+            <Link href={`/${locale}`}>{"Prof. Dr. Burak Kavlakoğlu"}</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{t.h}</span>
           </nav>

@@ -238,7 +238,7 @@ export default async function Seo({ searchParams }) {
             {kwSaved ? <form action={seedKeywordGroups}><input type="hidden" name="back" value={isAds ? 'reklam' : 'kelimeler'} /><button className="btn btn--ghost" type="submit">Eksik önerilen grupları ekle</button></form> : null}
             <a className="btn btn--ghost" href="#yeni-grup">Yeni grup oluştur</a>
           </div>
-          <p className="hint">{isAds ? 'Satın alma niyetli aramalar (Türkiye / Antalya / yurt dışı) ve marka: Google Ads kampanyaları için. ' : 'Bilgi aramaları, genel terimler ve marka: blog ve sayfa içerikleri için. '}Bir grubu diğer listeye taşımak için “Düzenle → Kullanım”. Kaynak: Google Ads Anahtar Kelime Planlayıcı · {KW_SOURCE.range}</p>
+          <p className="hint">{isAds ? 'Satın alma niyetli aramalar (Türkiye / İstanbul / yurt dışı) ve marka: Google Ads kampanyaları için. ' : 'Bilgi aramaları, genel terimler ve marka: blog ve sayfa içerikleri için. '}Bir grubu diğer listeye taşımak için “Düzenle → Kullanım”. Kaynak: Google Ads Anahtar Kelime Planlayıcı · {KW_SOURCE.range}</p>
 
           {kwGroups.length ? (
             ['de', 'en', 'tr'].map((lang) => {
@@ -404,7 +404,7 @@ function KwForm({ g, pages, action }) {
   return (
     <form action={action} className="stack-sm" style={{ marginTop: 10 }}>
       <input type="hidden" name="id" value={g.id} />
-      <label className="field">Grup adı<input className="inp" name="name" defaultValue={g.name} maxLength={80} required placeholder="ör. Obezite · Antalya" /></label>
+      <label className="field">Grup adı<input className="inp" name="name" defaultValue={g.name} maxLength={80} required placeholder="ör. Obezite · İstanbul" /></label>
       <div className="form-grid">
         <label className="field">Dil<select className="inp" name="locale" defaultValue={g.locale}>{Object.entries(KW_LANG).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label className="field">Konum<select className="inp" name="location" defaultValue={g.location}>{Object.entries(KW_LOCATIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>

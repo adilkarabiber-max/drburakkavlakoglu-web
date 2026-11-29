@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/server';
 import { slugify } from '@/lib/blog';
 
 const LOCALES = ['de', 'tr', 'en'];
-const CATS = ['bariatric', 'plastic', 'hair', 'dental', 'eye', 'face'];
+const CATS = ['bariatric', 'metabolic', 'oncologic'];
 const IMG = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const MAX_IMG = 5 * 1024 * 1024;
 

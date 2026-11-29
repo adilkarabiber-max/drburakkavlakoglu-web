@@ -1487,3 +1487,13 @@ html, body { overflow-x: clip; }
 .legal-tbl th { background: var(--soft, #f4f6fa); color: var(--navy); font-weight: 600; white-space: nowrap; }
 .legal-tbl tr:last-child td { border-bottom: 0; }
 .ftr-legal a { color: inherit; }
+
+/* ===== Doctor site additions ===== */
+.whyus-quote { margin: 4px 0 0; padding: 14px 18px; border-left: 3px solid var(--gold); background: rgba(105, 209, 199, .08); border-radius: 0 12px 12px 0; font-size: 15.5px; line-height: 1.6; color: var(--ink); font-style: italic; }
+.tp-risks { max-width: 860px; }
+.prose-page { max-width: 860px; }
+.prose-page h2 { margin-top: 32px; }
+.bio-list { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--body); }
+.bio-job { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.bio-job strong { color: var(--ink); }
+.bio-job span { color: var(--muted); font-size: 14px; }

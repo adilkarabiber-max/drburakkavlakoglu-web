@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   if (!isLocale(locale)) return {};
   const p = await getPost(locale, slug);
   if (!p) return {};
-  const title = p.meta_title || `${p.title} – Esviora`;
+  const title = p.meta_title || `${p.title} – Prof. Dr. Burak Kavlakoğlu`;
   const description = p.meta_description || p.excerpt || '';
   const path = `/${locale}/blog/${p.slug}`;
   const meta = {
@@ -58,13 +58,13 @@ export default async function BlogPost({ params }) {
         inLanguage: locale,
         mainEntityOfPage: url,
         ...(p.cover_url ? { image: p.cover_url } : {}),
-        author: { '@type': 'Organization', name: 'Esviora Health Travel', url: SITE_URL },
-        publisher: { '@type': 'Organization', name: 'Esviora Health Travel', url: SITE_URL },
+        author: { '@type': 'Physician', name: 'Prof. Dr. Burak Kavlakoğlu', url: SITE_URL },
+        publisher: { '@type': 'Physician', name: 'Prof. Dr. Burak Kavlakoğlu', url: SITE_URL },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Esviora', item: `${SITE_URL}/${locale}` },
+          { '@type': 'ListItem', position: 1, name: 'Prof. Dr. Burak Kavlakoğlu', item: `${SITE_URL}/${locale}` },
           { '@type': 'ListItem', position: 2, name: t.h, item: `${SITE_URL}/${locale}/blog` },
           { '@type': 'ListItem', position: 3, name: p.title, item: url },
         ],
@@ -79,7 +79,7 @@ export default async function BlogPost({ params }) {
         <div className="blog-hero-bg" aria-hidden="true"><HeroLines /></div>
         <div className="wrap blog-hero-in">
           <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href={`/${locale}`}>Esviora</Link>
+            <Link href={`/${locale}`}>{"Prof. Dr. Burak Kavlakoğlu"}</Link>
             <span aria-hidden="true">/</span>
             <Link href={`/${locale}/blog`}>{t.h}</Link>
             <span aria-hidden="true">/</span>

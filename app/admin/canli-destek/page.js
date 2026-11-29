@@ -93,7 +93,7 @@ export default async function LiveSupport({ searchParams }) {
               {msgs.map((m) => (
                 <div key={m.id} className={`lcx-msg lcx-msg--${m.sender}`}>
                   <p>{m.body}</p>
-                  <time>{m.sender === 'staff' ? 'Esviora · ' : ''}{formatDate(m.created_at)}</time>
+                  <time>{m.sender === 'staff' ? 'Ekip · ' : ''}{formatDate(m.created_at)}</time>
                 </div>
               ))}
             </div>
