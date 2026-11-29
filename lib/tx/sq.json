@@ -54,7 +54,7 @@
 "Revision": "Rishikim (operacion i përsëritur)",
 "Not sure yet": "Ende nuk jam i sigurt",
 "Type 2 diabetes": "Diabeti i tipit 2",
-"Transit bipartition": "Bipartcioni transit",
+"Transit bipartition": "Bipartition transit",
 "Metabolic surgery": "Kirurgjia metabolike",
 "Stomach cancer": "Kanceri i stomakut",
 "Pancreatic cancer": "Kanceri i pankreasit",
@@ -249,9 +249,9 @@
 "Metabolic surgery: surgical treatment of type 2 diabetes and obesity; how it works, who it suits, methods, tests and risks. Prof. Dr. Burak Kavlakoğlu.": "Kirurgjia metabolike: trajtimi kirurgjik i diabetit të tipit 2 dhe i obezitetit; si funksionon, për kë është, metodat, analizat dhe rreziqet. Prof. Dr. Burak Kavlakoğlu.",
 "Metabolic surgery aims to treat a metabolic disease surgically. It includes operations that bring both diabetes and obesity under control together. Besides patients with obesity, it can also be used for type 2 diabetes in people of normal weight.": "Kirurgjia metabolike synon të trajtojë kirurgjikisht një sëmundje metabolike. Përfshin operacione që vënë nën kontroll njëkohësisht diabetin dhe obezitetin. Përveç pacientëve me obezitet, mund të përdoret edhe për diabetin e tipit 2 te njerëzit me peshë normale.",
 "Methods developed to treat type 2 diabetes, suitable for both obese and normal-weight patients. Which one suits you is decided after examination and tests.": "Metoda të zhvilluara për trajtimin e diabetit të tipit 2, të përshtatshme si për pacientët me obezitet ashtu edhe për ata me peshë normale. Cila ju përshtatet vendoset pas ekzaminimit dhe analizave.",
-"Transit bipartition (TB)": "Bipartcioni transit (TB)",
+"Transit bipartition (TB)": "Bipartition transit (TB)",
 "In addition to a sleeve, the last part of the small intestine is connected to the stomach, stimulating gut hormones.": "Përveç mëngës, pjesa e fundit e zorrës së hollë lidhet me stomakun, duke stimuluar hormonet e zorrës.",
-"Loop transit bipartition (SASI)": "Bipartcioni transit me lak (SASI)",
+"Loop transit bipartition (SASI)": "Bipartition transit me lak (SASI)",
 "A single-anastomosis, technically simpler variant of transit bipartition.": "Një variant me një anastomozë, teknikisht më i thjeshtë, i bipartcionit transit.",
 "Sleeve + duodeno-ileal interposition": "Mëngë + interpozicion duodeno-ileal",
 "Together with a sleeve, segments of the small intestine are repositioned to increase the hormonal effect.": "Bashkë me mëngën, segmente të zorrës së hollë rivendosen për të rritur efektin hormonal.",
@@ -688,5 +688,6 @@
 "Articles": "Artikuj",
 "What to know about obesity, diabetes and treatment.": "Çfarë duhet ditur për obezitetin, diabetin dhe trajtimin.",
 "Show less": "Shfaq më pak",
-"touch": "kontaktoni"
+"touch": "kontaktoni",
+"reviews": "vlerësime"
 }
