@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca']];
-const MAX = 40;
+const MAX = 200;
 const blank = () => ({ source: 'google', name: '', country: '', rating: 5, date: '', text: '', locales: ['tr', 'en', 'de'] });
 
 export default function TestimonialsEditor({ initial, save }) {

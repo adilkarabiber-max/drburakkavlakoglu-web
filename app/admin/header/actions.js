@@ -131,7 +131,7 @@ export async function saveTestimonials(payload) {
       locales: (Array.isArray(x?.locales) ? x.locales : []).filter((l) => LANGS.includes(l)),
     }))
     .filter((x) => x.name && x.text)
-    .slice(0, 40);
+    .slice(0, 200);
 
   const { error } = await supabase.from('site_settings').upsert({ key: 'testimonials', value: { items }, is_public: true, updated_at: new Date().toISOString() }, { onConflict: 'key' });
   if (error) return { ok: false, error: 'Kaydedilemedi. Lütfen tekrar deneyin.' };
