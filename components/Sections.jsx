@@ -272,11 +272,12 @@ export function Journey({ locale, d, h }) {
 /* Scrolling customer reviews (real reviews, stored in site_settings.testimonials) */
 const T_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z';
 export function Testimonials({ locale, h, settings }) {
-  const items = (settings?.testimonials?.items || []).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale)));
+  const manual = (settings?.testimonials?.items || []).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale)));
+  const items = [...(settings?.google_reviews?.items || []), ...manual];
   const videos = (settings?.patient_videos?.items || []).filter((v) => v?.url && (v.locales || []).includes(locale));
   if (!items.length && !videos.length) return null;
   const tp = settings?.reviews?.trustpilot_url;
-  const g = settings?.reviews?.google_url;
+  const g = settings?.google_reviews?.url || settings?.reviews?.google_url;
   const fmt = (v) => {
     try {
       return new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${v}-01`));
@@ -308,7 +309,7 @@ export function Testimonials({ locale, h, settings }) {
         <span className="tcm-who">
           <span className="tcm-avatar" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span>
           <span className="tcm-meta">
-            <strong>{r.name}{r.country ? <span className="tcm-cc"> · {r.country}</span> : null}</strong>
+            <strong>{r.author_url ? <a href={r.author_url} target="_blank" rel="noopener noreferrer">{r.name}</a> : r.name}{r.country ? <span className="tcm-cc"> · {r.country}</span> : null}</strong>
             {r.date ? <span>{fmt(r.date)}</span> : null}
           </span>
         </span>
