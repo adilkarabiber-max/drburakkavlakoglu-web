@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import Icon from '@/components/Icon';
 import { trackLead } from '@/components/Consent';
+import { tx, withExtra } from '@/lib/tx';
 
 // Live support box: greeting → topic → "write on WhatsApp" button (prefilled with the topic).
 // Without a WhatsApp number it falls back to the short form saved for the team. Replies written in the panel appear here while the visitor is on the site.
@@ -52,7 +53,8 @@ const T = {
     waMsg: (t) => (t ? `Hello, I'd like information about ${t}.` : 'Hello, I have a question.'),
   },
 };
-const LOC = { de: 'de-DE', tr: 'tr-TR', en: 'en-GB' };
+withExtra(T);
+const LOC = { de: 'de-DE', tr: 'tr-TR', en: 'en-GB', sq: 'sq-AL', fr: 'fr-FR' };
 const fmt = (d, l) => new Date(d).toLocaleTimeString(LOC[l] || 'en-GB', { hour: '2-digit', minute: '2-digit' });
 
 export default function LiveChat({ locale, topics, wa }) {

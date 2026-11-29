@@ -4,7 +4,7 @@ import YouTubeLite from '@/components/YouTubeLite';
 import VideoRow from '@/components/VideoRow';
 import ReviewText from '@/components/ReviewText';
 
-const RT = { tr: { more: 'Devamını gör', less: 'Daha az göster' }, en: { more: 'Read more', less: 'Show less' }, de: { more: 'Weiterlesen', less: 'Weniger anzeigen' } };
+const RT = withExtra({ tr: { more: 'Devamını gör', less: 'Daha az göster' }, en: { more: 'Read more', less: 'Show less' }, de: { more: 'Weiterlesen', less: 'Weniger anzeigen' } });
 import { GOOGLE_REVIEW_ITEMS, TRUSTPILOT_REVIEW_ITEMS } from '@/lib/reviews-data';
 
 // Trustpilot and Google reviews alternating
@@ -22,6 +22,7 @@ import HeroSlides from '@/components/HeroSlides';
 import PatientVideos from '@/components/PatientVideos';
 import JourneyFx from '@/components/JourneyFx';
 import { BLOG_TEXT } from '@/lib/blog';
+import { tx, withExtra } from '@/lib/tx';
 
 const JOURNEY_ICONS = ['clipboard', 'stetho', 'file', 'hospital', 'calendar'];
 const WHY_ICONS = ['pulse', 'hospital', 'badge'];
@@ -304,7 +305,7 @@ const regionName = (cc, l) => {
 };
 const T_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z';
 export function Testimonials({ locale, h, settings }) {
-  const manual = (settings?.testimonials?.items?.length ? settings.testimonials.items : mixReviews(TRUSTPILOT_REVIEW_ITEMS, GOOGLE_REVIEW_ITEMS)).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale)));
+  const manual = (settings?.testimonials?.items?.length ? settings.testimonials.items : mixReviews(TRUSTPILOT_REVIEW_ITEMS, GOOGLE_REVIEW_ITEMS)).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale) || ((locale === 'sq' || locale === 'fr') && x.locales.includes('en'))));
   const items = [...(settings?.google_reviews?.items || []), ...manual].slice(0, 36);
   const videos = (settings?.patient_videos?.items || []).filter((v) => v?.url && (v.locales || []).includes(locale));
   const vt = VIDEO_TEXT[locale] || VIDEO_TEXT.en;
@@ -313,7 +314,7 @@ export function Testimonials({ locale, h, settings }) {
   const g = settings?.google_reviews?.url || settings?.reviews?.google_url;
   const fmt = (v) => {
     try {
-      return new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${v}-01`));
+      return new Intl.DateTimeFormat({ tr: 'tr-TR', de: 'de-DE', sq: 'sq-AL', fr: 'fr-FR' }[locale] || 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${v}-01`));
     } catch {
       return v;
     }
@@ -613,8 +614,8 @@ export function BeforeAfter({ locale, d, cases }) {
 export function BlogTeaser({ locale, d, posts }) {
   if (!posts?.length) return null;
   const t = BLOG_TEXT[locale];
-  const H = { de: 'Artikel', tr: 'Makaleler', en: 'Articles' }[locale];
-  const S = { de: 'Wissenswertes zu Adipositas, Diabetes und Behandlung.', tr: 'Obezite, diyabet ve tedavi süreci hakkında bilmeniz gerekenler.', en: 'What to know about obesity, diabetes and treatment.' }[locale];
+  const H = withExtra({ de: 'Artikel', tr: 'Makaleler', en: 'Articles' })[locale];
+  const S = withExtra({ de: 'Wissenswertes zu Adipositas, Diabetes und Behandlung.', tr: 'Obezite, diyabet ve tedavi süreci hakkında bilmeniz gerekenler.', en: 'What to know about obesity, diabetes and treatment.' })[locale];
   const fmt = new Intl.DateTimeFormat(t.date, { dateStyle: 'long', timeZone: 'Europe/Istanbul' });
   return (
     <section className="sec" id="blog">

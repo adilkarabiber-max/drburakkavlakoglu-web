@@ -20,8 +20,9 @@ import Consent, { ConsentLink } from '@/components/Consent';
 import SiteEvents from '@/components/SiteEvents';
 import { SiteConfigProvider } from '@/components/SiteConfig';
 import { localeConfig, enabledCountries } from '@/lib/site-config';
+import { tx, withExtra } from '@/lib/tx';
 
-const CC_LABEL = { de: 'Cookie-Einstellungen', tr: 'Çerez ayarları', en: 'Cookie settings' };
+const CC_LABEL = withExtra({ de: 'Cookie-Einstellungen', tr: 'Çerez ayarları', en: 'Cookie settings' });
 
 // Google Sans (OFL) – variable 400–700, Latin + Latin Extended-A (TR/EN/DE)
 const googleSans = localFont({
@@ -32,7 +33,7 @@ const googleSans = localFont({
   display: 'swap',
 });
 
-const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB' };
+const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB', sq: 'AL', fr: 'FR' };
 const BRAND = 'Prof. Dr. Burak Kavlakoğlu';
 
 export function generateStaticParams() {
@@ -63,6 +64,7 @@ const LEGAL_LINK = {
   tr: { imprint: 'Künye', privacy: 'Gizlilik ve KVKK', cookies: 'Çerez politikası' },
   en: { imprint: 'Imprint', privacy: 'Privacy policy', cookies: 'Cookie policy' },
 };
+withExtra(LEGAL_LINK);
 
 export default async function SiteLayout({ children, params }) {
   const { locale } = await params;
@@ -102,7 +104,7 @@ export default async function SiteLayout({ children, params }) {
     url: SITE_URL,
     ...(phone ? { telephone: phone } : {}),
     address: { '@type': 'PostalAddress', streetAddress: 'Vital Fulya Plaza, Teşvikiye Mh.', addressLocality: 'Şişli, İstanbul', addressCountry: 'TR' },
-    availableLanguage: ['tr', 'en', 'de'],
+    availableLanguage: ['tr', 'en', 'de', 'sq', 'fr'],
     ...(socialLinks.length ? { sameAs: socialLinks.map((k) => social[k]) } : {}),
   };
 

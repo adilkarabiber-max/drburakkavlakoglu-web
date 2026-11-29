@@ -15,7 +15,7 @@ export async function GET(request) {
 
   const sp = request.nextUrl.searchParams;
   const kat = Object.keys(CAT_LABEL).includes(sp.get('kat')) ? sp.get('kat') : null;
-  const dil = ['tr', 'en', 'de'].includes(sp.get('dil')) ? sp.get('dil') : null;
+  const dil = ['tr', 'en', 'de', 'sq', 'fr'].includes(sp.get('dil')) ? sp.get('dil') : null;
   const ulke = /^[A-Z]{2}$/.test(sp.get('ulke') || '') ? sp.get('ulke') : null;
 
   const { data: leads } = await supabase.from('leads').select('id, full_name, phone_e164, email, locale, status, created_at, details, treatment_categories(key)').limit(10000);

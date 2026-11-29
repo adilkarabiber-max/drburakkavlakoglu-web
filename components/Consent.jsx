@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { sendEvent } from './SiteEvents';
+import { tx, withExtra } from '@/lib/tx';
 
 // Cookie consent (DSGVO/TTDSG, KVKK): analytics & ad tags load ONLY after "accept".
 // IDs come from site_settings.tracking (validated server-side in lib/tracking.js).
@@ -22,6 +23,7 @@ const T = {
   en: { h: 'Cookies & measurement', p: 'We use Google Analytics, Google Ads and Meta Pixel only with your consent, to improve our website and advertising. You can change your choice at any time via “Cookie settings” in the footer.', yes: 'Accept all', no: 'Necessary only', more: 'Privacy' },
   es: { h: 'Cookies y medición', p: 'Utilizamos Google Analytics, Google Ads y Meta Pixel solo con su consentimiento, para mejorar nuestro sitio web y nuestra publicidad. Puede cambiar su elección en cualquier momento mediante «Configuración de cookies» en el pie de página.', yes: 'Aceptar todo', no: 'Solo necesarias', more: 'Privacidad' },
 };
+withExtra(T);
 
 function addScript(src, id) {
   if (document.getElementById(id)) return;

@@ -13,8 +13,9 @@ import { FL } from '@/lib/files';
 import { CATEGORY_KEYS, DIAL, PHONE_PLACEHOLDER, DEFAULT_COUNTRY, countryOptions } from '@/lib/i18n';
 import { trackLead } from '@/components/Consent';
 import { useCountries, useWhatsApp } from '@/components/SiteConfig';
+import { tx, withExtra } from '@/lib/tx';
 
-const WA_TXT = { de: 'Oder direkt per WhatsApp schreiben', tr: "Ya da WhatsApp'tan yazın", en: 'Or message us on WhatsApp', es: 'O escríbanos por WhatsApp' };
+const WA_TXT = withExtra({ de: 'Oder direkt per WhatsApp schreiben', tr: "Ya da WhatsApp'tan yazın", en: 'Or message us on WhatsApp' });
 
 export default function HeroForm({ locale, t, errors, done, countries, treatmentNames, inquiryHref, residence: residenceAll = [], idp = 'hf', variant = 'card', initialCategory = '', procOptions = null, initialProc = '', bmiL: bmiProp = null, withFiles = false, listenBmi = false }) {
   const [name, setName] = useState('');

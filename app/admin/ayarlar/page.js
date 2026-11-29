@@ -19,7 +19,7 @@ const SECTIONS = [
   ['diller', 'Site dilleri', 'Dilleri aç / kapat'],
   ['ulkeler', 'Ülke kodları', 'Formlardaki ülke listesi'],
 ];
-const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca']];
+const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca'], ['sq', 'Arnavutça'], ['fr', 'Fransızca']];
 const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB', es: 'ES', fr: 'FR' };
 const SOON = [['fr', 'Fransızca']];
 

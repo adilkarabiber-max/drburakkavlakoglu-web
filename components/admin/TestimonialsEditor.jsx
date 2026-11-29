@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca']];
+const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca'], ['sq', 'Arnavutça'], ['fr', 'Fransızca']];
 const MAX = 200;
 const blank = () => ({ source: 'google', name: '', country: '', rating: 5, date: '', text: '', locales: ['tr', 'en', 'de'] });
 
