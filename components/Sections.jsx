@@ -696,7 +696,7 @@ export function WhyUs({ locale, h }) {
   const hrefs = [pageHref(locale, 'about'), `/${locale}#journey`, `/${locale}#quality`];
   return (
     <section className="sec sec--soft" id="why">
-      <div className="wrap whyus">
+      <div className="wrap whyus whyus--solo">
         <div className="whyus-copy">
           <h2 className="h2">{h.why.h}</h2>
           <p className="lead">{h.about.p}</p>
@@ -715,26 +715,6 @@ export function WhyUs({ locale, h }) {
             ))}
           </ul>
         </div>
-        <ul className="reasons">
-          {h.why.items.map(([title, text], i) => (
-            <li key={title} className="reason">
-              <span className="reason-icon"><Icon name={WHY_ICONS[i]} size={20} /></span>
-              <span className="reason-text">
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </span>
-            </li>
-          ))}
-          {h.facts.map(([title, text]) => (
-            <li key={title} className="reason">
-              <span className="reason-icon"><Icon name="file" size={20} /></span>
-              <span className="reason-text">
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
