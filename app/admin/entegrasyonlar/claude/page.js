@@ -73,7 +73,6 @@ export default async function ClaudeIntegration() {
         </div>
         <p className="hint">Tutarlar yaklaşıktır; metin uzunluğuna göre değişir. Türkçe ve Arapça metinler İngilizceye göre biraz daha fazla token harcar. Fatura API anahtarının sahibi olan Anthropic hesabına kesilir; Anthropic Console’dan aylık harcama limiti koyabilirsiniz.</p>
       </div>
-      </div>
     </Shell>
   );
 }
