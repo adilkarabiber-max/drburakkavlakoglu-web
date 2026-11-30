@@ -1777,3 +1777,23 @@ html[dir="rtl"] .tcm { direction: rtl; text-align: right; }
 html[dir="rtl"] input[type="tel"], html[dir="rtl"] input[type="email"], html[dir="rtl"] .ltr { direction: ltr; text-align: right; }
 html[dir="rtl"] .ico-arrow, html[dir="rtl"] svg.arrow { transform: scaleX(-1); }
 html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
+
+/* Before/after gallery */
+.bag { position: relative; }
+.bag-row { list-style: none; margin: 0; padding: 4px 2px 8px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.bag-row::-webkit-scrollbar { display: none; }
+.bag-row li { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; }
+.bag-item { display: block; width: 100%; padding: 0; border: 1px solid var(--glass-border); border-radius: var(--radius-lg, 20px); overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: var(--glass-shadow); }
+.bag-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .4s ease; }
+.bag-item:hover img { transform: scale(1.02); }
+.bag-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.bag-arrow { width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(0,96,135,.25); background: #fff; color: #006087; font-size: 26px; line-height: 1; cursor: pointer; }
+.bag-arrow:hover { background: #006087; color: #fff; }
+.bag-lb { position: fixed; inset: 0; z-index: 1000; background: rgba(0,20,30,.88); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.bag-lb img { max-width: min(92vw, 720px); max-height: 88vh; width: auto; height: auto; border-radius: 14px; }
+.bag-lb button { position: absolute; border: 0; background: rgba(255,255,255,.14); color: #fff; width: 48px; height: 48px; border-radius: 999px; font-size: 30px; line-height: 1; cursor: pointer; }
+.bag-lb-x { top: 18px; right: 18px; }
+.bag-lb-p { left: 16px; top: 50%; transform: translateY(-50%); }
+.bag-lb-n { right: 16px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 1000px) { .bag-row li { flex-basis: calc((100% - 32px) / 3); } }
+@media (max-width: 640px) { .bag-row li { flex-basis: 78%; } .bag-nav { display: none; } }

@@ -19,6 +19,7 @@ import { ReviewChips } from '@/components/TrustChips';
 import { CATEGORY_KEYS } from '@/lib/i18n';
 import { pageHref, DEFAULT_ADDRESS } from '@/lib/home-content';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
+import BaGallery from '@/components/BaGallery';
 import HeroSlides from '@/components/HeroSlides';
 import PatientVideos from '@/components/PatientVideos';
 import JourneyFx from '@/components/JourneyFx';
@@ -586,7 +587,31 @@ const BA_TEXT = {
   tr: { h: 'Önce ve sonra', s: 'Hastalarımızın izniyle paylaştığımız gerçek sonuçlar. Karşılaştırmak için çizgiyi kaydırın.', before: 'Önce', after: 'Sonra', slider: 'Önce ve sonra fotoğrafını karşılaştır', note: 'Fotoğraflar hastalarımızın yazılı onayıyla paylaşılmıştır. Sonuçlar kişiden kişiye farklılık gösterir ve bir garanti niteliği taşımaz.', cta: 'Ücretsiz değerlendirme isteyin' },
   en: { h: 'Before and after', s: 'Real results, shared with our patients’ permission. Drag the line to compare.', before: 'Before', after: 'After', slider: 'Compare before and after photo', note: 'Photos are shared with our patients’ written consent. Results vary from person to person and are not a guarantee.', cta: 'Request a free assessment' },
 };
+// Before/after collages supplied by the practice (watermarked, published with patient consent). Not shown on DE (HWG §11).
+const BA_PHOTOS = Array.from({ length: 12 }, (_, i) => `/img/ba/ba-${String(i + 1).padStart(2, '0')}.webp`);
+const BA_G = {
+  tr: { h: 'Önce ve sonra', s: 'Hastalarımızın izniyle paylaştığımız gerçek sonuçlar. Büyütmek için fotoğrafa dokunun.', alt: 'Tüp mide öncesi ve sonrası', prev: 'Önceki', next: 'Sonraki', close: 'Kapat', note: 'Fotoğraflar hastaların izniyle paylaşılmıştır. Sonuçlar kişiden kişiye değişir ve bir garanti değildir.', cta: 'Değerlendirme isteyin' },
+  en: { h: 'Before and after', s: 'Real results, shared with our patients’ permission. Tap a photo to enlarge.', alt: 'Gastric sleeve before and after', prev: 'Previous', next: 'Next', close: 'Close', note: 'Photos are shared with the patients’ permission. Results vary from person to person and are not a guarantee.', cta: 'Request an assessment' },
+  sq: { h: 'Para dhe pas', s: 'Rezultate të vërteta, të ndara me lejen e pacientëve tanë. Prekni një foto për ta zmadhuar.', alt: 'Sleeve gastrik para dhe pas', prev: 'E mëparshmja', next: 'Tjetra', close: 'Mbyll', note: 'Fotot ndahen me lejen e pacientëve. Rezultatet ndryshojnë nga personi në person dhe nuk janë garanci.', cta: 'Kërkoni një vlerësim' },
+  fr: { h: 'Avant et après', s: 'Des résultats réels, partagés avec l’accord de nos patients. Touchez une photo pour l’agrandir.', alt: 'Sleeve gastrique avant et après', prev: 'Précédente', next: 'Suivante', close: 'Fermer', note: 'Photos partagées avec l’accord des patients. Les résultats varient d’une personne à l’autre et ne constituent pas une garantie.', cta: 'Demander une évaluation' },
+  ru: { h: 'До и после', s: 'Реальные результаты, опубликованные с согласия наших пациентов. Нажмите на фото, чтобы увеличить.', alt: 'Рукавная гастрэктомия: до и после', prev: 'Назад', next: 'Далее', close: 'Закрыть', note: 'Фотографии опубликованы с согласия пациентов. Результаты индивидуальны и не являются гарантией.', cta: 'Запросить оценку' },
+  ar: { h: 'قبل وبعد', s: 'نتائج حقيقية ننشرها بإذن مرضانا. اضغط على الصورة لتكبيرها.', alt: 'تكميم المعدة قبل وبعد', prev: 'السابق', next: 'التالي', close: 'إغلاق', note: 'تُنشر الصور بإذن المرضى. تختلف النتائج من شخص لآخر ولا تُعد ضمانًا.', cta: 'اطلب تقييمًا' },
+};
 export function BeforeAfter({ locale, d, cases }) {
+  const g = BA_G[locale];
+  if (g && !cases?.length) {
+    return (
+      <section className="sec sec--soft" id="before-after">
+        <div className="wrap stack-xl">
+          <SecHead title={g.h} text={g.s}>
+            <Link className="btn btn--dark" href={`/${locale}/${d.inquiryPath}`} data-ev="before_after">{g.cta} →</Link>
+          </SecHead>
+          <BaGallery items={BA_PHOTOS} alt={g.alt} prev={g.prev} next={g.next} close={g.close} />
+          <p className="tcm-note">{g.note}</p>
+        </div>
+      </section>
+    );
+  }
   const t = BA_TEXT[locale];
   if (!t || !cases?.length) return null;
   return (
