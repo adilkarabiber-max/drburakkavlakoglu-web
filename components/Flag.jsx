@@ -614,7 +614,7 @@ export default function Flag({ code, width = 22 }) {
     return (
       <svg width={width} height={h} viewBox="0 0 24 16" aria-hidden="true" style={{ borderRadius: 2, flex: 'none', boxShadow: '0 0 0 .5px rgba(45, 106, 96,.18)' }}>
         <rect width="24" height="16" fill="#EFF3F8" />
-        <text x="12" y="11.2" textAnchor="middle" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif" fill="#2D6A60">{String(code || '').slice(0, 2)}</text>
+        <text x="12" y="11.2" textAnchor="middle" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif" fill="#006087">{String(code || '').slice(0, 2)}</text>
       </svg>
     );
   }
