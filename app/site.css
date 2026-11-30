@@ -1702,3 +1702,7 @@ html, body { overflow-x: clip; }
 .hero-portrait--banner { max-width: 520px !important; aspect-ratio: 410 / 250 !important; border-radius: 24px !important; overflow: hidden !important; box-shadow: 0 18px 44px rgba(0, 68, 95, .16) !important; border: 1px solid rgba(255,255,255,.8) !important; }
 .hero-portrait--banner img { width: 100%; height: 100% !important; object-fit: cover !important; -webkit-mask-image: none !important; mask-image: none !important; filter: none !important; }
 @media (max-width: 640px) { .hero-portrait--banner { max-width: none !important; margin: 0 !important; border-radius: 18px !important; } }
+@media (max-width: 760px) {
+  .tgrid, .blog-grid--row { scroll-padding-inline: 20px; }
+  .tgrid::after, .blog-grid--row::after { content: ''; flex: 0 0 8px; }
+}
