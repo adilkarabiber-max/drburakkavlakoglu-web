@@ -6,12 +6,14 @@ import { aiReady, AI_MODEL } from '@/lib/ai';
 
 export const dynamic = 'force-dynamic';
 
-const FEATURES = [
-  ['Taslak yaz', 'Başlık ve odak anahtar kelimeden SEO uyumlu, ara başlıklı ve sık sorulan sorular bölümü olan bir taslak hazırlar.'],
-  ['SEO alanlarını doldur', 'SEO başlığı, meta açıklama, özet, adres ve odak anahtar kelime önerir.'],
-  ['SEO puanını yükselt', 'SEO puanındaki eksik maddelere göre metni düzenler.'],
-  ['Seçili metni düzenle', 'Seçilen kısmı kısaltır, sadeleştirir veya daha akıcı hâle getirir.'],
-  ['Çeviri', 'Makaleyi seçilen dillere çevirip her dil için ayrı taslak oluşturur.'],
+// Estimated cost per action (Claude Sonnet 5.5: $2 / 1M input, $10 / 1M output tokens; checked Dec 2026)
+const COSTS = [
+  ['Taslak yaz (1000–1400 kelime)', '~ $0,04'],
+  ['SEO alanlarını doldur', '~ $0,01'],
+  ['SEO puanını yükselt', '~ $0,05'],
+  ['Seçili metni düzenle', '< $0,01'],
+  ['Çeviri (dil başına)', '~ $0,06'],
+  ['Çeviri (6 dilin tamamı)', '~ $0,36'],
 ];
 
 export default async function ClaudeIntegration() {
@@ -59,11 +61,18 @@ export default async function ClaudeIntegration() {
       </div>
 
       <div className="card">
-        <h2 className="h2">Makalelerde neler yapar?</h2>
-        <ul className="ai-feat">
-          {FEATURES.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
-        </ul>
-        <p className="hint">Claude istatistik, hasta hikâyesi veya kaynak uydurmayacak şekilde yönlendirilir; yazdıkları her zaman taslak olarak kalır, otomatik yayınlanmaz. Kullanım ücreti API anahtarının sahibi olan Anthropic hesabına yansır.</p>
+        <h2 className="h2">Maliyetler</h2>
+        <p className="muted">Model: Claude Sonnet 5.5 · Ücret: 1 milyon girdi token’ı $2, 1 milyon çıktı token’ı $10. Aylık sabit ücret yoktur; yalnızca kullanım kadar ödenir.</p>
+        <table className="tbl cost-tbl">
+          <thead><tr><th>İşlem</th><th>Tahmini maliyet</th></tr></thead>
+          <tbody>{COSTS.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody>
+        </table>
+        <div className="cost-ex">
+          <strong>Örnek ay: ~ $4–5</strong>
+          <span>Ayda 8 makale; her biri için taslak, SEO alanları, puan yükseltme ve 6 dile çeviri.</span>
+        </div>
+        <p className="hint">Tutarlar yaklaşıktır; metin uzunluğuna göre değişir. Türkçe ve Arapça metinler İngilizceye göre biraz daha fazla token harcar. Fatura API anahtarının sahibi olan Anthropic hesabına kesilir; Anthropic Console’dan aylık harcama limiti koyabilirsiniz.</p>
+      </div>
       </div>
     </Shell>
   );

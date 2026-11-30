@@ -860,3 +860,8 @@ textarea.inp { resize: vertical; }
 .ai-feat li { display: grid; gap: 2px; }
 .ai-feat span { color: var(--muted); font-size: 13.5px; }
 .steps-list { margin: 8px 0 12px; padding-left: 20px; display: grid; gap: 6px; }
+.cost-tbl { width: 100%; margin: 12px 0; border-collapse: collapse; }
+.cost-tbl th, .cost-tbl td { text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--line, #e3e9ef); font-size: 14px; }
+.cost-tbl td:last-child, .cost-tbl th:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cost-ex { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: rgba(0, 96, 135, .06); margin-bottom: 10px; }
+.cost-ex span { color: var(--muted); font-size: 13.5px; }
