@@ -17,13 +17,12 @@ const LONG_H = { tr: 'Ayrıntılı bilgi' };
 export default function TreatmentPage({ k, locale, d, h, fp, settings, proc }) {
   const cat = TREATMENTS[k][locale];
   const c0 = proc ? proc[locale] : cat;
-  // Turkish pages show only the doctor's own texts: rewritten summary sections (suitability, course, FAQ) are hidden,
-  // and the risk section is not shown in any language.
-  const c = locale === 'tr' ? { ...c0, signs: null, suitYes: null, suitNo: null, recovery: null, faq: null, risks: null } : { ...c0, risks: null };
+  // Summary sections stay; the separate risk section is not shown (the doctor's full text covers it).
+  const c = { ...c0, risks: null };
   const t = TL[locale];
   const pl = PL[locale];
   const procs = PROCEDURES[k];
-  const methods = (proc ? (locale === 'tr' ? null : c.steps) : c.methods) || [];
+  const methods = (proc ? c.steps : c.methods) || [];
   const facts = FACT_KEYS.filter((f) => c.facts && c.facts[f]);
   const tm = settings?.treatment_media?.[k];
   const photo = typeof tm === 'string' && tm.startsWith('https://') ? tm : '';
