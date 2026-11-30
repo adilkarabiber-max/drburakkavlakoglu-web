@@ -1648,3 +1648,23 @@ html, body { overflow-x: clip; }
   .blog-grid--row .blog-card-h { font-size: 17px; }
   .blog-grid--row .blog-card-p { font-size: 13.5px; -webkit-line-clamp: 2; }
 }
+
+/* Doctor photos */
+.hero-portrait { margin: 0; width: 100%; max-width: 420px; aspect-ratio: 4 / 3; border-radius: 28px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); background: #e9eef3; }
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+.whyus--photo { grid-template-columns: minmax(220px, 340px) minmax(0, 1fr) !important; max-width: none !important; align-items: center; }
+.whyus-photo { margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 331 / 447; box-shadow: var(--glass-shadow); }
+.whyus-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bio-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.bio-photos img { width: 100%; aspect-ratio: 331 / 447; object-fit: cover; border-radius: 20px; display: block; box-shadow: var(--shadow); }
+@media (max-width: 900px) {
+  .whyus--photo { grid-template-columns: 1fr !important; }
+  .whyus-photo { max-width: 260px; }
+}
+@media (max-width: 640px) {
+  .hero-portrait { max-width: none; aspect-ratio: 16 / 11; border-radius: 22px; }
+  .whyus-photo { max-width: none; aspect-ratio: 4 / 4.2; }
+  .whyus-photo img { object-position: 50% 15%; }
+  .bio-photos { gap: 10px; }
+  .bio-photos img { border-radius: 16px; }
+}

@@ -122,6 +122,9 @@ export function Hero({ d, h, fp, settings }) {
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-in">
         <div className="hero-copy">
+          <figure className="hero-portrait">
+            <img src="/img/doctor-scrubs.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="906" height="900" fetchPriority="high" />
+          </figure>
           <div className="hero-text">
             <h1 className="hero-h1">
               {h.h1.pre} <strong>{h.h1.em}</strong>{h.h1.post ? ` ${h.h1.post}` : ''}
@@ -689,7 +692,10 @@ export function WhyUs({ locale, h }) {
   const hrefs = [pageHref(locale, 'about'), `/${locale}#journey`, `/${locale}#quality`];
   return (
     <section className="sec sec--soft" id="why">
-      <div className="wrap"><div className="whyus whyus--solo">
+      <div className="wrap"><div className="whyus whyus--photo">
+        <figure className="whyus-photo">
+          <img src="/img/doctor-suit.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="331" height="447" loading="lazy" />
+        </figure>
         <div className="whyus-copy">
           <h2 className="h2">{h.why.h}</h2>
           <p className="lead">{h.about.p}</p>
@@ -756,6 +762,8 @@ export function ContactV({ locale, d, h, fp, settings, wa, headingTag = 'h2' }) 
             {[
               ['facebook', 'Facebook', settings.social?.facebook],
               ['instagram', 'Instagram', settings.social?.instagram],
+              ['youtube', 'YouTube', settings.social?.youtube],
+              ['tiktok', 'TikTok', settings.social?.tiktok],
               ['whatsapp', 'WhatsApp', wa ? `https://wa.me/${wa}` : ''],
             ].map(([k, label, href]) => {
               const ok = typeof href === 'string' && href.startsWith('https://');

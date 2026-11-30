@@ -89,6 +89,7 @@ export default async function SiteLayout({ children, params }) {
     { k: 'instagram', label: 'Instagram', href: link('instagram') },
     { k: 'facebook', label: 'Facebook', href: link('facebook') },
     { k: 'youtube', label: 'YouTube', href: link('youtube') },
+    { k: 'tiktok', label: 'TikTok', href: link('tiktok') },
     { k: 'whatsapp', label: 'WhatsApp', href: wa ? `https://wa.me/${wa}` : '#' },
   ].filter((b) => b.href !== '#');
 
