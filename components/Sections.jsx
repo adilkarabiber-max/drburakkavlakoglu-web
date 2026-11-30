@@ -90,11 +90,7 @@ export function HeroLines() {
       <ellipse cx="180" cy="520" rx="380" ry="240" fill="#9FABBE" opacity=".14" filter="url(#hsoft)" />
       <ellipse cx="560" cy="120" rx="260" ry="140" fill="#69D1C7" opacity=".06" filter="url(#hsoft)" />
       <path d="M-40 600 C 300 470, 640 760, 1000 640 S 1400 380, 1500 430 L1500 960 L-40 960 Z" fill="url(#hw1)" />
-      <path d="M-40 600 C 300 470, 640 760, 1000 640 S 1400 380, 1500 430" fill="none" stroke="url(#hblue)" strokeWidth="1.2" />
       <path d="M-40 760 C 380 650, 760 860, 1120 760 S 1430 610, 1500 640 L1500 960 L-40 960 Z" fill="url(#hw2)" />
-      <path d="M-40 760 C 380 650, 760 860, 1120 760 S 1430 610, 1500 640" fill="none" stroke="url(#hgold)" strokeWidth="1" />
-      <path d="M760 -40 C 900 150, 1160 230, 1500 140" fill="none" stroke="url(#hgold)" strokeWidth="1" />
-      <path d="M680 -40 C 860 210, 1180 300, 1500 230" fill="none" stroke="url(#hblue)" strokeWidth="1" />
     </svg>
   );
 }
