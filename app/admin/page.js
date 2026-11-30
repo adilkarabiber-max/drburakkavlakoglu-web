@@ -147,44 +147,6 @@ export default async function Dashboard({ searchParams }) {
 
       <NotifyBanner />
 
-      <section className="card tasks">
-        <div className="card-head">
-          <h2 className="h2">Yapılacaklar{allTasks.length ? <span className="tasks-n">{allTasks.length}</span> : null}</h2>
-          <nav className="seg seg--sm" aria-label="Görev filtresi">
-            <Link href={`/admin?${new URLSearchParams({ ...(sp.bas ? { bas: bas, bit: bit } : {}) }).toString()}`} className={!mineOnly ? 'on' : ''}>Tümü</Link>
-            <Link href={`/admin?${new URLSearchParams({ gorev: 'benim', ...(sp.bas ? { bas: bas, bit: bit } : {}) }).toString()}`} className={mineOnly ? 'on' : ''}>Bana atananlar</Link>
-          </nav>
-        </div>
-        {allTasks.length ? (
-          <div className="tasks-sum">
-            <span className={taskCounts.late ? 'late' : ''}><b>{taskCounts.late}</b> gecikmiş</span>
-            <span><b>{taskCounts.today}</b> bugün takip</span>
-            <span><b>{taskCounts.fresh}</b> dönüş bekleyen talep</span>
-          </div>
-        ) : null}
-        {tasks.length ? (
-          <ul className="tasks-list">
-            {tasks.slice(0, 8).map((t) => (
-              <li key={`${t.kind}-${t.id}`}>
-                <span className={`due due--${TASK_LABEL[t.kind].tone}`}>{TASK_LABEL[t.kind].text}</span>
-                <span className="tasks-who">
-                  <Link href={`/admin/leads/${t.id}`} className="strong-link">{t.lead.full_name}</Link>
-                  <small>
-                    {t.title}
-                    {t.lead.details?.treatment_choice || CAT_LABEL[t.lead.treatment_categories?.key] ? ` · ${t.lead.details?.treatment_choice || CAT_LABEL[t.lead.treatment_categories?.key]}` : ''}
-                    {t.kind === 'new' || t.kind === 'waiting' ? ` · ${timeAgo(t.lead.created_at)}` : ` · ${formatDate(new Date(t.at).toISOString())}`}
-                    {t.lead.profiles ? ` · ${t.lead.profiles.full_name || t.lead.profiles.email}` : ' · atanmadı'}
-                  </small>
-                </span>
-                <ContactButtons id={t.id} phone={t.lead.phone_e164} whatsapp={t.lead.whatsapp} size="sm" />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="empty">{mineOnly ? 'Size atanmış bekleyen iş yok.' : 'Bekleyen iş yok. Geciken takip veya dönüş bekleyen talep bulunmuyor.'}</p>
-        )}
-        {tasks.length > 8 ? <Link href="/admin/crm" className="side-link">+{tasks.length - 8} iş daha · CRM panosu →</Link> : null}
-      </section>
 
       <LiveVisitors initial={liveRows} />
 
