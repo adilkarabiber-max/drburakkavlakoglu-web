@@ -117,7 +117,6 @@ export default function TreatmentPage({ k, locale, d, h, fp, settings, proc }) {
         </div>
       </nav>
 
-      {k === 'bariatric' ? <BmiCalculator L={BMI[locale]} /> : null}
 
       {/* All procedures of this category (category pages only) */}
       {!proc ? (
@@ -212,6 +211,8 @@ export default function TreatmentPage({ k, locale, d, h, fp, settings, proc }) {
           </div>
         </section>
       ) : null}
+
+      {k === 'bariatric' ? <BmiCalculator L={BMI[locale]} /> : null}
 
       {/* Risks */}
       {c.risks ? (
