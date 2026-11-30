@@ -1753,3 +1753,5 @@ html, body { overflow-x: clip; }
 
 .pick-list { -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 .consent-link { color: var(--brand, #006087); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.qcard-logo--img { width: 80px; height: 72px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 96, 135, .08); padding: 6px; }
+.qcard-logo--img img { max-width: 100%; max-height: 100%; object-fit: contain; }

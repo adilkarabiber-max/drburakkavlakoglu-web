@@ -502,6 +502,8 @@ export function FreeConsult({ locale, d, h, phone, wa }) {
 }
 
 /* 8 — Quality / certificates */
+// Association logos, same order as quality.certs in every language
+const QLOGOS = ['/img/logos/tcd.webp', '/img/logos/toss.webp', '/img/logos/bmcd.webp', '/img/logos/thpbcd.webp', '/img/logos/essr.webp', '/img/logos/ito.webp'];
 export function Quality({ h }) {
   return (
     <section className="sec" id="quality">
@@ -510,9 +512,13 @@ export function Quality({ h }) {
         <div className="qgrid">
           {h.quality.certs.map(([title, by], i) => (
             <div key={title} className="qcard">
-              <span className="qcard-logo qcard-logo--icon">
-                <Icon name="badge" size={36} strokeWidth={1.4} />
-              </span>
+              {QLOGOS[i] ? (
+                <span className="qcard-logo qcard-logo--img"><img src={QLOGOS[i]} alt={title} loading="lazy" /></span>
+              ) : (
+                <span className="qcard-logo qcard-logo--icon">
+                  <Icon name="badge" size={36} strokeWidth={1.4} />
+                </span>
+              )}
               <span className="qcard-text">
                 <strong>{title}</strong>
                 <span>{by}</span>
