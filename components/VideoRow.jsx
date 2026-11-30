@@ -14,7 +14,11 @@ export default function VideoRow({ children, label, prev = '←', next = '→' }
   useEffect(() => { update(); }, []);
   const go = (d) => {
     const el = ref.current;
-    if (el) el.scrollBy({ left: d * Math.max(260, el.clientWidth * 0.8), behavior: 'smooth' });
+    if (!el) return;
+    const li = el.firstElementChild;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = li && li.offsetWidth >= el.clientWidth * 0.9 ? li.offsetWidth + gap : Math.max(260, el.clientWidth * 0.8);
+    el.scrollBy({ left: d * step, behavior: 'smooth' });
   };
   return (
     <div className="vrow">

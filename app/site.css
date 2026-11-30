@@ -1675,3 +1675,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 640px) { .hero-portrait { max-width: 300px; margin: 0 auto; } }
 .hero-portrait { max-width: 380px; }
 .hero-portrait img { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
+@media (max-width: 640px) {
+  .yt-row--one { padding-left: 0 !important; padding-right: 0 !important; scroll-padding: 0; gap: 12px !important; }
+  .yt-row--one > li, .yt-row--one > li.is-wide, .yt-row--one > li.is-short { width: 100% !important; flex: 0 0 100% !important; scroll-snap-align: start !important; scroll-snap-stop: always; }
+}
