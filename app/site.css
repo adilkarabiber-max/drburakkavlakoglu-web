@@ -1638,3 +1638,13 @@ html, body { overflow-x: clip; }
   .bmi-legend li b { grid-column: 2; grid-row: 1; font-size: 12.5px; }
   .bmi-legend li > span:last-child { grid-column: 2; grid-row: 2; }
 }
+
+/* Home blog teaser: side-by-side swipe row on mobile */
+@media (max-width: 760px) {
+  .blog-grid--row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+  .blog-grid--row::-webkit-scrollbar { display: none; }
+  .blog-grid--row > .blog-card { flex: 0 0 78%; scroll-snap-align: start; }
+  .blog-grid--row .blog-card-body { padding: 16px 16px 18px; gap: 8px; }
+  .blog-grid--row .blog-card-h { font-size: 17px; }
+  .blog-grid--row .blog-card-p { font-size: 13.5px; -webkit-line-clamp: 2; }
+}

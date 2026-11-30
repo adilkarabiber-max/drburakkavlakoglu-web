@@ -623,7 +623,7 @@ export function BlogTeaser({ locale, d, posts }) {
         <SecHead title={H} text={S}>
           <Link className="btn btn--ghost" href={`/${locale}/blog`}>{t.back} →</Link>
         </SecHead>
-        <div className="blog-grid">
+        <div className="blog-grid blog-grid--row">
           {posts.map((x) => (
             <Link key={x.id} href={`/${locale}/blog/${x.slug}`} className="blog-card">
               <div className="blog-card-img">
