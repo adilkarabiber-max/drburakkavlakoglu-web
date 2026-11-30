@@ -98,10 +98,10 @@ export function HeroLines() {
 export function Hero({ d, h, fp, settings }) {
   const media = settings.hero || {};
   const video = typeof media.video_url === 'string' && media.video_url.startsWith('https://') ? media.video_url : '';
-  const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '';
+  const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '/img/hero-banner.webp';
   const slides = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
   return (
-    <section className={video || slides.length || image ? 'hero hero--photo' : 'hero'}>
+    <section className={video || slides.length || image ? `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}` : 'hero'}>
       <div className="hero-media" aria-hidden="true">
         {video ? (
           <video autoPlay muted loop playsInline poster={media.poster_url || slides[0]?.url || image || undefined}>

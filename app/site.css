@@ -1706,3 +1706,18 @@ html, body { overflow-x: clip; }
   .tgrid, .blog-grid--row { scroll-padding-inline: 20px; }
   .tgrid::after, .blog-grid--row::after { content: ''; flex: 0 0 8px; }
 }
+
+/* Home banner hero: doctor clear at top, veil only behind the text */
+.hero--banner .hero-media img { object-position: 42% 18%; }
+.hero--banner .hero-shade { background: linear-gradient(180deg, rgba(247,249,252,0) 0%, rgba(247,249,252,0) 38%, rgba(247,249,252,.82) 60%, rgba(247,249,252,.97) 78%, #F7F9FC 100%) !important; }
+.hero--banner .hero-in { align-items: end; }
+.hero--banner .hero-copy { padding-top: 300px; }
+@media (max-width: 1000px) {
+  .hero--banner .hero-media { bottom: auto; height: 420px; }
+  .hero--banner .hero-shade { bottom: auto; height: 420px; background: linear-gradient(180deg, rgba(247,249,252,0) 0%, rgba(247,249,252,0) 55%, #F7F9FC 100%) !important; }
+  .hero--banner .hero-copy { padding-top: 250px; }
+}
+@media (max-width: 640px) {
+  .hero--banner .hero-media, .hero--banner .hero-shade { height: 330px; }
+  .hero--banner .hero-copy { padding-top: 190px; }
+}
