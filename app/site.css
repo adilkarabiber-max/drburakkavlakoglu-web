@@ -1694,3 +1694,7 @@ html, body { overflow-x: clip; }
   .tgrid .tcard-tags { gap: 6px; }
   .tgrid .tcard-tag { font-size: 12px; padding: 4px 9px; }
 }
+
+/* Review marquee: transform-driven */
+.marquee--tf { overflow: hidden !important; touch-action: pan-y; cursor: grab; }
+.marquee--tf .marquee-track { will-change: transform; backface-visibility: hidden; }
