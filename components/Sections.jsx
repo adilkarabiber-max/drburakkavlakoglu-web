@@ -119,7 +119,7 @@ export function Hero({ d, h, fp, settings }) {
       <div className="wrap hero-in">
         <div className="hero-copy">
           <figure className="hero-portrait">
-            <img src="/img/doctor-hero.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="906" height="790" fetchPriority="high" />
+            <img src="/img/doctor-hero.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="800" height="800" fetchPriority="high" />
           </figure>
           <div className="hero-text">
             <h1 className="hero-h1">

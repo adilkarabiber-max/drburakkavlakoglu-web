@@ -1673,3 +1673,5 @@ html, body { overflow-x: clip; }
 .hero-portrait { aspect-ratio: auto !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; max-width: 400px; }
 .hero-portrait img { height: auto !important; object-fit: contain !important; filter: drop-shadow(0 18px 30px rgba(0, 68, 95, .12)); }
 @media (max-width: 640px) { .hero-portrait { max-width: 300px; margin: 0 auto; } }
+.hero-portrait { max-width: 380px; }
+.hero-portrait img { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
