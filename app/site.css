@@ -1688,7 +1688,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 640px) {
   .tgrid { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 14px; scrollbar-width: none; grid-template-columns: none !important; }
   .tgrid::-webkit-scrollbar { display: none; }
-  .tgrid > .tcard { flex: 0 0 72%; scroll-snap-align: start; min-height: 0 !important; padding: 18px !important; gap: 12px !important; }
+  .tgrid > .tcard { flex: 0 0 72%; flex-direction: column !important; align-items: stretch !important; scroll-snap-align: start; min-height: 0 !important; padding: 18px !important; gap: 12px !important; }
   .tgrid .tcard-icon { width: 44px; height: 44px; }
   .tgrid .tcard-name { font-size: 17px; }
   .tgrid .tcard-tags { gap: 6px; }
