@@ -9,6 +9,8 @@ import { CATEGORY_KEYS, DIAL, PHONE_PLACEHOLDER, DEFAULT_COUNTRY, countryOptions
 import { trackLead } from '@/components/Consent';
 import { sendEvent, attribution } from '@/components/SiteEvents';
 import { useCountries } from '@/components/SiteConfig';
+import { legalHref } from '@/lib/legal';
+const PRIV_LBL = { tr: 'Aydınlatma metni', en: 'Privacy notice', de: 'Datenschutzhinweise', es: 'Aviso de privacidad', sq: 'Njoftimi i privatësisë', fr: 'Notice de confidentialité' };
 
 const NORWOOD = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
@@ -31,7 +33,7 @@ export default function InquiryForm({ locale, t, countries, treatmentNames, init
   const [phone, setPhone] = useState('');
   const [whatsapp, setWhatsapp] = useState(true);
   const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
+  const [consent, setConsent] = useState(true);
   const [website, setWebsite] = useState(''); // honeypot
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
@@ -301,7 +303,7 @@ export default function InquiryForm({ locale, t, countries, treatmentNames, init
             <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
           </label>
           <label className="checkline checkline--small">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> {t.consent}
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> <span>{t.consent} <a className="consent-link" href={legalHref(locale, 'privacy')} target="_blank" rel="noopener">{PRIV_LBL[locale] || PRIV_LBL.en} ↗</a></span>
           </label>
         </fieldset>
       ) : null}

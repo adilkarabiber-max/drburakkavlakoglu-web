@@ -18,7 +18,17 @@ export default function PickList({ id, icon, value, onChange, options, placehold
     const close = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
     document.addEventListener('mousedown', close);
     document.addEventListener('touchstart', close);
-    if (searchable) setTimeout(() => searchRef.current?.focus(), 0);
+    // keyboard only on mouse devices; on phones it shrinks the screen and hides the list
+    const fine = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
+    if (searchable && fine) setTimeout(() => searchRef.current?.focus(), 0);
+    // bring the whole panel into view so the list can be scrolled
+    setTimeout(() => {
+      const panel = ref.current?.querySelector('.pick-panel');
+      if (!panel) return;
+      const r = panel.getBoundingClientRect();
+      const over = r.bottom - (window.innerHeight - 12);
+      if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+    }, 30);
     return () => { document.removeEventListener('mousedown', close); document.removeEventListener('touchstart', close); };
   }, [open, searchable]);
 

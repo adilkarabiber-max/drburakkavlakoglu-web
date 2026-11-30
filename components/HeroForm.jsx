@@ -14,6 +14,8 @@ import { CATEGORY_KEYS, DIAL, PHONE_PLACEHOLDER, DEFAULT_COUNTRY, countryOptions
 import { trackLead } from '@/components/Consent';
 import { useCountries, useWhatsApp } from '@/components/SiteConfig';
 import { tx, withExtra } from '@/lib/tx';
+import { legalHref } from '@/lib/legal';
+const PRIV_LBL = { tr: 'Aydınlatma metni', en: 'Privacy notice', de: 'Datenschutzhinweise', es: 'Aviso de privacidad', sq: 'Njoftimi i privatësisë', fr: 'Notice de confidentialité' };
 
 const WA_TXT = withExtra({ de: 'Oder direkt per WhatsApp schreiben', tr: "Ya da WhatsApp'tan yazın", en: 'Or message us on WhatsApp' });
 
@@ -42,7 +44,7 @@ export default function HeroForm({ locale, t, errors, done, countries, treatment
     return () => window.removeEventListener('esv-bmi', on);
   }, [bmiProp, listenBmi, procOptions]);
   const [residenceCountry, setResidenceCountry] = useState('');
-  const [consent, setConsent] = useState(false);
+  const [consent, setConsent] = useState(true);
   const [marketing, setMarketing] = useState(false);
   const [website, setWebsite] = useState('');
   const [error, setError] = useState('');
@@ -221,7 +223,7 @@ export default function HeroForm({ locale, t, errors, done, countries, treatment
 
       <label className="consent">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-        <span>{t.consent}</span>
+        <span>{t.consent} <a className="consent-link" href={legalHref(locale, 'privacy')} target="_blank" rel="noopener">{PRIV_LBL[locale] || PRIV_LBL.en} ↗</a></span>
       </label>
       <label className="consent">
         <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
