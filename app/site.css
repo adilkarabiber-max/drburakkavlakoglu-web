@@ -1655,8 +1655,8 @@ html, body { overflow-x: clip; }
 .whyus--photo { grid-template-columns: minmax(220px, 340px) minmax(0, 1fr) !important; max-width: none !important; align-items: center; }
 .whyus-photo { margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 331 / 447; box-shadow: var(--glass-shadow); }
 .whyus-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bio-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
-.bio-photos img { width: 100%; aspect-ratio: 331 / 447; object-fit: cover; border-radius: 20px; display: block; box-shadow: var(--shadow); }
+.bio-photos-old{}
+
 @media (max-width: 900px) {
   .whyus--photo { grid-template-columns: 1fr !important; }
   .whyus-photo { max-width: 260px; }
@@ -1665,8 +1665,6 @@ html, body { overflow-x: clip; }
   .hero-portrait { max-width: none; aspect-ratio: 16 / 11; border-radius: 22px; }
   .whyus-photo { max-width: none; aspect-ratio: 4 / 4.2; }
   .whyus-photo img { object-position: 50% 15%; }
-  .bio-photos { gap: 10px; }
-  .bio-photos img { border-radius: 16px; }
 }
 
 /* Hero portrait: transparent cut-out, no frame */
@@ -1797,3 +1795,16 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 .bag-lb-n { right: 16px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 1000px) { .bag-row li { flex-basis: calc((100% - 32px) / 3); } }
 @media (max-width: 640px) { .bag-row li { flex-basis: 78%; } .bag-nav { display: none; } }
+
+/* Biography intro: portrait + inset, text beside */
+.bio-intro { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 48px; align-items: center; }
+.bio-photos { position: relative; padding: 0 44px 44px 0; }
+.bio-photos img { display: block; object-fit: cover; box-shadow: 0 18px 40px rgba(0, 68, 95, .16); }
+.bio-ph-main { width: 100%; aspect-ratio: 4 / 5; border-radius: 24px; object-position: 50% 15%; }
+.bio-ph-inset { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 20px; border: 5px solid #fff; object-position: 50% 30%; }
+.bio-intro-txt { display: grid; gap: 22px; }
+.bio-intro-txt .whyus-quote { margin: 0; }
+@media (max-width: 860px) {
+  .bio-intro { grid-template-columns: 1fr; gap: 28px; }
+  .bio-photos { max-width: 340px; margin: 0 auto; padding: 0 36px 36px 0; }
+}

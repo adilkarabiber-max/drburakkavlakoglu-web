@@ -194,11 +194,13 @@ export default async function SlugPage({ params, searchParams }) {
         <div className="wrap bio-wrap">
           <div className="bio-card bio-intro">
             <div className="bio-photos">
-              <img src="/img/doctor-suit.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="331" height="447" />
-              <img src="/img/doctor-surgery.webp" alt="Prof. Dr. Burak Kavlakoğlu ameliyatta" width="332" height="447" loading="lazy" />
+              <img className="bio-ph-main" src="/img/doctor-suit.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="331" height="447" />
+              <img className="bio-ph-inset" src="/img/doctor-surgery.webp" alt="" width="332" height="447" loading="lazy" />
             </div>
-            <p className="lead" style={{ margin: 0 }}>{h.about.p}</p>
-            {h.about.quote ? <blockquote className="whyus-quote" style={{ marginTop: 16 }}><p>{h.about.quote}</p><cite>Prof. Dr. Burak Kavlakoğlu</cite></blockquote> : null}
+            <div className="bio-intro-txt">
+              <p className="lead" style={{ margin: 0 }}>{h.about.p}</p>
+              {h.about.quote ? <blockquote className="whyus-quote"><p>{h.about.quote}</p><cite>Prof. Dr. Burak Kavlakoğlu</cite></blockquote> : null}
+            </div>
           </div>
           <div className="bio-card">
             <h2 className="h2">{bio.areasH}</h2>
