@@ -38,9 +38,9 @@ export default async function Home({ params }) {
   return (
     <>
       <Hero d={d} h={h} fp={fp} settings={settings} />
+      <WhyUs locale={locale} h={h} />
       <Treatments locale={locale} d={d} h={h} />
       <BmiCalculator L={BMI[locale]} />
-      <WhyUs locale={locale} h={h} />
       <Testimonials locale={locale} h={h} settings={settings} />
       <VideoSection locale={locale} />
       <Stats locale={locale} h={h} settings={settings} />

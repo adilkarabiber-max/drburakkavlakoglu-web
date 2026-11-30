@@ -1668,3 +1668,8 @@ html, body { overflow-x: clip; }
   .bio-photos { gap: 10px; }
   .bio-photos img { border-radius: 16px; }
 }
+
+/* Hero portrait: transparent cut-out, no frame */
+.hero-portrait { aspect-ratio: auto !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; max-width: 400px; }
+.hero-portrait img { height: auto !important; object-fit: contain !important; filter: drop-shadow(0 18px 30px rgba(0, 68, 95, .12)); }
+@media (max-width: 640px) { .hero-portrait { max-width: 300px; margin: 0 auto; } }
