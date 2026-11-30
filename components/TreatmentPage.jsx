@@ -10,18 +10,27 @@ import { TREATMENTS, TL, FACT_ICONS, FACT_KEYS, treatmentHref } from '@/lib/trea
 import { PROCEDURES, PL, procHref } from '@/lib/procedures';
 import BmiCalculator from '@/components/BmiCalculator';
 import { BMI } from '@/lib/bmi';
+import Markdown from '@/components/Markdown';
+
+const LONG_H = { tr: 'Ayrıntılı bilgi' };
 
 export default function TreatmentPage({ k, locale, d, h, fp, settings, proc }) {
   const cat = TREATMENTS[k][locale];
-  const c = proc ? proc[locale] : cat;
+  const c0 = proc ? proc[locale] : cat;
+  // Turkish pages show only the doctor's own texts: rewritten summary sections (suitability, course, FAQ) are hidden,
+  // and the risk section is not shown in any language.
+  const c = locale === 'tr' ? { ...c0, signs: null, suitYes: null, suitNo: null, recovery: null, faq: null, risks: null } : { ...c0, risks: null };
   const t = TL[locale];
   const pl = PL[locale];
   const procs = PROCEDURES[k];
-  const methods = (proc ? c.steps : c.methods) || [];
+  const methods = (proc ? (locale === 'tr' ? null : c.steps) : c.methods) || [];
   const facts = FACT_KEYS.filter((f) => c.facts && c.facts[f]);
   const tm = settings?.treatment_media?.[k];
   const photo = typeof tm === 'string' && tm.startsWith('https://') ? tm : '';
   const has = (x) => Array.isArray(x) && x.length > 0;
+  // Full article text from the old site (Turkish only), keyed by the Turkish procedure slug or "cat:<key>"
+  const longKey = proc ? proc.slug?.tr : `cat:${k}`;
+  const longMd = locale === 'tr' ? settings?.treatment_long?.[longKey] : '';
   const sections = [
     ...(proc ? [] : [['procs', pl.navList]]),
     ...(methods.length ? [['methods', proc ? pl.navSteps : t.nav.methods]] : []),
@@ -29,6 +38,7 @@ export default function TreatmentPage({ k, locale, d, h, fp, settings, proc }) {
     ...(has(c.suitYes) || has(c.suitNo) ? [['suit', t.nav.suit]] : []),
     ...(has(c.recovery) ? [['recovery', t.nav.rec]] : []),
     ...(c.risks ? [['risks', t.nav.risks]] : []),
+    ...(longMd ? [['detail', LONG_H.tr]] : []),
     ...(has(c.faq) ? [['faq', t.nav.faq]] : []),
   ];
 
@@ -210,6 +220,15 @@ export default function TreatmentPage({ k, locale, d, h, fp, settings, proc }) {
           <div className="wrap stack-xl">
             <div className="sh"><div className="sh-text"><h2 className="h2">{t.risksH}</h2></div></div>
             <p className="lead tp-risks">{c.risks}</p>
+          </div>
+        </section>
+      ) : null}
+
+      {longMd ? (
+        <section className="sec tp-sec" id="detail">
+          <div className="wrap tp-long">
+            <h2 className="h2">{LONG_H.tr}</h2>
+            <Markdown source={longMd} />
           </div>
         </section>
       ) : null}
