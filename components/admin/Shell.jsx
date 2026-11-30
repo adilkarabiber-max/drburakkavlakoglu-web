@@ -29,7 +29,7 @@ const NAV = [
   { href: '/admin/crm', label: 'CRM', key: 'crm' },
   { href: '/admin/canli-destek', label: 'Canlı Destek', key: 'chat', chat: true, roles: ['admin', 'developer', 'coordinator'] },
   { href: '/admin/hedef-kitleler', label: 'Hedef Kitleler', key: 'audiences' },
-  { href: '/admin/blog', label: 'Blog', key: 'blog', roles: ['admin', 'developer', 'editor'] },
+  { href: '/admin/blog', label: 'Makaleler', key: 'blog', roles: ['admin', 'developer', 'editor'] },
   { href: '/admin/header', label: 'Site Medyası', key: 'hero', roles: ['admin', 'developer'] },
   { href: '/admin/seo', label: 'SEO', key: 'seo', roles: ['admin', 'developer', 'editor'] },
 ];

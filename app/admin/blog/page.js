@@ -7,7 +7,7 @@ import { blogScore } from '@/lib/seo-score';
 
 export const dynamic = 'force-dynamic';
 
-const LANG = { de: 'Almanca', tr: 'Türkçe', en: 'İngilizce' };
+const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça' };
 const STATE = { published: 'Yayında', draft: 'Taslak', planned: 'Zamanlanmış' };
 
 export default async function BlogList({ searchParams }) {
@@ -42,15 +42,15 @@ export default async function BlogList({ searchParams }) {
       <div className="page-head">
         <div>
           <span className="eyebrow">İçerik</span>
-          <h1 className="h1">Blog</h1>
+          <h1 className="h1">Makaleler</h1>
         </div>
-        <Link href="/admin/blog/yeni" className="btn btn--gold">+ Yeni yazı</Link>
+        <Link href="/admin/blog/yeni" className="btn btn--gold">+ Yeni makale</Link>
       </div>
       {sp.silindi ? <p className="note-ok" role="status">Yazı silindi.</p> : null}
       {sp.hata === 'yetki' ? <p className="form-error" role="alert">Silme yetkisi yalnızca web geliştiricide.</p> : null}
 
       <div className="kpis">
-        <div className="card kpi"><span className="kpi-top">Toplam yazı</span><strong>{all.length}</strong><small>{Object.keys(LANG).map((l) => `${l.toUpperCase()} ${all.filter((p) => p.locale === l).length}`).join(' · ')}</small></div>
+        <div className="card kpi"><span className="kpi-top">Toplam makale</span><strong>{all.length}</strong><small>{Object.keys(LANG).map((l) => `${l.toUpperCase()} ${all.filter((p) => p.locale === l).length}`).join(' · ')}</small></div>
         <div className="card kpi"><span className="kpi-top">Yayında</span><strong>{pub.length}</strong><small>{all.filter((p) => p.state === 'planned').length} zamanlanmış</small></div>
         <div className="card kpi"><span className="kpi-top">Taslak</span><strong>{all.filter((p) => p.state === 'draft').length}</strong><small>Henüz yayınlanmadı</small></div>
         <div className="card kpi"><span className="kpi-top">Ortalama SEO puanı</span><strong className={`score-num score-num--${avg >= 80 ? 'ok' : avg >= 50 ? 'warn' : 'bad'}`}>{all.length ? avg : '—'}</strong><small>100 üzerinden</small></div>
@@ -62,7 +62,7 @@ export default async function BlogList({ searchParams }) {
           { name: 'dil', label: 'Dil', value: dil, options: Object.entries(LANG) },
           { name: 'durum', label: 'Durum', value: durum, options: Object.entries(STATE) },
         ]}
-        count={`${posts.length} yazı`}
+        count={`${posts.length} makale`}
       />
 
       {posts.length ? (
@@ -88,7 +88,7 @@ export default async function BlogList({ searchParams }) {
           </div>
         </section>
       ) : (
-        <p className="empty">{all.length ? 'Bu filtrede yazı yok.' : 'Henüz blog yazısı yok.'}</p>
+        <p className="empty">{all.length ? 'Bu filtrede makale yok.' : 'Henüz makale yok.'}</p>
       )}
     </Shell>
   );

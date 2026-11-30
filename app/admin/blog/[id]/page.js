@@ -27,10 +27,10 @@ export default async function EditPost({ params, searchParams }) {
 
   return (
     <Shell profile={profile} active="blog">
-      <Link href="/admin/blog" className="back">← Blog</Link>
+      <Link href="/admin/blog" className="back">← Makaleler</Link>
       <div className="page-head">
         <div>
-          <span className="eyebrow">Blog</span>
+          <span className="eyebrow">Makaleler</span>
           <h1 className="h1">{post.title}</h1>
           <p className="muted" style={{ margin: 0 }}>Son düzenleme: {formatDate(post.updated_at)}</p>
         </div>

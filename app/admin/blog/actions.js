@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { slugify } from '@/lib/blog';
 
-const LOCALES = ['de', 'tr', 'en'];
+const LOCALES = ['tr', 'en', 'de', 'sq', 'fr', 'ru', 'ar'];
 const CATS = ['bariatric', 'metabolic', 'oncologic'];
 const IMG = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const MAX_IMG = 5 * 1024 * 1024;
@@ -45,10 +45,10 @@ export async function savePost(formData) {
   const back = (q) => redirect(id ? `/admin/blog/${id}?${q}` : `/admin/blog/yeni?${q}`);
   const intent = String(formData.get('intent') || 'save');
 
-  const locale = LOCALES.includes(formData.get('locale')) ? formData.get('locale') : 'de';
+  const locale = LOCALES.includes(formData.get('locale')) ? formData.get('locale') : 'tr';
   const title = txt(formData.get('title'), 160);
   if (!title) back('hata=baslik');
-  const slug = slugify(txt(formData.get('slug'), 120) || title, locale);
+  const slug = slugify(txt(formData.get('slug'), 120) || title, locale) || `makale-${Date.now().toString(36)}`;
   if (!slug) back('hata=adres');
   const body = String(formData.get('body') || '').replace(/\r\n?/g, '\n').slice(0, 60000);
   const category = CATS.includes(formData.get('category')) ? formData.get('category') : null;
@@ -124,4 +124,18 @@ export async function deletePost(formData) {
     refresh(data.locale, data.slug);
   }
   redirect('/admin/blog?silindi=1');
+}
+
+// Image inside the article body: returns the public URL for the editor to insert
+export async function uploadBodyImage(formData) {
+  const { supabase } = await editor();
+  const file = formData.get('file');
+  if (!file || typeof file !== 'object' || !file.size) return { error: 'Dosya seçilmedi.' };
+  const ext = IMG[file.type];
+  if (!ext) return { error: 'Yalnızca JPG, PNG veya WebP.' };
+  if (file.size > MAX_IMG) return { error: 'Görsel en fazla 5 MB olabilir.' };
+  const path = `icerik/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await supabase.storage.from('blog').upload(path, file, { contentType: file.type, upsert: false });
+  if (error) return { error: 'Yükleme başarısız.' };
+  return { url: supabase.storage.from('blog').getPublicUrl(path).data.publicUrl };
 }

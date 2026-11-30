@@ -834,3 +834,10 @@ textarea.inp { resize: vertical; }
 .pv-langs { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .pv-langs legend { margin-bottom: 4px; }
 .len--muted { color: var(--muted, #6b7385); }
+
+/* Article SEO hints */
+.score-list .score-row { all: unset; display: flex; justify-content: space-between; gap: 10px; width: 100%; cursor: pointer; }
+.score-list .score-row:disabled { cursor: default; }
+.score-hint { margin: 6px 0 2px; padding: 8px 10px; border-radius: 10px; background: rgba(0, 96, 135, .06); font-size: 12.5px; line-height: 1.5; color: #00445F; }
+.lang-opts { flex-wrap: wrap; }
+.blog-ed .score-list li { display: block; }

@@ -64,7 +64,11 @@ export function parseBlocks(src) {
       continue;
     }
     let m;
-    if ((m = line.match(/^(#{2,4})\s+(.+)$/))) {
+    if ((m = line.match(/^!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)$/))) {
+      flushPara();
+      flushList();
+      blocks.push({ t: 'img', alt: m[1], src: m[2] });
+    } else if ((m = line.match(/^(#{2,4})\s+(.+)$/))) {
       flushPara();
       flushList();
       blocks.push({ t: m[1].length === 2 ? 'h2' : 'h3', text: m[2].replace(/#+$/, '').trim() });
@@ -106,6 +110,7 @@ export default function Markdown({ source, className = 'prose' }) {
         const k = `b${i}`;
         if (b.t === 'h2') return <h2 key={k} id={headingId(b.text)}>{inline(b.text, k)}</h2>;
         if (b.t === 'h3') return <h3 key={k}>{inline(b.text, k)}</h3>;
+        if (b.t === 'img') return <figure key={k} className="prose-fig"><img src={b.src} alt={b.alt} loading="lazy" />{b.alt ? <figcaption>{b.alt}</figcaption> : null}</figure>;
         if (b.t === 'quote') return <blockquote key={k}><p>{inline(b.text, k)}</p></blockquote>;
         if (b.t === 'ul' || b.t === 'ol') {
           const L = b.t;

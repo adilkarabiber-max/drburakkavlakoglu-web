@@ -9,9 +9,11 @@ import { blogScore } from '@/lib/seo-score';
 import { slugify } from '@/lib/blog';
 import { titleCheck, descCheck } from '@/lib/seo-check';
 import { SITE_URL } from '@/lib/i18n';
+import { uploadBodyImage } from '@/app/admin/blog/actions';
 
-const LANG = { de: 'Almanca', tr: 'Türkçe', en: 'İngilizce' };
-const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB' };
+const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça' };
+const LANG_FLAG = { tr: 'TR', en: 'GB', de: 'DE', sq: 'AL', fr: 'FR', ru: 'RU', ar: 'SA' };
+const TEMPLATE = `Giriş paragrafı: odak anahtar kelimeyi burada kullanın ve okura makalede ne öğreneceğini söyleyin.\n\n## [Konu] nedir?\n\nKısa ve net bir tanım.\n\n## Kimler için uygundur?\n\n- Madde\n- Madde\n\n## Nasıl yapılır?\n\nAdım adım süreç.\n\n## İyileşme süreci\n\nİlk günler, ilk haftalar, uzun dönem.\n\n## Riskler ve dikkat edilmesi gerekenler\n\nDengeli ve dürüst bilgi.\n\n## Sık sorulan sorular\n\n### Soru 1?\n\nCevap.\n\n### Soru 2?\n\nCevap.\n\n> Bu makale genel bilgilendirme amaçlıdır; tanı ve tedavi için muayene gerekir.\n`;
 const CATS = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
 const SITE = SITE_URL.replace(/^https?:\/\//, '');
 
@@ -31,7 +33,7 @@ function Ring({ score, tone }) {
 
 export default function BlogEditor({ action, post, toLocal }) {
   const [f, setF] = useState({
-    locale: post.locale || 'de',
+    locale: post.locale || 'tr',
     title: post.title || '',
     slug: post.slug || '',
     excerpt: post.excerpt || '',
@@ -48,6 +50,27 @@ export default function BlogEditor({ action, post, toLocal }) {
   const [coverName, setCoverName] = useState('');
   const [removeCover, setRemoveCover] = useState(false);
   const bodyRef = useRef(null);
+  const imgRef = useRef(null);
+  const [imgBusy, setImgBusy] = useState(false);
+  const [imgErr, setImgErr] = useState('');
+  const [openHint, setOpenHint] = useState(null);
+  const addImage = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const alt = window.prompt('Görsel açıklaması (alt metin) – görseli kısaca anlatın:', '') || '';
+    setImgBusy(true);
+    setImgErr('');
+    const fd = new FormData();
+    fd.append('file', file);
+    const r = await uploadBodyImage(fd);
+    setImgBusy(false);
+    if (r?.error) { setImgErr(r.error); return; }
+    const el = bodyRef.current;
+    const pos = el ? el.selectionStart : f.body.length;
+    const ins = `\n\n![${alt.replace(/[\[\]]/g, '')}](${r.url})\n\n`;
+    setF((o) => ({ ...o, body: o.body.slice(0, pos) + ins + o.body.slice(pos) }));
+  };
 
   const set = (k) => (e) => {
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
@@ -97,7 +120,7 @@ export default function BlogEditor({ action, post, toLocal }) {
         <section className="card">
           <label className="field">
             Başlık
-            <input className="inp inp--lg" name="title" value={f.title} onChange={set('title')} maxLength={160} required />
+            <input className="inp inp--lg" name="title" value={f.title} onChange={set('title')} maxLength={160} required dir="auto" />
           </label>
           <label className="field">
             Adres
@@ -114,6 +137,7 @@ export default function BlogEditor({ action, post, toLocal }) {
                 maxLength={90}
               />
             </div>
+            {f.locale === 'ar' ? <small className="muted">Arapça başlıklarda adresi Latin harflerle yazın (ör. tikmim-almaida).</small> : null}
           </label>
           <label className="field">
             Özet
@@ -131,7 +155,10 @@ export default function BlogEditor({ action, post, toLocal }) {
               <button type="button" onClick={() => line('- ', 'madde')} title="Madde listesi">•</button>
               <button type="button" onClick={() => line('1. ', 'madde')} title="Numaralı liste">1.</button>
               <button type="button" onClick={() => line('> ', 'alıntı')} title="Alıntı">❝</button>
-              <button type="button" onClick={() => wrap('[', '](/de/)', 'bağlantı metni')} title="Bağlantı">🔗</button>
+              <button type="button" onClick={() => imgRef.current?.click()} title="Görsel ekle" disabled={imgBusy}>{imgBusy ? '…' : '🖼'}</button>
+              <button type="button" onClick={() => { if (!f.body.trim() || window.confirm('Mevcut metnin sonuna şablon eklensin mi?')) setF((o) => ({ ...o, body: (o.body.trim() ? `${o.body.trim()}\n\n` : '') + TEMPLATE })); }} title="Makale şablonu">Şablon</button>
+              <input ref={imgRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={addImage} />
+              <button type="button" onClick={() => wrap('[', `](/${f.locale}/)`, 'bağlantı metni')} title="Bağlantı">🔗</button>
             </div>
             <div className="seg seg--sm">
               <button type="button" className={!preview ? 'on' : ''} onClick={() => setPreview(false)}>Yaz</button>
@@ -147,7 +174,9 @@ export default function BlogEditor({ action, post, toLocal }) {
             onChange={set('body')}
             maxLength={60000}
             hidden={preview}
+            dir={f.locale === 'ar' ? 'rtl' : 'auto'}
           />
+          {imgErr ? <p className="err">{imgErr}</p> : null}
           {preview ? (
             <div className="ed-preview">
               <h1 className="h1">{f.title}</h1>
@@ -206,8 +235,11 @@ export default function BlogEditor({ action, post, toLocal }) {
             <ul className="score-list">
               {sc.items.map((i) => (
                 <li key={i.key} className={i.pts >= i.max ? 'ok' : i.pts > 0 ? 'warn' : 'bad'}>
-                  <span>{i.label}</span>
-                  <small>{Math.round(i.pts)}/{i.max}</small>
+                  <button type="button" className="score-row" onClick={() => setOpenHint(openHint === i.key ? null : i.key)} disabled={i.pts >= i.max} aria-expanded={openHint === i.key}>
+                    <span>{i.label}</span>
+                    <small>{Math.round(i.pts)}/{i.max}</small>
+                  </button>
+                  {i.pts < i.max && openHint === i.key ? <p className="score-hint">{i.hint}</p> : null}
                 </li>
               ))}
             </ul>

@@ -18,11 +18,11 @@ export default async function NewPost({ searchParams }) {
       </Shell>
     );
   }
-  const locale = ['de', 'tr', 'en'].includes(sp.dil) ? sp.dil : 'de';
+  const locale = ['tr', 'en', 'de', 'sq', 'fr', 'ru', 'ar'].includes(sp.dil) ? sp.dil : 'tr';
   return (
     <Shell profile={profile} active="blog">
-      <Link href="/admin/blog" className="back">← Blog</Link>
-      <div className="page-head"><div><span className="eyebrow">Blog</span><h1 className="h1">Yeni yazı</h1></div></div>
+      <Link href="/admin/blog" className="back">← Makaleler</Link>
+      <div className="page-head"><div><span className="eyebrow">Makaleler</span><h1 className="h1">Yeni makale</h1></div></div>
       {BLOG_ERR[sp.hata] ? <p className="form-error" role="alert">{BLOG_ERR[sp.hata]}</p> : null}
       <BlogEditor action={savePost} post={{ locale }} toLocal="" />
     </Shell>
