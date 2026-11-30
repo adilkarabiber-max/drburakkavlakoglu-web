@@ -521,7 +521,6 @@ export function Quality({ h }) {
               )}
               <span className="qcard-text">
                 <strong>{title}</strong>
-                <span>{by}</span>
               </span>
             </div>
           ))}
