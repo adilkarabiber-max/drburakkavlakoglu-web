@@ -100,12 +100,12 @@ export default async function Shell({ profile, active, children }) {
             <Link href="/admin/entegrasyonlar/claude" className={active === 'int-claude' ? 'nv nv--on' : 'nv'} aria-current={active === 'int-claude' ? 'page' : undefined}>
               <img className="nv-logo" src="/logos/int/claude.svg" alt="" width="20" height="20" />
               Claude
-              {process.env.ANTHROPIC_API_KEY ? <span className="nv-dot nv-dot--on" title="Bağlı" aria-label="Bağlı" /> : <span className="nv-count nv-count--warn">Pasif</span>}
+              {process.env.ANTHROPIC_API_KEY ? <span className="nv-dot nv-dot--on" title="Bağlı" aria-label="Bağlı" /> : <span className="nv-dot" title="Bağlı değil" aria-label="Bağlı değil" />}
             </Link>
             <Link href="/admin/entegrasyonlar/meta-leads" className={active === 'int-meta-leads' ? 'nv nv--on' : 'nv'} aria-current={active === 'int-meta-leads' ? 'page' : undefined}>
               <img className="nv-logo" src="/logos/int/google-sheets.svg" alt="" width="20" height="20" />
               E-Tablolar CRM
-              {metaOn ? <span className="nv-dot nv-dot--on" title="Aktif" aria-label="Aktif" /> : <span className="nv-count nv-count--warn">Pasif</span>}
+              {metaOn ? <span className="nv-dot nv-dot--on" title="Aktif" aria-label="Aktif" /> : <span className="nv-dot" title="Bağlı değil" aria-label="Bağlı değil" />}
             </Link>
           </nav>
         ) : null}
