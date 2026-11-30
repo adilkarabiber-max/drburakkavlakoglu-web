@@ -10,11 +10,10 @@ import { groupCustomers, filterCustomers, countryName } from '@/lib/audiences';
 export const dynamic = 'force-dynamic';
 
 const RANGES = [7, 30, 90];
-const LANG = { de: 'Almanca', tr: 'Türkçe', en: 'İngilizce', es: 'İspanyolca' };
+const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca' };
 const FORMS = [
   { key: 'hero-hero', name: 'Hızlı form', where: 'Anasayfa ve tedavi sayfaları', steps: 1 },
   { key: 'inquiry', name: 'Detaylı başvuru formu', where: 'Başvuru sayfası · 3 adım', steps: 3, stepNames: ['Tedavi', 'Detaylar', 'İletişim'] },
-  { key: 'hair', name: 'Saç analizi formu', where: 'Saç ekimi sayfası · 3 adım', steps: 3, stepNames: ['Cinsiyet', 'Bölge ve yaş', 'İletişim'] },
 ];
 const fmtN = (n) => Number(n || 0).toLocaleString('tr-TR');
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);

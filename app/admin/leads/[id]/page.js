@@ -61,7 +61,6 @@ export default async function LeadDetail({ params, searchParams }) {
   const curStage = stages.find((x) => x.key === stageOf(lead, stages));
 
   const cat = lead.treatment_categories?.key;
-  const AREA = { hairline: 'Saç çizgisi', crown: 'Tepe bölgesi', diffuse: 'Genel seyrelme', beardbrow: 'Sakal / Kaş' };
   const GENDER = { male: 'Erkek', female: 'Kadın', na: 'Belirtilmedi' };
   const rows = [
     ['Tedavi kategorisi', CAT_LABEL[cat] || cat],
@@ -70,11 +69,8 @@ export default async function LeadDetail({ params, searchParams }) {
     ['Yaşadığı ülke', d.residence_country],
     d.height_cm ? ['Boy / Kilo / BMI', `${d.height_cm} cm · ${d.weight_kg || '—'} kg · BMI ${d.bmi || '—'}`] : null,
     d.comorbidities ? ['Mevcut hastalıklar', d.comorbidities.join(', ')] : null,
-    ['Norwood evresi', d.norwood],
     ['Cinsiyet', GENDER[d.gender]],
-    ['Dökülme bölgesi', AREA[d.hair_area]],
     ['Yaş', d.age],
-    ['Diş durumu', d.dental_situation],
     lead.source?.meta_form ? ['Meta formu', lead.source.meta_form] : null,
     lead.source?.utm_campaign ? ['Kampanya', lead.source.utm_campaign] : null,
     ...Object.entries(d.meta_answers || {}).map(([k, v]) => [k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()), String(v)]),

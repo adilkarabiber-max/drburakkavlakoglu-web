@@ -115,20 +115,18 @@ export default async function Settings({ searchParams }) {
       {b === 'yasal' ? (
       <section className="card" id="yasal">
         <h2 className="h2">Yasal bilgiler</h2>
-        <p className="hint">Künye (Impressum), Gizlilik ve Çerez sayfalarında gösterilir. Telefon ve e-posta İletişim bilgilerinden alınır. Boş bırakılan alan sayfada görünmez. Almanya'ya hitap eden siteler için Impressum'da ticari unvan, tam adres, yetkili kişi ve vergi/sicil bilgisi yasal olarak zorunludur.</p>
+        <p className="hint">Künye (Impressum), Gizlilik ve Çerez sayfalarında gösterilir. Telefon ve e-posta İletişim bilgilerinden alınır. Boş bırakılan alan sayfada görünmez. Almanca sayfadaki Impressum için ad, tam adres ve vergi bilgisi yasal olarak gereklidir.</p>
         {sp.yasalok ? <p className="note-ok" role="status">Kaydedildi. Sitede en geç 1 dakika içinde görünür.</p> : null}
         <form action={saveCompany} className="stack">
           <div className="form-grid">
             {[
-              ['name', 'Ticari unvan', 'Örn. … Sağlık ve Turizm Ltd. Şti.'],
+              ['name', 'Ad / ticari unvan', 'Örn. Prof. Dr. Burak Kavlakoğlu'],
               ['representative', 'Yetkili kişi (şirket müdürü)', 'Ad Soyad'],
               ['address', 'Tam adres', 'Mahalle, cadde, no, ilçe, il, posta kodu, Türkiye'],
               ['tax_office', 'Vergi dairesi', ''],
               ['tax_no', 'Vergi numarası', ''],
               ['mersis', 'MERSİS numarası', ''],
               ['trade_register', 'Ticaret sicil (müdürlük ve no)', ''],
-              ['tursab_no', 'TÜRSAB belge numarası', ''],
-              ['health_licence', 'Sağlık turizmi yetki belgesi no', ''],
               ['eu_rep', 'AB temsilcisi (varsa, tek satır)', 'Ad, adres – GDPR md. 27'],
             ].map(([k, l, ph]) => (
               <label key={k} className="field">{l}<input className="inp" name={k} defaultValue={co[k] || ''} placeholder={ph} maxLength={240} /></label>
@@ -197,7 +195,7 @@ export default async function Settings({ searchParams }) {
         <>
       <section className="card" id="ulkeler">
         <h2 className="h2">Ülke kodları</h2>
-        <p className="hint">Formlardaki telefon ülke kodu listesinde ve "Yaşadığınız ülke" seçiminde hangi ülkelerin görüneceğini seçin. Almanya, Avusturya, İsviçre, Hollanda, İngiltere ve Türkiye açıksa listenin başında gösterilir.</p>
+        <p className="hint">Formlardaki telefon ülke kodu listesinde ve "Yaşadığınız ülke" seçiminde hangi ülkelerin görüneceğini seçin. Türkiye, Almanya, Arnavutluk, Kosova, İngiltere, Hollanda, Fransa, Avusturya ve İsviçre listenin başında gösterilir.</p>
         <form action={saveCountries} className="stack-sm">
           <CountryPicker items={ccItems} initial={ccOn} />
           <div><button className="btn btn--primary" type="submit">Ülke listesini kaydet</button></div>

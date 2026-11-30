@@ -50,7 +50,7 @@ export default function TreatmentMediaEditor({ initial, labels, save, allowRemov
         <h2 className="h2">Tedavi sayfası görselleri</h2>
         {busy ? <span className="hint">{busy}</span> : null}
       </div>
-      <p className="hint">Her tedavi sayfasının üst kısmında, formun arkasında yavaşça yakınlaşan görsel. Yatay ve yüksek çözünürlüklü fotoğraflar önerilir. Almanya sitesi için önce/sonra ya da estetik sonuç gösteren görseller kullanmayın.</p>
+      <p className="hint">Her tedavi sayfasının üst kısmında, formun arkasında yavaşça yakınlaşan görsel. Yatay ve yüksek çözünürlüklü fotoğraflar önerilir.</p>
       {msg ? <p className={msg.bad ? 'form-error' : 'note-ok'} role="status">{msg.t}</p> : null}
       <ul className="tm-grid">
         {Object.entries(labels).map(([k, label]) => (

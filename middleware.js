@@ -50,7 +50,7 @@ export async function middleware(request) {
     }
   }
 
-  // 4) Old URLs (e.g. from esney.de) → 301 redirects managed in the admin panel
+  // 4) Old URLs (e.g. from the old WordPress site) → 301 redirects managed in the admin panel
   const first = pathname.split('/')[1];
   if (!LOCALES.includes(first) && !pathname.startsWith('/api')) {
     const hit = await findRedirect(pathname);
