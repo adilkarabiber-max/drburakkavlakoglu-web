@@ -1698,3 +1698,4 @@ html, body { overflow-x: clip; }
 /* Review marquee: transform-driven */
 .marquee--tf { overflow: hidden !important; touch-action: pan-y; cursor: grab; }
 .marquee--tf .marquee-track { will-change: transform; backface-visibility: hidden; }
+.frow--one { grid-template-columns: 1fr !important; }

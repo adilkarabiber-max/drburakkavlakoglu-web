@@ -17,7 +17,7 @@ import { tx, withExtra } from '@/lib/tx';
 
 const WA_TXT = withExtra({ de: 'Oder direkt per WhatsApp schreiben', tr: "Ya da WhatsApp'tan yazın", en: 'Or message us on WhatsApp' });
 
-export default function HeroForm({ locale, t, errors, done, countries, treatmentNames, inquiryHref, residence: residenceAll = [], idp = 'hf', variant = 'card', initialCategory = '', procOptions = null, initialProc = '', bmiL: bmiProp = null, withFiles = false, listenBmi = false }) {
+export default function HeroForm({ locale, t, errors, done, countries, treatmentNames, inquiryHref, residence: residenceAll = [], idp = 'hf', variant = 'card', initialCategory = '', procOptions = null, initialProc = '', bmiL: bmiProp = null, withFiles = false, listenBmi = false, noResidence = false }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const enabledCc = useCountries();
@@ -181,8 +181,8 @@ export default function HeroForm({ locale, t, errors, done, countries, treatment
         </div>
       ) : null}
 
-      <div className="frow">
-        {residence.length ? (
+      <div className={noResidence ? 'frow frow--one' : 'frow'}>
+        {residence.length && !noResidence ? (
           <div className="fl">
             <label htmlFor={`${idp}-country`}>{t.countryShort || t.country}</label>
             <PickList

@@ -130,7 +130,7 @@ export function Hero({ d, h, fp, settings }) {
           <ReviewChips settings={settings} t={h.reviews} className="reviews reviews--hero" />
         </div>
         <div className="hero-form" id="form">
-          <HeroForm {...fp} idp="hf" variant="hero" listenBmi />
+          <HeroForm {...fp} idp="hf" variant="hero" listenBmi noResidence />
         </div>
       </div>
     </section>
