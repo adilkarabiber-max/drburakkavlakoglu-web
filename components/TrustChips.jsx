@@ -18,9 +18,24 @@ export function ReviewChips({ settings, t, className = 'reviews' }) {
                 <span className="review-score">
                   <strong>{r.rating}</strong>
                   <span className="review-stars" aria-label={`${r.rating} / 5`}>
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <svg key={i} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill="currentColor" /></svg>
-                    ))}
+                    {[0, 1, 2, 3, 4].map((i) => {
+                      // fill each star by the rating: 4.5 → four full stars and a half star
+                      const f = Math.max(0, Math.min(1, Number(r.rating) - i));
+                      const gid = `rs-${r.key}-${i}`;
+                      return (
+                        <svg key={i} width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                          {f > 0 && f < 1 ? (
+                            <defs>
+                              <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0">
+                                <stop offset={f} stopColor="currentColor" />
+                                <stop offset={f} stopColor="#D5DCE3" />
+                              </linearGradient>
+                            </defs>
+                          ) : null}
+                          <path d={STAR} fill={f >= 1 ? 'currentColor' : f <= 0 ? '#D5DCE3' : `url(#${gid})`} />
+                        </svg>
+                      );
+                    })}
                   </span>
                 </span>
               ) : (
