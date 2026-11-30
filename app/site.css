@@ -1733,3 +1733,7 @@ html, body { overflow-x: clip; }
   .hero--banner .hero-media, .hero--banner .hero-shade { top: 80px !important; }
   .hero--banner .hero-copy { padding-top: 260px; }
 }
+
+/* soft fades on hero banner: top and bottom edges dissolve into the page */
+.hero--banner .hero-shade { background: none !important; }
+.hero--banner .hero-media { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 48%, rgba(0,0,0,.35) 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 48%, rgba(0,0,0,.35) 72%, transparent 100%); }
