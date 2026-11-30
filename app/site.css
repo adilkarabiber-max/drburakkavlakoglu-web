@@ -1776,3 +1776,4 @@ html[dir="rtl"] .marquee, html[dir="rtl"] .marquee-track { direction: ltr; }
 html[dir="rtl"] .tcm { direction: rtl; text-align: right; }
 html[dir="rtl"] input[type="tel"], html[dir="rtl"] input[type="email"], html[dir="rtl"] .ltr { direction: ltr; text-align: right; }
 html[dir="rtl"] .ico-arrow, html[dir="rtl"] svg.arrow { transform: scaleX(-1); }
+html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
