@@ -17,7 +17,7 @@ import { CAT_LABEL } from '@/lib/admin';
 
 export const dynamic = 'force-dynamic';
 
-const LANG = { de: 'Almanca', tr: 'Türkçe', en: 'İngilizce' };
+const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca' };
 const GROUPS = ['Ana sayfa', 'Sayfalar', 'Tedavi kategorileri', 'İşlem sayfaları'];
 const ERR = { kaynak: 'Eski adres geçersiz. /de, /tr, /en, /admin ile başlayan adresler yönlendirilemez.', hedef: 'Yeni adres geçersiz veya eski adresle aynı.', kayit: 'Kaydedilemedi. Bu eski adres zaten ekli olabilir.' };
 
@@ -79,7 +79,7 @@ export default async function Seo({ searchParams }) {
     .filter((g) => inTab(g) && (!dil || g.locale === dil) && (!kwLoc || g.location === kwLoc) && (!kwCat || g.category === kwCat) && (!q || g.name.toLowerCase().includes(q) || g.keywords.some((k) => k.toLowerCase().includes(q))))
     .map((g) => {
       const rows = g.keywords
-        .map((k) => ({ k, c: kwCov(k, g), m: kwMetric(g.locale === 'tr' ? 'tr_de' : g.locale, k), alt: g.locale === 'tr' ? kwMetric('tr', k) : null }))
+        .map((k) => ({ k, c: kwCov(k, g), m: kwMetric(g.locale, k), alt: null }))
         .sort((a, b) => (b.m?.volume || 0) - (a.m?.volume || 0));
       return { ...g, rows, volume: rows.reduce((n, r) => n + (r.m?.volume || 0), 0) };
     })
@@ -98,7 +98,7 @@ export default async function Seo({ searchParams }) {
   // SEO score per page (title, description, indexing, technical, target keywords weighted by volume)
   const kwByPath = {};
   kwAll.forEach((g) => g.keywords.forEach((k) => {
-    (kwByPath[g.target] = kwByPath[g.target] || []).push({ c: coverage(k, byPath[g.target]), m: kwMetric(g.locale === 'tr' ? 'tr_de' : g.locale, k) });
+    (kwByPath[g.target] = kwByPath[g.target] || []).push({ c: coverage(k, byPath[g.target]), m: kwMetric(g.locale, k) });
   }));
   const site = siteFactors({ maintenance: !!cfg.maintenance?.enabled, hidden: !!seo.noindex_all, siteUrl: SITE_URL });
   const seen = (key) => {
@@ -241,7 +241,7 @@ export default async function Seo({ searchParams }) {
           <p className="hint">{isAds ? 'Satın alma niyetli aramalar (Türkiye / İstanbul / yurt dışı) ve marka: Google Ads kampanyaları için. ' : 'Bilgi aramaları, genel terimler ve marka: blog ve sayfa içerikleri için. '}Bir grubu diğer listeye taşımak için “Düzenle → Kullanım”. Kaynak: Google Ads Anahtar Kelime Planlayıcı · {KW_SOURCE.range}</p>
 
           {kwGroups.length ? (
-            ['de', 'en', 'tr'].map((lang) => {
+            ['tr', 'en', 'de'].map((lang) => {
               const list = kwGroups.filter((g) => g.locale === lang);
               if (!list.length) return null;
               const vol = list.reduce((n, g) => n + g.volume, 0);
@@ -251,7 +251,7 @@ export default async function Seo({ searchParams }) {
                 <section key={lang} className="kw-lang" id={`dil-${lang}`}>
                   <div className="kw-lang-head">
                     <h2 className="h2">{KW_LANG[lang]}</h2>
-                    <span className="hint" style={{ margin: 0 }}>{KW_SOURCE.markets[lang]} · {list.length} grup · {kws} kelime · {fmt(vol)} aylık arama{lang === 'tr' ? ` · Türkiye'den ${fmt(altVol)}` : ''}</span>
+                    <span className="hint" style={{ margin: 0 }}>{KW_SOURCE.markets[lang]} · {list.length} grup · {kws} kelime · {fmt(vol)} aylık arama</span>
                   </div>
             <div className="kw-grid">
               {list.map((g) => (
@@ -259,7 +259,7 @@ export default async function Seo({ searchParams }) {
                   <div className="card-head">
                     <div>
                       <h2 className="h2">{g.name}</h2>
-                      <p className="hint" style={{ margin: '2px 0 0' }}>{g.volume ? `${fmt(g.volume)} aylık arama` : 'Ölçülebilir hacim yok'}</p>
+                      <p className="hint" style={{ margin: '2px 0 0' }}>{g.volume ? `${fmt(g.volume)} aylık arama (ölçülen kelimeler)` : 'Hacim verisi yok'}</p>
                       <div className="kcard-tags" style={{ marginTop: 6 }}>
                         <span className="chip chip--gold">{KW_LOCATIONS[g.location]?.split(' (')[0]}</span>
                         <span className="chip">{KW_LANG[g.locale]}</span>
@@ -310,7 +310,7 @@ export default async function Seo({ searchParams }) {
 
           <section className="card" id="yeni-grup">
             <h2 className="h2">Yeni grup oluştur</h2>
-            <KwForm g={{ id: '', name: '', locale: dil || 'de', location: kwLoc || 'antalya', category: kwCat || '', target: '', keywords: [], note: '', purpose: isAds ? 'ads' : 'seo' }} pages={targetOptions(null)} action={saveKeywordGroup} />
+            <KwForm g={{ id: '', name: '', locale: dil || 'tr', location: kwLoc || 'antalya', category: kwCat || '', target: '', keywords: [], note: '', purpose: isAds ? 'ads' : 'seo' }} pages={targetOptions(null)} action={saveKeywordGroup} />
           </section>
         </>
       ) : null}
