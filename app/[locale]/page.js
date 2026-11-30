@@ -40,11 +40,11 @@ export default async function Home({ params }) {
       <Hero d={d} h={h} fp={fp} settings={settings} />
       <WhyUs locale={locale} h={h} />
       <Treatments locale={locale} d={d} h={h} />
-      <BmiCalculator L={BMI[locale]} />
       <Testimonials locale={locale} h={h} settings={settings} />
       <VideoSection locale={locale} />
       <Stats locale={locale} h={h} settings={settings} />
       <Quality h={h} />
+      <BmiCalculator L={BMI[locale]} />
       <BeforeAfter locale={locale} d={d} cases={cases} />
       <BlogTeaser locale={locale} d={d} posts={posts} />
       <ContactV locale={locale} d={d} h={h} fp={fp} settings={settings} wa={wa} />
