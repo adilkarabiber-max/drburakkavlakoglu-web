@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca'], ['sq', 'Arnavutça'], ['fr', 'Fransızca']];
+const LANGS = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['de', 'Almanca'], ['sq', 'Arnavutça'], ['fr', 'Fransızca'], ['ru', 'Rusça'], ['ar', 'Arapça']];
 const MAX = 12;
 const rid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 

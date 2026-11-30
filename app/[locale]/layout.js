@@ -33,7 +33,7 @@ const googleSans = localFont({
   display: 'swap',
 });
 
-const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB', sq: 'AL', fr: 'FR' };
+const LANG_FLAG = { de: 'DE', tr: 'TR', en: 'GB', sq: 'AL', fr: 'FR', ru: 'RU', ar: 'SA' };
 const BRAND = 'Prof. Dr. Burak Kavlakoğlu';
 
 export function generateStaticParams() {
@@ -105,12 +105,12 @@ export default async function SiteLayout({ children, params }) {
     url: SITE_URL,
     ...(phone ? { telephone: phone } : {}),
     address: { '@type': 'PostalAddress', streetAddress: 'Vital Fulya Plaza, Teşvikiye Mh.', addressLocality: 'Şişli, İstanbul', addressCountry: 'TR' },
-    availableLanguage: ['tr', 'en', 'de', 'sq', 'fr'],
+    availableLanguage: ['tr', 'en', 'de', 'sq', 'fr', 'ru', 'ar'],
     ...(socialLinks.length ? { sameAs: socialLinks.map((k) => social[k]) } : {}),
   };
 
   return (
-    <html lang={locale} className={googleSans.variable}>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={googleSans.variable}>
       <GoogleTags tracking={tracking} />
       <body>
         {gtmIds(tracking).length ? (

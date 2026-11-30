@@ -10,7 +10,7 @@ import { trackLead } from '@/components/Consent';
 import { sendEvent, attribution } from '@/components/SiteEvents';
 import { useCountries } from '@/components/SiteConfig';
 import { legalHref } from '@/lib/legal';
-const PRIV_LBL = { tr: 'Aydınlatma metni', en: 'Privacy notice', de: 'Datenschutzhinweise', es: 'Aviso de privacidad', sq: 'Njoftimi i privatësisë', fr: 'Notice de confidentialité' };
+const PRIV_LBL = { tr: 'Aydınlatma metni', en: 'Privacy notice', de: 'Datenschutzhinweise', es: 'Aviso de privacidad', sq: 'Njoftimi i privatësisë', fr: 'Notice de confidentialité', ru: 'Уведомление о конфиденциальности', ar: 'إشعار الخصوصية' };
 
 const NORWOOD = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 

@@ -10,7 +10,7 @@ import { groupCustomers, filterCustomers, countryName } from '@/lib/audiences';
 export const dynamic = 'force-dynamic';
 
 const RANGES = [7, 30, 90];
-const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca' };
+const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça' };
 const FORMS = [
   { key: 'hero-hero', name: 'Hızlı form', where: 'Anasayfa ve tedavi sayfaları', steps: 1 },
   { key: 'inquiry', name: 'Detaylı başvuru formu', where: 'Başvuru sayfası · 3 adım', steps: 3, stepNames: ['Tedavi', 'Detaylar', 'İletişim'] },

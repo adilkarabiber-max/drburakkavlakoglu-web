@@ -3,6 +3,7 @@ import Link from 'next/link';
 import YouTubeLite from '@/components/YouTubeLite';
 import VideoRow from '@/components/VideoRow';
 import ReviewText from '@/components/ReviewText';
+import { reviewTx, txLabel } from '@/lib/review-tx';
 
 const RT = withExtra({ tr: { more: 'Devamını gör', less: 'Daha az göster' }, en: { more: 'Read more', less: 'Show less' }, de: { more: 'Weiterlesen', less: 'Weniger anzeigen' } });
 import { GOOGLE_REVIEW_ITEMS, TRUSTPILOT_REVIEW_ITEMS } from '@/lib/reviews-data';
@@ -304,7 +305,7 @@ const regionName = (cc, l) => {
 };
 const T_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z';
 export function Testimonials({ locale, h, settings }) {
-  const manual = (settings?.testimonials?.items?.length ? settings.testimonials.items : mixReviews(TRUSTPILOT_REVIEW_ITEMS, GOOGLE_REVIEW_ITEMS)).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale) || ((locale === 'sq' || locale === 'fr') && x.locales.includes('en'))));
+  const manual = (settings?.testimonials?.items?.length ? settings.testimonials.items : mixReviews(TRUSTPILOT_REVIEW_ITEMS, GOOGLE_REVIEW_ITEMS)).filter((x) => x && x.text && x.name && (!Array.isArray(x.locales) || x.locales.includes(locale) || ((locale === 'sq' || locale === 'fr') && x.locales.includes('en')) || reviewTx(x, locale)));
   const items = [...(settings?.google_reviews?.items || []), ...manual].slice(0, 36);
   const videos = (settings?.patient_videos?.items || []).filter((v) => v?.url && (v.locales || []).includes(locale));
   const vt = VIDEO_TEXT[locale] || VIDEO_TEXT.en;
@@ -313,7 +314,7 @@ export function Testimonials({ locale, h, settings }) {
   const g = settings?.google_reviews?.url || settings?.reviews?.google_url;
   const fmt = (v) => {
     try {
-      return new Intl.DateTimeFormat({ tr: 'tr-TR', de: 'de-DE', sq: 'sq-AL', fr: 'fr-FR' }[locale] || 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${v}-01`));
+      return new Intl.DateTimeFormat({ tr: 'tr-TR', de: 'de-DE', sq: 'sq-AL', fr: 'fr-FR', ru: 'ru-RU', ar: 'ar' }[locale] || 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${v}-01`));
     } catch {
       return v;
     }
@@ -338,7 +339,7 @@ export function Testimonials({ locale, h, settings }) {
             <span className="tcm-src"><img src={logo} alt="" width="18" height="18" />{src}</span>
           )}
         </span>
-        <ReviewText text={r.text} more={RT[locale]?.more || RT.en.more} less={RT[locale]?.less || RT.en.less} />
+        <ReviewText text={r.text} translated={reviewTx(r, locale)} txl={txLabel(locale)} more={RT[locale]?.more || RT.en.more} less={RT[locale]?.less || RT.en.less} />
         <span className="tcm-who">
           <span className="tcm-avatar" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span>
           <span className="tcm-meta">

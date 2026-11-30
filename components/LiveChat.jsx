@@ -54,7 +54,7 @@ const T = {
   },
 };
 withExtra(T);
-const LOC = { de: 'de-DE', tr: 'tr-TR', en: 'en-GB', sq: 'sq-AL', fr: 'fr-FR' };
+const LOC = { de: 'de-DE', tr: 'tr-TR', en: 'en-GB', sq: 'sq-AL', fr: 'fr-FR', ru: 'ru-RU', ar: 'ar' };
 const fmt = (d, l) => new Date(d).toLocaleTimeString(LOC[l] || 'en-GB', { hour: '2-digit', minute: '2-digit' });
 
 export default function LiveChat({ locale, topics, wa }) {

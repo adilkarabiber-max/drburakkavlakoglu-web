@@ -45,7 +45,7 @@ export async function POST(request) {
   const payload = {
     p_type: type,
     p_path: String(b.path || '').split(/[?#]/)[0].slice(0, 200) || null,
-    p_locale: ['tr', 'en', 'de', 'sq', 'fr'].includes(b.locale) ? b.locale : null,
+    p_locale: ['tr', 'en', 'de', 'sq', 'fr', 'ru', 'ar'].includes(b.locale) ? b.locale : null,
     p_label: b.label ? String(b.label).replace(/[^\w\- ]/g, '').slice(0, 80) : null,
     p_country: /^[A-Z]{2}$/.test(country) ? country : null,
     p_region: dec(h.get('x-vercel-ip-country-region')),

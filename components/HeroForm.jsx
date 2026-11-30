@@ -15,7 +15,7 @@ import { trackLead } from '@/components/Consent';
 import { useCountries, useWhatsApp } from '@/components/SiteConfig';
 import { tx, withExtra } from '@/lib/tx';
 import { legalHref } from '@/lib/legal';
-const PRIV_LBL = { tr: 'Aydınlatma metni', en: 'Privacy notice', de: 'Datenschutzhinweise', es: 'Aviso de privacidad', sq: 'Njoftimi i privatësisë', fr: 'Notice de confidentialité' };
+const PRIV_LBL = { tr: 'Aydınlatma metni', en: 'Privacy notice', de: 'Datenschutzhinweise', es: 'Aviso de privacidad', sq: 'Njoftimi i privatësisë', fr: 'Notice de confidentialité', ru: 'Уведомление о конфиденциальности', ar: 'إشعار الخصوصية' };
 
 const WA_TXT = withExtra({ de: 'Oder direkt per WhatsApp schreiben', tr: "Ya da WhatsApp'tan yazın", en: 'Or message us on WhatsApp' });
 

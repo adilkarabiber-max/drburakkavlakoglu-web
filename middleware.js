@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './lib/supabase/env';
 
-const LOCALES = ['tr', 'en', 'de', 'sq', 'fr'];
+const LOCALES = ['tr', 'en', 'de', 'sq', 'fr', 'ru', 'ar'];
 const DEFAULT_LOCALE = 'tr';
 
 export async function middleware(request) {

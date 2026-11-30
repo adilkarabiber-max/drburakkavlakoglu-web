@@ -1763,3 +1763,16 @@ html, body { overflow-x: clip; }
 }
 .tp-long { max-width: 820px; }
 .tp-long .prose h2, .tp-long .prose h3 { margin-top: 1.6em; }
+
+/* Review translation note */
+.tcm-tx { display: block; margin-top: 6px; font-size: 13px; color: var(--muted, #5b6b7a); }
+.tcm-more--tx { font-size: 13px; }
+
+/* Russian / Arabic: Google Sans has no Cyrillic/Arabic glyphs → system fonts (no external font requests) */
+html[lang="ru"] { --font: var(--font-gsans), 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif; }
+html[dir="rtl"] { --font: var(--font-gsans), 'Segoe UI', 'Noto Sans Arabic', 'Geeza Pro', Tahoma, system-ui, sans-serif; }
+html[dir="rtl"] * { letter-spacing: 0 !important; }
+html[dir="rtl"] .marquee, html[dir="rtl"] .marquee-track { direction: ltr; }
+html[dir="rtl"] .tcm { direction: rtl; text-align: right; }
+html[dir="rtl"] input[type="tel"], html[dir="rtl"] input[type="email"], html[dir="rtl"] .ltr { direction: ltr; text-align: right; }
+html[dir="rtl"] .ico-arrow, html[dir="rtl"] svg.arrow { transform: scaleX(-1); }

@@ -106,7 +106,7 @@ export async function createLead(formData) {
   const cc = String(formData.get('phone_country') || '');
   const digits = String(formData.get('phone') || '').replace(/\D/g, '').replace(/^0+/, '');
   const email = str(formData.get('email'), 200);
-  const locale = ['tr', 'en', 'de', 'sq', 'fr'].includes(formData.get('locale')) ? formData.get('locale') : 'tr';
+  const locale = ['tr', 'en', 'de', 'sq', 'fr', 'ru', 'ar'].includes(formData.get('locale')) ? formData.get('locale') : 'tr';
   const cat = Object.keys(CAT_LABEL).includes(formData.get('category')) ? formData.get('category') : null;
   const channel = SOURCES[formData.get('channel')] ? formData.get('channel') : 'other';
   const stages = await loadStages(supabase);

@@ -172,6 +172,7 @@ export default function Icon({ name, size = 20, color = 'currentColor', strokeWi
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={name === 'arrow' ? 'ico-arrow' : undefined}
       style={{ flex: 'none' }}
     >
       {PATHS[name] || null}
