@@ -82,6 +82,12 @@ function allowed() {
 function pageParams() {
   return { language: document.documentElement.lang || undefined, page_path: window.location.pathname };
 }
+// Same id is sent to the server (Conversions API) so Meta counts the lead once
+export function newEventId() {
+  try { return crypto.randomUUID(); } catch { return `${Date.now()}-${Math.random().toString(36).slice(2)}`; }
+}
+export function adConsent() { return allowed(); }
+
 export function trackEvent(name, params = {}) {
   try {
     if (!allowed()) return;
@@ -103,7 +109,7 @@ export function trackLead(label, info = {}) {
     const w = window;
     const t = w.__esvTracking || {};
     if (w.gtag && t.gads && t.gads_label) w.gtag('event', 'conversion', { send_to: `${t.gads}/${t.gads_label}` });
-    if (w.fbq && t.meta) w.fbq('track', 'Lead');
+    if (w.fbq && t.meta) w.fbq('track', 'Lead', {}, info.eventId ? { eventID: info.eventId } : undefined);
   } catch {}
 }
 

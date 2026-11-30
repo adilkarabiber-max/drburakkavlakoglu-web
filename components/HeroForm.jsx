@@ -11,7 +11,7 @@ import PickList from '@/components/PickList';
 import FileDrop, { filesPayload, filesBusy } from '@/components/FileDrop';
 import { FL } from '@/lib/files';
 import { CATEGORY_KEYS, DIAL, PHONE_PLACEHOLDER, DEFAULT_COUNTRY, countryOptions } from '@/lib/i18n';
-import { trackLead } from '@/components/Consent';
+import { trackLead, newEventId, adConsent } from '@/components/Consent';
 import { useCountries, useWhatsApp } from '@/components/SiteConfig';
 import { tx, withExtra } from '@/lib/tx';
 import { legalHref } from '@/lib/legal';
@@ -63,6 +63,7 @@ export default function HeroForm({ locale, t, errors, done, countries, treatment
     setSending(true);
     try {
       const params = new URLSearchParams(window.location.search);
+      const eventId = newEventId();
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -78,6 +79,8 @@ export default function HeroForm({ locale, t, errors, done, countries, treatment
           consent,
           marketing_consent: marketing,
           website,
+          event_id: eventId,
+          ad_consent: adConsent(),
           files: filesPayload(files),
           details: {
             ...(residenceCountry ? { residence_country: residenceCountry } : {}),
@@ -92,7 +95,7 @@ export default function HeroForm({ locale, t, errors, done, countries, treatment
       });
       if (!res.ok) throw new Error('failed');
       setSent(true);
-      trackLead(`hero-${variant}`, { treatment: category });
+      trackLead(`hero-${variant}`, { treatment: category, eventId });
     } catch {
       setError(errors.errSend);
     } finally {

@@ -6,7 +6,7 @@ import PickList from '@/components/PickList';
 import FileDrop, { filesPayload, filesBusy } from '@/components/FileDrop';
 import { FL } from '@/lib/files';
 import { CATEGORY_KEYS, DIAL, PHONE_PLACEHOLDER, DEFAULT_COUNTRY, countryOptions } from '@/lib/i18n';
-import { trackLead } from '@/components/Consent';
+import { trackLead, newEventId, adConsent } from '@/components/Consent';
 import { sendEvent, attribution } from '@/components/SiteEvents';
 import { useCountries } from '@/components/SiteConfig';
 import { legalHref } from '@/lib/legal';
@@ -70,6 +70,7 @@ export default function InquiryForm({ locale, t, countries, treatmentNames, init
     setSending(true);
     try {
       const params = new URLSearchParams(window.location.search);
+      const eventId = newEventId();
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -85,6 +86,8 @@ export default function InquiryForm({ locale, t, countries, treatmentNames, init
           email: email.trim() || null,
           consent,
           website,
+          event_id: eventId,
+          ad_consent: adConsent(),
           files: filesPayload(files),
           details: {
             height_cm: category === 'bariatric' && h ? h : undefined,
@@ -102,7 +105,7 @@ export default function InquiryForm({ locale, t, countries, treatmentNames, init
       });
       if (!res.ok) throw new Error('send failed');
       setDone(true);
-      trackLead('inquiry', { treatment: category });
+      trackLead('inquiry', { treatment: category, eventId });
     } catch {
       setError(t.errSend);
     } finally {

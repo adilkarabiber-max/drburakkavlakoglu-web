@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { FILE_PATH_RE, MAX_FILES } from '@/lib/files';
 import { LOCALES, CATEGORY_KEYS, COUNTRY_CODES, DIAL, CONSENT_VERSION } from '@/lib/i18n';
 import { classify } from '@/lib/traffic';
+import { sendMetaLead } from '@/lib/meta-capi';
 
 export const runtime = 'nodejs';
 
@@ -121,6 +122,23 @@ export async function POST(request) {
     if (error) {
       console.error('lead insert failed', error.message);
       return NextResponse.json({ ok: false, error: 'save_failed' }, { status: 500 });
+    }
+    if (body?.ad_consent === true && process.env.META_CAPI_TOKEN) {
+      const { data: tr } = await supabase.from('site_settings').select('value').eq('key', 'tracking').maybeSingle();
+      const ck = request.headers.get('cookie') || '';
+      const get = (n) => (ck.match(new RegExp(`(?:^|; )${n}=([^;]+)`)) || [])[1];
+      await sendMetaLead({
+        pixelId: tr?.value?.meta,
+        eventId: str(body?.event_id, 80),
+        phone: e164,
+        email,
+        country: country ? country.toLowerCase() : null,
+        ip: (request.headers.get('x-forwarded-for') || '').split(',')[0].trim(),
+        ua: request.headers.get('user-agent'),
+        fbp: get('_fbp'),
+        fbc: get('_fbc'),
+        url: request.headers.get('referer'),
+      });
     }
     return NextResponse.json({ ok: true });
   } catch (e) {
