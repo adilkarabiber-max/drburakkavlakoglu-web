@@ -1,3 +1,4 @@
+import { aiReady } from '@/lib/ai';
 import Link from 'next/link';
 import Shell from '@/components/admin/Shell';
 import NoAccess from '@/components/admin/NoAccess';
@@ -24,7 +25,7 @@ export default async function NewPost({ searchParams }) {
       <Link href="/admin/blog" className="back">← Makaleler</Link>
       <div className="page-head"><div><span className="eyebrow">Makaleler</span><h1 className="h1">Yeni makale</h1></div></div>
       {BLOG_ERR[sp.hata] ? <p className="form-error" role="alert">{BLOG_ERR[sp.hata]}</p> : null}
-      <BlogEditor action={savePost} post={{ locale }} toLocal="" />
+      <BlogEditor aiOn={aiReady()} action={savePost} post={{ locale }} toLocal="" />
     </Shell>
   );
 }

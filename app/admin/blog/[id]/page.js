@@ -1,3 +1,4 @@
+import { aiReady } from '@/lib/ai';
 import { canDelete } from '@/lib/roles';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -37,7 +38,7 @@ export default async function EditPost({ params, searchParams }) {
       </div>
       {BLOG_OK[sp.ok] ? <p className="note-ok" role="status">{BLOG_OK[sp.ok]}</p> : null}
       {BLOG_ERR[sp.hata] ? <p className="form-error" role="alert">{BLOG_ERR[sp.hata]}</p> : null}
-      <BlogEditor key={post.updated_at} action={savePost} post={post} toLocal={post.published_at ? toLocalInput(post.published_at) : ''} />
+      <BlogEditor aiOn={aiReady()} key={post.updated_at} action={savePost} post={post} toLocal={post.published_at ? toLocalInput(post.published_at) : ''} />
       {canDelete(profile.role) ? <details className="danger-row">
         <summary>Yazıyı sil</summary>
         <form action={deletePost}>

@@ -10,6 +10,7 @@ import { slugify } from '@/lib/blog';
 import { titleCheck, descCheck } from '@/lib/seo-check';
 import { SITE_URL } from '@/lib/i18n';
 import { uploadBodyImage } from '@/app/admin/blog/actions';
+import { aiAssist } from '@/app/admin/blog/ai-actions';
 
 const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça' };
 const LANG_FLAG = { tr: 'TR', en: 'GB', de: 'DE', sq: 'AL', fr: 'FR', ru: 'RU', ar: 'SA' };
@@ -31,7 +32,7 @@ function Ring({ score, tone }) {
   );
 }
 
-export default function BlogEditor({ action, post, toLocal }) {
+export default function BlogEditor({ action, post, toLocal, aiOn = false }) {
   const [f, setF] = useState({
     locale: post.locale || 'tr',
     title: post.title || '',
@@ -54,6 +55,37 @@ export default function BlogEditor({ action, post, toLocal }) {
   const [imgBusy, setImgBusy] = useState(false);
   const [imgErr, setImgErr] = useState('');
   const [openHint, setOpenHint] = useState(null);
+  const [ai, setAi] = useState({ busy: '', msg: '', err: '' });
+  const [tx, setTx] = useState([]);
+  const runAi = async (task, extra = {}) => {
+    if (!aiOn || ai.busy) return;
+    setAi({ busy: task, msg: '', err: '' });
+    const r = await aiAssist(task, { ...f, cover_url: post.cover_url || null }, extra);
+    if (r?.error) { setAi({ busy: '', msg: '', err: r.error }); return; }
+    if (task === 'draft' || task === 'improve') {
+      if (f.body.trim() && !window.confirm('Claude’un önerdiği metin mevcut metnin yerine geçsin mi?')) { setAi({ busy: '', msg: '', err: '' }); return; }
+      setF((o) => ({ ...o, body: r.body }));
+      setAi({ busy: '', msg: 'Metin güncellendi. Kaydetmeden önce okuyup kontrol edin.', err: '' });
+    } else if (task === 'seo') {
+      setF((o) => ({ ...o, ...Object.fromEntries(Object.entries(r.fields || {}).filter(([k, v]) => v && ['meta_title', 'meta_description', 'excerpt', 'focus_keyword'].includes(k))), ...(r.fields?.slug && !post.id ? { slug: r.fields.slug } : {}) }));
+      setSlugTouched(true);
+      setAi({ busy: '', msg: 'SEO alanları dolduruldu.', err: '' });
+    } else if (task === 'rewrite') {
+      const el = bodyRef.current;
+      const { selectionStart: a, selectionEnd: b } = el;
+      setF((o) => ({ ...o, body: o.body.slice(0, a) + r.text + o.body.slice(b) }));
+      setAi({ busy: '', msg: 'Seçili metin düzenlendi.', err: '' });
+    } else if (task === 'translate') {
+      const ok = (r.made || []).filter((m) => m.ok).map((m) => LANG[m.l]);
+      const bad = (r.made || []).filter((m) => !m.ok).map((m) => LANG[m.l]);
+      setAi({ busy: '', msg: ok.length ? `${ok.join(', ')} taslak olarak oluşturuldu (Makaleler listesinde).` : '', err: bad.length ? `Oluşturulamadı: ${bad.join(', ')}` : '' });
+    }
+  };
+  const rewriteSel = (mode) => {
+    const el = bodyRef.current;
+    if (!el || el.selectionStart === el.selectionEnd) { setAi({ busy: '', msg: '', err: 'Önce metinde düzenlenecek kısmı seçin.' }); return; }
+    runAi('rewrite', { mode, text: f.body.slice(el.selectionStart, el.selectionEnd) });
+  };
   const addImage = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -187,6 +219,41 @@ export default function BlogEditor({ action, post, toLocal }) {
       </div>
 
       <aside className="blog-side">
+        <section className={`card ai-card${aiOn ? '' : ' ai-card--off'}`}>
+          <div className="card-head">
+            <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude asistan</h2>
+            <span className={`chip ${aiOn ? 'chip--ok' : ''}`}>{aiOn ? 'Bağlı' : 'Pasif'}</span>
+          </div>
+          {!aiOn ? <p className="muted ai-note">Bağlantı henüz kurulmadı. Kurulunca aşağıdaki araçlar açılır. <a href="/admin/entegrasyonlar/claude">Bağlantı ayarları →</a></p> : null}
+          <div className="ai-btns">
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('draft', { topic: f.title })}>{ai.busy === 'draft' ? 'Yazılıyor…' : 'Taslak yaz'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('seo')}>{ai.busy === 'seo' ? 'Hazırlanıyor…' : 'SEO alanlarını doldur'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !f.body.trim()} onClick={() => runAi('improve', { missing: sc.items.filter((i) => i.pts < i.max).map((i) => i.label) })}>{ai.busy === 'improve' ? 'Düzenleniyor…' : 'SEO puanını yükselt'}</button>
+          </div>
+          <div className="ai-sub">
+            <span>Seçili metin</span>
+            <div className="ai-chips">
+              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('short')}>Kısalt</button>
+              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('simple')}>Sadeleştir</button>
+              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('formal')}>Akıcı yap</button>
+            </div>
+          </div>
+          <div className="ai-sub">
+            <span>Diğer dillere çevir (taslak)</span>
+            <div className="ai-chips">
+              {Object.keys(LANG).filter((l) => l !== f.locale).map((l) => (
+                <label key={l} className={`ai-lang${tx.includes(l) ? ' on' : ''}`}>
+                  <input type="checkbox" disabled={!aiOn || !!ai.busy} checked={tx.includes(l)} onChange={(e) => setTx((o) => (e.target.checked ? [...o, l] : o.filter((x) => x !== l)))} />
+                  <Flag code={LANG_FLAG[l]} width={18} />{l.toUpperCase()}
+                </label>
+              ))}
+            </div>
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !tx.length || !f.body.trim()} onClick={() => runAi('translate', { targets: tx })}>{ai.busy === 'translate' ? 'Çevriliyor…' : 'Çevir'}</button>
+          </div>
+          {ai.msg ? <p className="note-ok" role="status">{ai.msg}</p> : null}
+          {ai.err ? <p className="form-error" role="alert">{ai.err}</p> : null}
+          <p className="hint">Claude’un yazdıkları otomatik yayınlanmaz; doktor onayından sonra yayınlayın.</p>
+        </section>
         <section className="card">
           <div className="card-head">
             <h2 className="h2">Yayın</h2>
