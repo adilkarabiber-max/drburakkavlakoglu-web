@@ -119,12 +119,7 @@ export default async function SiteLayout({ children, params }) {
             ))}
           </noscript>
         ) : null}
-        {/^\d{8,20}$/.test(String(tracking?.meta || '')) ? (
-          <noscript>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img height="1" width="1" style={{ display: 'none' }} alt="" src={`https://www.facebook.com/tr?id=${tracking.meta}&ev=PageView&noscript=1`} />
-          </noscript>
-        ) : null}
+        
         <SiteConfigProvider countries={countries} wa={wa}>
         <a href="#main" className="skip">Skip to content</a>
 

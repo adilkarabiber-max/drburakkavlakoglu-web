@@ -890,3 +890,10 @@ textarea.inp { resize: vertical; }
   .tbl--cards td:nth-child(5), .tbl--cards td:nth-child(6) { display: inline-block; }
   .card--flush .table-scroll { overflow: visible; }
 }
+.btn--claude { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #A4502F; border: 1px solid rgba(217, 119, 87, .45); }
+.btn--claude:hover { background: #FBF1EC; }
+.btn--claude img { border-radius: 5px; }
+.btn--claude.is-off { color: #9AA6B2; border-color: #DDE3E9; background: #F6F8FA; cursor: not-allowed; }
+.btn--claude.is-off img { filter: grayscale(1); opacity: .6; }
+.ai-start-row { display: grid; grid-template-columns: 2fr 1.3fr auto; gap: 10px; margin-top: 10px; }
+@media (max-width: 760px) { .ai-start-row { grid-template-columns: 1fr; } }

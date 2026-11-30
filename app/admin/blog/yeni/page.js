@@ -25,7 +25,7 @@ export default async function NewPost({ searchParams }) {
       <Link href="/admin/blog" className="back">← Makaleler</Link>
       <div className="page-head"><div><span className="eyebrow">Makaleler</span><h1 className="h1">Yeni makale</h1></div></div>
       {BLOG_ERR[sp.hata] ? <p className="form-error" role="alert">{BLOG_ERR[sp.hata]}</p> : null}
-      <BlogEditor aiOn={aiReady()} action={savePost} post={{ locale }} toLocal="" />
+      <BlogEditor aiOn={aiReady()} claudeStart={sp.claude === '1'} action={savePost} post={{ locale }} toLocal="" />
     </Shell>
   );
 }

@@ -1,3 +1,4 @@
+import { aiReady } from '@/lib/ai';
 import Link from 'next/link';
 import Shell from '@/components/admin/Shell';
 import NoAccess from '@/components/admin/NoAccess';
@@ -44,7 +45,14 @@ export default async function BlogList({ searchParams }) {
           <span className="eyebrow">İçerik</span>
           <h1 className="h1">Makaleler</h1>
         </div>
-        <Link href="/admin/blog/yeni" className="btn btn--gold">+ Yeni makale</Link>
+        <div className="actions">
+          {aiReady() ? (
+            <Link href="/admin/blog/yeni?claude=1" className="btn btn--claude"><img src="/logos/int/claude.svg" alt="" width="18" height="18" />Claude ile makale ekle</Link>
+          ) : (
+            <span className="btn btn--claude is-off" aria-disabled="true" title="Claude bağlantısı henüz kurulmadı"><img src="/logos/int/claude.svg" alt="" width="18" height="18" />Claude ile makale ekle</span>
+          )}
+          <Link href="/admin/blog/yeni" className="btn btn--gold">+ Yeni makale</Link>
+        </div>
       </div>
       {sp.silindi ? <p className="note-ok" role="status">Yazı silindi.</p> : null}
       {sp.hata === 'yetki' ? <p className="form-error" role="alert">Silme yetkisi yalnızca web geliştiricide.</p> : null}

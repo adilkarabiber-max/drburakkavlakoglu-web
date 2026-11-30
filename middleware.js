@@ -62,15 +62,12 @@ export async function middleware(request) {
     }
   }
 
-  // Visitor country (Vercel geo) for the cookie banner: shown only where consent is legally required (EU/EEA, UK, CH)
   return setCountry(request, NextResponse.next());
 }
 
 function setCountry(request, res) {
-  const cc = (request.headers.get('x-vercel-ip-country') || '').toUpperCase().slice(0, 2);
-  if (/^[A-Z]{2}$/.test(cc) && request.cookies.get('esv_cc')?.value !== cc) {
-    res.cookies.set('esv_cc', cc, { path: '/', maxAge: 60 * 60 * 24 * 7, sameSite: 'lax', secure: true });
-  }
+  // The cookie banner is now shown to every visitor (KVKK + GDPR), so no country cookie is set; remove an old one.
+  if (request.cookies.get('esv_cc')) res.cookies.delete('esv_cc');
   return res;
 }
 

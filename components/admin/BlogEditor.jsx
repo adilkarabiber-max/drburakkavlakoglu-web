@@ -32,7 +32,7 @@ function Ring({ score, tone }) {
   );
 }
 
-export default function BlogEditor({ action, post, toLocal, aiOn = false }) {
+export default function BlogEditor({ action, post, toLocal, aiOn = false, claudeStart = false }) {
   const [f, setF] = useState({
     locale: post.locale || 'tr',
     title: post.title || '',
@@ -149,6 +149,18 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false }) {
     <form action={action} className="blog-ed">
       {post.id ? <input type="hidden" name="id" value={post.id} /> : null}
       <div className="blog-main">
+        {claudeStart && aiOn && !f.body.trim() ? (
+          <section className="card ai-start">
+            <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude ile makale ekle</h2>
+            <p className="muted">Başlığı ve odak anahtar kelimeyi yazın, dili seçin; Claude bir taslak hazırlasın. Taslağı okuyup düzenledikten sonra kaydedin.</p>
+            <div className="ai-start-row">
+              <input className="inp" placeholder="Başlık / konu (ör. Tüp mide ameliyatı sonrası beslenme)" value={f.title} onChange={set('title')} />
+              <input className="inp" placeholder="Odak anahtar kelime" value={f.focus_keyword} onChange={set('focus_keyword')} />
+              <button type="button" className="btn btn--claude" disabled={!f.title.trim() || !!ai.busy} onClick={async () => { await runAi('draft', { topic: f.title }); runAi('seo'); }}>{ai.busy ? 'Claude yazıyor…' : 'Taslağı oluştur'}</button>
+            </div>
+            {ai.err ? <p className="form-error" role="alert">{ai.err}</p> : null}
+          </section>
+        ) : null}
         <section className="card">
           <label className="field">
             Başlık

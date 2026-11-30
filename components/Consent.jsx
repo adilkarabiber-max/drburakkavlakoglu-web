@@ -9,13 +9,9 @@ import { tx, withExtra } from '@/lib/tx';
 const KEY = 'esv-consent-v1';
 // Countries where a cookie banner is legally required (EU/EEA, UK, CH). Elsewhere tags run without a banner.
 const STRICT = 'AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH'.split(',');
+// KVKK (Türkiye) and GDPR both require opt-in for analytics/ad cookies: the banner is shown to every visitor.
 export function strictRegion() {
-  try {
-    const m = document.cookie.match(/(?:^|; )esv_cc=([A-Z]{2})/);
-    return !m || STRICT.includes(m[1]);
-  } catch {
-    return true;
-  }
+  return true;
 }
 const T = {
   de: { h: 'Cookies & Messung', p: 'Wir verwenden Google Analytics, Google Ads und Meta Pixel nur mit Ihrer Einwilligung, um unsere Website und Werbung zu verbessern. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ im Fußbereich ändern.', yes: 'Alle akzeptieren', no: 'Nur notwendige', more: 'Datenschutz' },
@@ -57,6 +53,11 @@ function load(t) {
     if (t.gads) w.gtag('config', t.gads);
   }
   if (t.gtm || t.gads_tag) setGoogleConsent(true);
+  if (t.meta && w.fbq && !w.__esvF) { // head snippet loaded the pixel in "revoked" mode: grant and count this page view
+    w.__esvF = true;
+    w.fbq('consent', 'grant');
+    w.fbq('track', 'PageView');
+  }
   if (t.meta && !w.__esvF && !w.fbq) { // pixel normally already loaded by the head snippet
     w.__esvF = true;
     const f = (w.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
