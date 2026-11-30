@@ -60,7 +60,7 @@ export default function PatientVideosEditor({ initial, save, allowRemove = true 
         if (!pe) posterUrl = sb().storage.from('site-media').getPublicUrl(`videos/${id}.webp`).data.publicUrl;
       }
       const url = sb().storage.from('site-media').getPublicUrl(`videos/${id}.${ext}`).data.publicUrl;
-      change(() => setItems((a) => [...a, { url, poster: posterUrl, title: '', locales: ['tr', 'en', 'de'] }]));
+      change(() => setItems((a) => [...a, { url, poster: posterUrl, title: '', locales: ['tr', 'en'] }]));
       setMsg({ t: 'Video yüklendi. Dilleri seçip Kaydet’e basın.' });
     } catch {
       setMsg({ bad: true, t: 'Video yüklenemedi. Lütfen tekrar deneyin.' });

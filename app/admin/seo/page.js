@@ -17,7 +17,7 @@ import { CAT_LABEL } from '@/lib/admin';
 
 export const dynamic = 'force-dynamic';
 
-const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca' };
+const LANG = { tr: 'Türkçe', en: 'İngilizce' };
 const GROUPS = ['Ana sayfa', 'Sayfalar', 'Tedavi kategorileri', 'İşlem sayfaları'];
 const ERR = { kaynak: 'Eski adres geçersiz. /de, /tr, /en, /admin ile başlayan adresler yönlendirilemez.', hedef: 'Yeni adres geçersiz veya eski adresle aynı.', kayit: 'Kaydedilemedi. Bu eski adres zaten ekli olabilir.' };
 
@@ -45,7 +45,8 @@ export default async function Seo({ searchParams }) {
   const durum = ['ozel', 'sorun', 'dusuk'].includes(sp.durum) ? sp.durum : null;
   const q = typeof sp.q === 'string' ? sp.q.trim().toLowerCase().slice(0, 80) : '';
 
-  const all = seoPages().map((p) => {
+  // German pages are not managed here (priority: Turkish and English)
+  const all = seoPages().filter((p) => p.locale !== 'de').map((p) => {
     const o = seo.pages?.[p.path] || {};
     const title = o.title || p.title;
     const description = o.description || p.description;
@@ -241,7 +242,7 @@ export default async function Seo({ searchParams }) {
           <p className="hint">{isAds ? 'Satın alma niyetli aramalar (Türkiye / İstanbul / yurt dışı) ve marka: Google Ads kampanyaları için. ' : 'Bilgi aramaları, genel terimler ve marka: blog ve sayfa içerikleri için. '}Bir grubu diğer listeye taşımak için “Düzenle → Kullanım”. Kaynak: Google Ads Anahtar Kelime Planlayıcı · {KW_SOURCE.range}</p>
 
           {kwGroups.length ? (
-            ['tr', 'en', 'de'].map((lang) => {
+            ['tr', 'en'].map((lang) => {
               const list = kwGroups.filter((g) => g.locale === lang);
               if (!list.length) return null;
               const vol = list.reduce((n, g) => n + g.volume, 0);

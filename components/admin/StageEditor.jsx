@@ -5,13 +5,13 @@ import Select from '@/components/admin/Select';
 import { STAGE_COLORS, stageKeyFrom } from '@/lib/crm-stages';
 
 const BASE = [
-  ['new', 'Yeni'],
-  ['contacted', 'İletişimde'],
-  ['medical_review', 'Doktor değerlendirmesi'],
-  ['offer_sent', 'Teklif gönderildi'],
-  ['booked', 'Rezervasyon'],
-  ['completed', 'Tamamlandı (kapalı)'],
-  ['lost', 'Kaybedildi (kapalı)'],
+  ['new', 'Yeni başvuru'],
+  ['contacted', 'Ön görüşme'],
+  ['medical_review', 'Tetkik incelemesi'],
+  ['offer_sent', 'Muayene randevusu'],
+  ['booked', 'Ameliyat planlandı'],
+  ['completed', 'Ameliyat sonrası takip (kapalı)'],
+  ['lost', 'Kapandı (kapalı)'],
 ];
 
 export default function StageEditor({ action, initial, counts, allowRemove = true }) {

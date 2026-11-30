@@ -58,7 +58,7 @@ export default async function BlogList({ searchParams }) {
       {sp.hata === 'yetki' ? <p className="form-error" role="alert">Silme yetkisi yalnızca web geliştiricide.</p> : null}
 
       <div className="kpis">
-        <div className="card kpi"><span className="kpi-top">Toplam makale</span><strong>{all.length}</strong><small>{Object.keys(LANG).map((l) => `${l.toUpperCase()} ${all.filter((p) => p.locale === l).length}`).join(' · ')}</small></div>
+        <div className="card kpi"><span className="kpi-top">Toplam makale</span><strong>{all.length}</strong><small>{Object.keys(LANG).filter((l) => all.some((p) => p.locale === l)).map((l) => `${l.toUpperCase()} ${all.filter((p) => p.locale === l).length}`).join(' · ') || '—'}</small></div>
         <div className="card kpi"><span className="kpi-top">Yayında</span><strong>{pub.length}</strong><small>{all.filter((p) => p.state === 'planned').length} zamanlanmış</small></div>
         <div className="card kpi"><span className="kpi-top">Taslak</span><strong>{all.filter((p) => p.state === 'draft').length}</strong><small>Henüz yayınlanmadı</small></div>
         <div className="card kpi"><span className="kpi-top">Ortalama SEO puanı</span><strong className={`score-num score-num--${avg >= 80 ? 'ok' : avg >= 50 ? 'warn' : 'bad'}`}>{all.length ? avg : '—'}</strong><small>100 üzerinden</small></div>
