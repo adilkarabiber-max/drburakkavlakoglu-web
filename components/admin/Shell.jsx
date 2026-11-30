@@ -25,9 +25,7 @@ const Svg = ({ k }) => (
 
 const NAV = [
   { href: '/admin', label: 'Genel Bakış', key: 'dashboard' },
-  { href: '/admin/leads', label: 'Hasta Talepleri', key: 'leads', count: true },
-  { href: '/admin/crm', label: 'CRM', key: 'crm' },
-  { href: '/admin/canli-destek', label: 'Canlı Destek', key: 'chat', chat: true, roles: ['admin', 'developer', 'coordinator'] },
+  { href: '/admin/crm', label: 'CRM', key: 'crm', count: true, also: ['leads'] },
   { href: '/admin/hedef-kitleler', label: 'Hedef Kitleler', key: 'audiences' },
   { href: '/admin/blog', label: 'Makaleler', key: 'blog', roles: ['admin', 'developer', 'editor'] },
   { href: '/admin/header', label: 'Site Medyası', key: 'hero', roles: ['admin', 'developer'] },
@@ -75,7 +73,7 @@ export default async function Shell({ profile, active, children }) {
         </Link>
         <nav className="side-nav" aria-label="Admin menü">
           {NAV.filter((n) => !n.roles || n.roles.includes(profile?.role)).map((n) => (
-            <Link key={n.key} href={n.href} className={active === n.key ? 'nv nv--on' : 'nv'} aria-current={active === n.key ? 'page' : undefined}>
+            <Link key={n.key} href={n.href} className={active === n.key || n.also?.includes(active) ? 'nv nv--on' : 'nv'} aria-current={active === n.key || n.also?.includes(active) ? 'page' : undefined}>
               <Svg k={n.key} />
               {n.label}
               {n.count && newCount ? <span className="nv-count" aria-label={`${newCount} yeni`}>{newCount}</span> : null}

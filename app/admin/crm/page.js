@@ -1,5 +1,6 @@
 import { isAdmin } from '@/lib/roles';
 import Link from 'next/link';
+import CrmTabs from '@/components/admin/CrmTabs';
 import Shell from '@/components/admin/Shell';
 import NoAccess from '@/components/admin/NoAccess';
 import CrmBoard from '@/components/admin/CrmBoard';
@@ -63,6 +64,7 @@ export default async function Crm({ searchParams }) {
 
   return (
     <Shell profile={profile} active="crm">
+      <CrmTabs active="crm" />
       <div className="page-head">
         <div>
           <span className="eyebrow">CRM</span>

@@ -15,7 +15,6 @@ import { getSettings, whatsappNumber } from '@/lib/settings';
 import { blogLocales, BLOG_TEXT } from '@/lib/blog';
 import { cleanTracking, gtmIds } from '@/lib/tracking';
 import GoogleTags from '@/components/GoogleTags';
-import LiveChat from '@/components/LiveChat';
 import Consent, { ConsentLink } from '@/components/Consent';
 import SiteEvents from '@/components/SiteEvents';
 import { SiteConfigProvider } from '@/components/SiteConfig';
@@ -314,7 +313,6 @@ export default async function SiteLayout({ children, params }) {
             </a>
           ) : null}
         </nav>
-        <LiveChat locale={locale} topics={CATEGORY_KEYS.map((k) => d.treatments[k].n)} wa={wa} />
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         </SiteConfigProvider>

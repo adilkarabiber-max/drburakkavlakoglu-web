@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CrmTabs from '@/components/admin/CrmTabs';
 import Shell from '@/components/admin/Shell';
 import NoAccess from '@/components/admin/NoAccess';
 import StatusBadge from '@/components/admin/StatusBadge';
@@ -45,9 +46,10 @@ export default async function LeadsPage({ searchParams }) {
   (all || []).forEach((r) => (counts[r.status] = (counts[r.status] || 0) + 1));
   return (
     <Shell profile={profile} active="leads">
+      <CrmTabs active="leads" newCount={counts.new || 0} />
       <div className="page-head">
         <div>
-          <span className="eyebrow">Hasta talepleri</span>
+          <span className="eyebrow">CRM</span>
           <h1 className="h1">Talepler &amp; Hastalar</h1>
           <p className="muted" style={{ margin: 0 }}>Sitedeki tüm formlardan gelen başvurular · {(all || []).length} kayıt</p>
         </div>
@@ -68,7 +70,7 @@ export default async function LeadsPage({ searchParams }) {
         {error ? <p className="form-error" style={{ margin: 16 }}>Veriler yüklenemedi: {error.message}</p> : null}
         {leads && leads.length ? (
           <div className="table-scroll">
-            <table className="tbl">
+            <table className="tbl tbl--cards">
               <thead>
                 <tr><th>Hasta</th><th>Tedavi</th><th>İletişim</th><th>Danışman</th><th>Durum</th><th>Geliş</th><th><span className="sr-only">Aç</span></th></tr>
               </thead>
