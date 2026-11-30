@@ -119,7 +119,7 @@ export function Hero({ d, h, fp, settings }) {
       <div className="wrap hero-in">
         <div className="hero-copy">
           {!(video || slides.length || image) ? (
-            <figure className="hero-portrait"><img src="/img/doctor-hero.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="800" height="800" fetchPriority="high" /></figure>
+            <figure className="hero-portrait hero-portrait--banner"><img src="/img/hero-banner.webp" alt="Prof. Dr. Burak Kavlakoğlu ve ameliyat ekibi" width="410" height="250" fetchPriority="high" /></figure>
           ) : null}
           <div className="hero-text">
             <h1 className="hero-h1">
