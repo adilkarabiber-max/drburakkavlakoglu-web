@@ -609,7 +609,22 @@ const FLAGS = {
   ),
 };
 
+const FLAG_BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL || ''}/storage/v1/object/public/flags/`;
+
+// Official flag artwork (lipis/flag-icons, MIT) mirrored to our storage; the inline drawings above are only a fallback
 export default function Flag({ code, width = 22 }) {
+  const h = Math.round((width * 3) / 4);
+  const cc = String(code || '').toLowerCase();
+  if (/^[a-z]{2}$/.test(cc) && process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    return (
+      <img src={`${FLAG_BASE}${cc}.svg`} width={width} height={h} alt="" aria-hidden="true" loading="lazy" decoding="async"
+        style={{ width, height: h, objectFit: 'cover', borderRadius: 2, flex: 'none', boxShadow: '0 0 0 .5px rgba(0, 96, 135,.18)', background: '#EFF3F8' }} />
+    );
+  }
+  return <DrawnFlag code={code} width={width} />;
+}
+
+function DrawnFlag({ code, width = 22 }) {
   const draw = FLAGS[code];
   const h = Math.round((width * 2) / 3);
   if (!draw) {
