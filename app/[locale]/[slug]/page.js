@@ -222,6 +222,7 @@ export default async function SlugPage({ params, searchParams }) {
             <h2 className="h2">{bio.adminH}</h2>
             <ul className="bio-areas">{bio.admin.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
+          <Quality h={h} card />
           <div className="bio-card">
             <h2 className="h2">{bio.pubH}</h2>
             <p className="lead">{bio.pubS}</p>
@@ -236,7 +237,6 @@ export default async function SlugPage({ params, searchParams }) {
           </div>
         </div>
       </section>
-      <Quality h={h} />
       <VideoSection locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
     </>

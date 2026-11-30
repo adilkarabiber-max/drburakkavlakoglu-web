@@ -1810,3 +1810,5 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 }
 .bio-photos .bio-ph-inset { width: 46%; height: auto; aspect-ratio: 1 / 1; }
 .bio-photos .bio-ph-main { height: auto; }
+.bio-card#quality .qgrid { margin-top: 6px; }
+.bio-card#quality .qcard { box-shadow: none; background: rgba(255,255,255,.7); }

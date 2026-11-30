@@ -506,11 +506,8 @@ export function FreeConsult({ locale, d, h, phone, wa }) {
 /* 8 — Quality / certificates */
 // Association logos, same order as quality.certs in every language
 const QLOGOS = ['/img/logos/tcd.webp', '/img/logos/toss.webp', '/img/logos/bmcd.webp', '/img/logos/thpbcd.webp', '/img/logos/essr.webp', '/img/logos/ito.webp'];
-export function Quality({ h }) {
-  return (
-    <section className="sec" id="quality">
-      <div className="wrap stack-xl">
-        <SecHead eyebrow={h.eyebrow.quality} title={h.quality.h} text={h.quality.p} />
+export function Quality({ h, card = false }) {
+  const grid = (
         <div className="qgrid">
           {h.quality.certs.map(([title, by], i) => (
             <div key={title} className="qcard">
@@ -527,6 +524,20 @@ export function Quality({ h }) {
             </div>
           ))}
         </div>
+  );
+  if (card) {
+    return (
+      <div className="bio-card" id="quality">
+        <h2 className="h2">{h.quality.h}</h2>
+        {grid}
+      </div>
+    );
+  }
+  return (
+    <section className="sec" id="quality">
+      <div className="wrap stack-xl">
+        <SecHead eyebrow={h.eyebrow.quality} title={h.quality.h} text={h.quality.p} />
+        {grid}
       </div>
     </section>
   );
