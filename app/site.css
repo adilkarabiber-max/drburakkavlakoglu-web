@@ -1852,3 +1852,4 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 .ask-row .tel input { min-width: 0; width: 100%; }
 @media (min-width: 901px) { .ask-row { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.5fr) auto; } }
 .faq-page > .ask { margin: 0 0 36px; }
+@media (min-width: 901px) { .ask-row { grid-template-columns: minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.3fr) auto; } }
