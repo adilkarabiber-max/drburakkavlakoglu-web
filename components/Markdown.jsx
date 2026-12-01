@@ -86,6 +86,14 @@ export function parseBlocks(src) {
         list = { t: 'ol', items: [] };
       }
       list.items.push(m[1]);
+    } else if (/^\|.*\|$/.test(line)) {
+      flushPara();
+      flushList();
+      const cells = line.slice(1, -1).split('|').map((c) => c.trim());
+      const prev = blocks[blocks.length - 1];
+      if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue;
+      if (prev && prev.t === 'table') prev.rows.push(cells);
+      else blocks.push({ t: 'table', head: cells, rows: [] });
     } else if ((m = line.match(/^>\s?(.*)$/))) {
       flushPara();
       flushList();
@@ -111,6 +119,7 @@ export default function Markdown({ source, className = 'prose' }) {
         if (b.t === 'h2') return <h2 key={k} id={headingId(b.text)}>{inline(b.text, k)}</h2>;
         if (b.t === 'h3') return <h3 key={k}>{inline(b.text, k)}</h3>;
         if (b.t === 'img') return <figure key={k} className="prose-fig"><img src={b.src} alt={b.alt} loading="lazy" />{b.alt ? <figcaption>{b.alt}</figcaption> : null}</figure>;
+        if (b.t === 'table') return <div key={k} className="prose-table"><table><thead><tr>{b.head.map((c, j) => <th key={j}>{inline(c, `${k}-h${j}`)}</th>)}</tr></thead><tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((c, q) => <td key={q}>{inline(c, `${k}-${j}-${q}`)}</td>)}</tr>)}</tbody></table></div>;
         if (b.t === 'quote') return <blockquote key={k}><p>{inline(b.text, k)}</p></blockquote>;
         if (b.t === 'ul' || b.t === 'ol') {
           const L = b.t;
