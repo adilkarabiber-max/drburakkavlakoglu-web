@@ -1829,3 +1829,6 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 @media (max-width: 600px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cert-head .btn { width: 100%; justify-content: center; } }
 .cert-grid button { display: block; overflow: hidden; }
 .cert-grid img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
+/* Page head grey band runs up behind the floating header (no white strip above) */
+.pagehead { margin-top: -76px; padding-top: 148px; }
+@media (max-width: 760px) { .pagehead { margin-top: -72px; padding-top: 128px; } }
