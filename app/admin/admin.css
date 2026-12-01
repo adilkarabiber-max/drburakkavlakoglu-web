@@ -845,7 +845,7 @@ textarea.inp { resize: vertical; }
 /* Claude assistant */
 .ai-h { display: flex; align-items: center; gap: 8px; }
 .ai-h img { border-radius: 6px; }
-.ai-card--off .ai-btns, .ai-card--off .ai-sub { opacity: .55; }
+
 .ai-note { font-size: 12.5px; margin: 0 0 12px; }
 .ai-btns { display: grid; gap: 8px; }
 .ai-btns .btn { width: 100%; justify-content: center; }
@@ -960,3 +960,16 @@ textarea.inp { resize: vertical; }
 .appr-change .inp { flex: 1; min-width: 0; }
 .appr-changes { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .empty-card { padding: 28px; text-align: center; }
+
+.appr summary { display: flex; align-items: center; gap: 14px; }
+.appr-sum { flex: 1; min-width: 0; }
+.appr-thumb { width: 64px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; background: #E8F0F4; }
+.appr-cover { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 16px; align-items: start; margin-top: 16px; max-width: 760px; }
+.appr-cover img, .appr-cover-empty { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #F4F8FA; display: grid; place-items: center; }
+.appr-cover-form { display: grid; gap: 8px; }
+@media (max-width: 720px) { .appr-cover { grid-template-columns: 1fr; } }
+
+.ai-queue { background: #F4F8FA; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 4px 0 12px; }
+.ai-queue span { font-weight: 600; color: #00445F; }
+.ai-queue ul { margin: 6px 0; padding-left: 18px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; font-size: 12px; cursor: pointer; }

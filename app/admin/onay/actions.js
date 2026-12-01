@@ -41,3 +41,27 @@ export async function requestChanges(formData) {
   revalidatePath('/admin/blog');
   redirect('/admin/onay?ok=duzelt');
 }
+
+const IMG = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+const MAX_IMG = 5 * 1024 * 1024;
+
+export async function changeCover(formData) {
+  const supabase = await staff();
+  const id = String(formData.get('id') || '');
+  if (!okId(id)) redirect('/admin/onay');
+  const file = formData.get('cover');
+  if (!file || typeof file !== 'object' || !file.size) redirect('/admin/onay?hata=gorsel');
+  const ext = IMG[file.type];
+  if (!ext) redirect('/admin/onay?hata=gorsel');
+  if (file.size > MAX_IMG) redirect('/admin/onay?hata=boyut');
+  const { data: p } = await supabase.from('blog_posts').select('locale, slug').eq('id', id).maybeSingle();
+  if (!p) redirect('/admin/onay');
+  const path = `${p.locale}/${p.slug}-${Date.now().toString(36)}.${ext}`;
+  const { error } = await supabase.storage.from('blog').upload(path, file, { contentType: file.type, upsert: false });
+  if (error) redirect('/admin/onay?hata=yukleme');
+  const url = supabase.storage.from('blog').getPublicUrl(path).data.publicUrl;
+  await supabase.from('blog_posts').update({ cover_url: url, updated_at: new Date().toISOString() }).eq('id', id);
+  revalidatePath('/admin/onay');
+  revalidatePath('/admin/blog');
+  redirect('/admin/onay?ok=gorsel');
+}

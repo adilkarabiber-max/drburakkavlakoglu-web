@@ -186,3 +186,34 @@ export async function submitArticle(formData) {
   revalidatePath('/admin/blog');
   redirect('/admin/blog/yaz?ok=1');
 }
+
+const AI_TASKS = ['draft', 'seo', 'improve', 'rewrite', 'translate'];
+
+// Without an API key the assistant works as a queue: tasks are picked up by the daily Claude run.
+export async function queueAiTask(id, task, extra = {}) {
+  const { supabase } = await editor();
+  if (!/^[0-9a-f-]{36}$/i.test(String(id || ''))) return { error: 'Önce makaleyi kaydedin, sonra Claude’a görev verin.' };
+  if (!AI_TASKS.includes(task)) return { error: 'Geçersiz görev.' };
+  const { data: p } = await supabase.from('blog_posts').select('ai_tasks, review_status, status').eq('id', id).maybeSingle();
+  if (!p) return { error: 'Makale bulunamadı.' };
+  const item = { task, at: new Date().toISOString() };
+  if (task === 'rewrite') { item.mode = ['short', 'simple', 'formal'].includes(extra.mode) ? extra.mode : 'simple'; item.text = String(extra.text || '').slice(0, 4000); }
+  if (task === 'translate') item.targets = (extra.targets || []).filter((l) => LOCALES.includes(l));
+  if (task === 'draft') item.topic = String(extra.topic || '').slice(0, 300);
+  if (task === 'improve') item.missing = (extra.missing || []).map((x) => String(x).slice(0, 120)).slice(0, 20);
+  const list = [...(Array.isArray(p.ai_tasks) ? p.ai_tasks : []).filter((x) => !(x.task === task && task !== 'rewrite')), item].slice(-20);
+  const row = { ai_tasks: list };
+  if (p.status !== 'published' && (!p.review_status || p.review_status === 'none' || p.review_status === 'changes')) row.review_status = 'submitted';
+  const { error } = await supabase.from('blog_posts').update(row).eq('id', id);
+  if (error) return { error: 'Görev kaydedilemedi.' };
+  revalidatePath('/admin/blog');
+  return { ok: true, tasks: list };
+}
+
+export async function clearAiTasks(id) {
+  const { supabase } = await editor();
+  if (!/^[0-9a-f-]{36}$/i.test(String(id || ''))) return { error: 'Geçersiz makale.' };
+  await supabase.from('blog_posts').update({ ai_tasks: [] }).eq('id', id);
+  revalidatePath('/admin/blog');
+  return { ok: true, tasks: [] };
+}

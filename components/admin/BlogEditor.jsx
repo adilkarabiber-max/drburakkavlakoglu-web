@@ -8,7 +8,7 @@ import { blogScore } from '@/lib/seo-score';
 import { slugify } from '@/lib/blog';
 import { titleCheck, descCheck } from '@/lib/seo-check';
 import { SITE_URL } from '@/lib/i18n';
-import { uploadBodyImage } from '@/app/admin/blog/actions';
+import { uploadBodyImage, queueAiTask, clearAiTasks } from '@/app/admin/blog/actions';
 import { aiAssist } from '@/app/admin/blog/ai-actions';
 
 const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça' };
@@ -29,6 +29,10 @@ function Ring({ score, tone }) {
     </div>
   );
 }
+
+const AI_TIME = '08:47';
+const AI_LABEL = { draft: 'Taslak yaz', seo: 'SEO alanlarını doldur', improve: 'SEO puanını yükselt', rewrite: 'Seçili metni düzenle', translate: 'Çeviri' };
+const AI_MODE = { short: 'kısalt', simple: 'sadeleştir', formal: 'akıcı yap' };
 
 export default function BlogEditor({ action, post, toLocal, aiOn = false, claudeStart = false }) {
   const [f, setF] = useState({
@@ -55,8 +59,18 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
   const [openHint, setOpenHint] = useState(null);
   const [ai, setAi] = useState({ busy: '', msg: '', err: '' });
   const [tx, setTx] = useState([]);
+  const [queue, setQueue] = useState(Array.isArray(post.ai_tasks) ? post.ai_tasks : []);
   const runAi = async (task, extra = {}) => {
-    if (!aiOn || ai.busy) return;
+    if (ai.busy) return;
+    if (!aiOn) {
+      if (!post.id) { setAi({ busy: '', msg: '', err: 'Önce makaleyi kaydedin, sonra Claude’a görev verin.' }); return; }
+      setAi({ busy: task, msg: '', err: '' });
+      const q = await queueAiTask(post.id, task, extra);
+      if (q?.error) { setAi({ busy: '', msg: '', err: q.error }); return; }
+      setQueue(q.tasks || []);
+      setAi({ busy: '', msg: `Görev sıraya alındı. Claude her sabah ${AI_TIME}’de girip yapar; sonuç onayınıza düşer.`, err: '' });
+      return;
+    }
     setAi({ busy: task, msg: '', err: '' });
     const r = await aiAssist(task, { ...f, cover_url: post.cover_url || null }, extra);
     if (r?.error) { setAi({ busy: '', msg: '', err: r.error }); return; }
@@ -311,18 +325,25 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
             <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude asistan</h2>
             <span className="chip chip--ok">{aiOn ? 'Bağlı' : 'Bağlı · adilkarabiber'}</span>
           </div>
-          {!aiOn ? <p className="muted ai-note">Gönderilen makaleler her sabah otomatik düzenlenir. Anlık araçlar için <a href="/admin/entegrasyonlar/claude">ayarlar →</a></p> : null}
+          {!aiOn ? <p className="muted ai-note">Aşağıdan görev verin; Claude <b>her gün saat {AI_TIME}’de</b> (İstanbul saati) girip sıradaki görevleri yapar ve makaleyi onayınıza gönderir.</p> : null}
+          {!aiOn && queue.length ? (
+            <div className="ai-queue">
+              <span>Sıradaki görevler · yarın {AI_TIME}</span>
+              <ul>{queue.map((q, i) => <li key={i}>{AI_LABEL[q.task] || q.task}{q.targets?.length ? ` (${q.targets.map((x) => x.toUpperCase()).join(', ')})` : ''}{q.mode ? ` – ${AI_MODE[q.mode] || q.mode}` : ''}</li>)}</ul>
+              <button type="button" className="linkish" onClick={async () => { const r = await clearAiTasks(post.id); if (!r?.error) setQueue([]); }}>Sırayı temizle</button>
+            </div>
+          ) : null}
           <div className="ai-btns">
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('draft', { topic: f.title })}>{ai.busy === 'draft' ? 'Yazılıyor…' : 'Taslak yaz'}</button>
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('seo')}>{ai.busy === 'seo' ? 'Hazırlanıyor…' : 'SEO alanlarını doldur'}</button>
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !f.body.trim()} onClick={() => runAi('improve', { missing: sc.items.filter((i) => i.pts < i.max).map((i) => i.label) })}>{ai.busy === 'improve' ? 'Düzenleniyor…' : 'SEO puanını yükselt'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!!ai.busy} onClick={() => runAi('draft', { topic: f.title })}>{ai.busy === 'draft' ? 'Yazılıyor…' : 'Taslak yaz'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!!ai.busy} onClick={() => runAi('seo')}>{ai.busy === 'seo' ? 'Hazırlanıyor…' : 'SEO alanlarını doldur'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!!ai.busy || !f.body.trim()} onClick={() => runAi('improve', { missing: sc.items.filter((i) => i.pts < i.max).map((i) => i.label) })}>{ai.busy === 'improve' ? 'Düzenleniyor…' : 'SEO puanını yükselt'}</button>
           </div>
           <div className="ai-sub">
             <span>Seçili metin</span>
             <div className="ai-chips">
-              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('short')}>Kısalt</button>
-              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('simple')}>Sadeleştir</button>
-              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('formal')}>Akıcı yap</button>
+              <button type="button" disabled={!!ai.busy} onClick={() => rewriteSel('short')}>Kısalt</button>
+              <button type="button" disabled={!!ai.busy} onClick={() => rewriteSel('simple')}>Sadeleştir</button>
+              <button type="button" disabled={!!ai.busy} onClick={() => rewriteSel('formal')}>Akıcı yap</button>
             </div>
           </div>
           <div className="ai-sub">
@@ -330,16 +351,16 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
             <div className="ai-chips">
               {Object.keys(LANG).filter((l) => l !== f.locale).map((l) => (
                 <label key={l} className={`ai-lang${tx.includes(l) ? ' on' : ''}`}>
-                  <input type="checkbox" disabled={!aiOn || !!ai.busy} checked={tx.includes(l)} onChange={(e) => setTx((o) => (e.target.checked ? [...o, l] : o.filter((x) => x !== l)))} />
+                  <input type="checkbox" disabled={!!ai.busy} checked={tx.includes(l)} onChange={(e) => setTx((o) => (e.target.checked ? [...o, l] : o.filter((x) => x !== l)))} />
                   <Flag code={LANG_FLAG[l]} width={18} />{l.toUpperCase()}
                 </label>
               ))}
             </div>
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !tx.length || !f.body.trim()} onClick={() => runAi('translate', { targets: tx })}>{ai.busy === 'translate' ? 'Çevriliyor…' : 'Çevir'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!!ai.busy || !tx.length || !f.body.trim()} onClick={() => runAi('translate', { targets: tx })}>{ai.busy === 'translate' ? 'Çevriliyor…' : 'Çevir'}</button>
           </div>
           {ai.msg ? <p className="note-ok" role="status">{ai.msg}</p> : null}
           {ai.err ? <p className="form-error" role="alert">{ai.err}</p> : null}
-          <p className="hint">Claude’un yazdıkları otomatik yayınlanmaz; doktor onayından sonra yayınlayın.</p>
+          <p className="hint">Claude’un yazdıkları otomatik yayınlanmaz; her şey önce “Onay Bekleyenler”e düşer.</p>
         </section>
         <section className="card">
           <div className="card-head">

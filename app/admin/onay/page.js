@@ -3,12 +3,13 @@ import Shell from '@/components/admin/Shell';
 import NoAccess from '@/components/admin/NoAccess';
 import Markdown from '@/components/Markdown';
 import { getStaff } from '@/lib/admin';
-import { approvePost, requestChanges } from './actions';
+import { approvePost, requestChanges, changeCover } from './actions';
 
 export const dynamic = 'force-dynamic';
 
 const CAT = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
-const OK = { onay: 'Makale onaylandı ve yayına alındı.', duzelt: 'Düzeltme notunuz iletildi.' };
+const OK = { onay: 'Makale onaylandı ve yayına alındı.', duzelt: 'Düzeltme notunuz iletildi.', gorsel: 'Kapak görseli güncellendi.' };
+const ERR = { gorsel: 'Görsel JPG, PNG veya WEBP olmalı.', boyut: 'Görsel en fazla 5 MB olabilir.', yukleme: 'Görsel yüklenemedi, tekrar deneyin.' };
 
 export default async function ApprovalPage({ searchParams }) {
   const sp = (await searchParams) || {};
@@ -22,7 +23,7 @@ export default async function ApprovalPage({ searchParams }) {
   }
   const { data } = await supabase
     .from('blog_posts')
-    .select('id, locale, slug, title, excerpt, body, category, focus_keyword, meta_title, meta_description, review_status, review_note, review_assignee, updated_at')
+    .select('id, locale, slug, title, excerpt, cover_url, cover_alt, body, category, focus_keyword, meta_title, meta_description, review_status, review_note, review_assignee, updated_at')
     .in('review_status', ['doctor', 'ready', 'changes'])
     .order('updated_at', { ascending: false })
     .limit(50);
@@ -42,6 +43,7 @@ export default async function ApprovalPage({ searchParams }) {
         </div>
       </div>
       {OK[sp.ok] ? <p className="note-ok" role="status">{OK[sp.ok]}</p> : null}
+      {ERR[sp.hata] ? <p className="form-error" role="alert">{ERR[sp.hata]}</p> : null}
 
       {!waiting.length ? (
         <div className="card empty-card"><p className="muted">Şu an onay bekleyen makale yok.</p></div>
@@ -50,13 +52,24 @@ export default async function ApprovalPage({ searchParams }) {
           {waiting.map((p) => (
             <details key={p.id} className="card appr">
               <summary>
-                <div>
+                {p.cover_url ? <img className="appr-thumb" src={p.cover_url} alt="" /> : <span className="appr-thumb appr-thumb--empty" aria-hidden="true" />}
+                <div className="appr-sum">
                   <strong className="appr-title">{p.title}</strong>
                   <span className="muted appr-meta">{CAT[p.category] || 'Genel'} · {p.locale.toUpperCase()} · {words(p.body)} kelime · {fmt(p.updated_at)}</span>
                 </div>
                 <span className="chip chip--gold">{p.review_status === 'doctor' ? 'Onay bekliyor' : 'Onay bekliyor'}</span>
               </summary>
               <div className="appr-body">
+                <div className="appr-cover">
+                  {p.cover_url ? <img src={p.cover_url} alt={p.cover_alt || ''} /> : <div className="appr-cover-empty muted">Kapak görseli yok</div>}
+                  <form action={changeCover} className="appr-cover-form">
+                    <input type="hidden" name="id" value={p.id} />
+                    <label className="muted" htmlFor={`cv-${p.id}`}>Kapak görselini değiştir</label>
+                    <input id={`cv-${p.id}`} className="inp" type="file" name="cover" accept="image/jpeg,image/png,image/webp" required />
+                    <button className="btn btn--ghost" type="submit">Görseli yükle</button>
+                    <span className="hint">Görsel de makaleyle birlikte onayınıza sunulur; beğenmezseniz buradan değiştirin ya da düzeltme notuna yazın.</span>
+                  </form>
+                </div>
                 {p.excerpt ? <p className="appr-excerpt">{p.excerpt}</p> : null}
                 <Markdown source={p.body} className="prose appr-prose" />
                 <div className="appr-seo">
