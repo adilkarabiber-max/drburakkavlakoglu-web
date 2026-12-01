@@ -47,6 +47,7 @@ export default async function LeadsPage({ searchParams }) {
   return (
     <Shell profile={profile} active="leads">
       <CrmTabs active="leads" newCount={counts.new || 0} />
+      {sp.silindi ? <p className="note-ok" role="status">Hasta kaydı kalıcı olarak silindi.</p> : null}
       <div className="page-head">
         <div>
           <span className="eyebrow">CRM</span>

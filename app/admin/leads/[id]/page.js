@@ -5,7 +5,8 @@ import Shell from '@/components/admin/Shell';
 import NoAccess from '@/components/admin/NoAccess';
 import Icon from '@/components/Icon';
 import { getStaff, canSeeLeads, STATUS, STATUS_KEYS, formatDate, CAT_LABEL, initials, timeAgo, toLocalInput, dueLabel } from '@/lib/admin';
-import { assignToMe, addActivity } from './actions';
+import { assignToMe, addActivity, deleteLead } from './actions';
+import { canDelete } from '@/lib/roles';
 import { updateCrm, moveLeadForm } from '../../crm/actions';
 import { loadStages, stageOf } from '@/lib/crm-stages';
 import ContactButtons from '@/components/admin/ContactButtons';
@@ -232,6 +233,20 @@ export default async function LeadDetail({ params, searchParams }) {
           </section>
         </div>
       </div>
+      {sp.hata === 'yetki' ? <p className="form-error" role="alert">Hasta silme yetkisi yalnızca web geliştiricide.</p> : null}
+      {sp.hata === 'onay' ? <p className="form-error" role="alert">Silmek için kutuya büyük harflerle SIL yazın.</p> : null}
+      {sp.hata === 'sil' ? <p className="form-error" role="alert">Hasta silinemedi. Lütfen tekrar deneyin.</p> : null}
+      {canDelete(profile.role) ? (
+        <details className="danger-row">
+          <summary>Hastayı sil</summary>
+          <form action={deleteLead}>
+            <input type="hidden" name="id" value={lead.id} />
+            <span className="muted">Hasta kaydı, notlar, aktiviteler ve yüklenen belgeler kalıcı olarak silinir; geri alınamaz. Onaylamak için <strong>SIL</strong> yazın.</span>
+            <input className="inp" name="confirm" placeholder="SIL" autoComplete="off" style={{ maxWidth: 120 }} required />
+            <button className="btn btn--danger" type="submit">Kalıcı olarak sil</button>
+          </form>
+        </details>
+      ) : null}
     </Shell>
   );
 }

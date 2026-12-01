@@ -46,3 +46,29 @@ export async function addActivity(formData) {
   }
   revalidatePath(`/admin/leads/${id}`);
 }
+
+// Permanently delete a patient record (developer role only): record, activities, offers, files and uploads.
+export async function deleteLead(formData) {
+  const { redirect } = await import('next/navigation');
+  const { createAdminClient } = await import('@/lib/supabase/admin');
+  const { userCanDelete } = await import('@/lib/roles-server');
+  const supabase = await createClient();
+  const id = String(formData.get('id') || '');
+  if (!UUID.test(id)) redirect('/admin/crm');
+  if (formData.get('confirm') !== 'SIL') redirect(`/admin/leads/${id}?hata=onay`);
+  if (!(await userCanDelete(supabase))) redirect(`/admin/leads/${id}?hata=yetki`);
+  const admin = createAdminClient();
+  const { data: lead } = await admin.from('leads').select('details').eq('id', id).maybeSingle();
+  const { data: files } = await admin.from('lead_files').select('storage_path').eq('lead_id', id);
+  const paths = [
+    ...(Array.isArray(lead?.details?.files) ? lead.details.files.map((f) => f?.path) : []),
+    ...(files || []).map((f) => f.storage_path),
+  ].filter((p) => typeof p === 'string' && p);
+  if (paths.length) await admin.storage.from('lead-files').remove(paths).catch(() => null);
+  const { error } = await admin.from('leads').delete().eq('id', id);
+  if (error) redirect(`/admin/leads/${id}?hata=sil`);
+  revalidatePath('/admin/leads');
+  revalidatePath('/admin/crm');
+  revalidatePath('/admin');
+  redirect('/admin/leads?silindi=1');
+}
