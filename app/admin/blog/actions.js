@@ -71,7 +71,7 @@ export async function savePost(formData) {
   // Status / date
   let prev = null;
   if (id) {
-    const { data } = await supabase.from('blog_posts').select('slug, status, published_at, cover_url, locale').eq('id', id).maybeSingle();
+    const { data } = await supabase.from('blog_posts').select('slug, status, published_at, cover_url, locale, translation_of, translation_status').eq('id', id).maybeSingle();
     if (!data) redirect('/admin/blog');
     prev = data;
   }
@@ -80,6 +80,10 @@ export async function savePost(formData) {
     row.status = 'published';
     row.review_status = 'none';
     row.published_at = when || prev?.published_at || new Date().toISOString();
+    // First publish of a Turkish original → queue the other site languages for the daily Claude run
+    if (locale === 'tr' && !prev?.translation_of && prev?.status !== 'published' && (!prev?.translation_status || prev.translation_status === 'none')) {
+      Object.assign(row, { translation_status: 'requested', translation_targets: ['de', 'sq', 'fr', 'ru', 'ar'], translation_requested_at: new Date().toISOString() });
+    }
   } else if (intent === 'submit') {
     row.status = prev?.status || 'draft';
     row.review_status = 'submitted';

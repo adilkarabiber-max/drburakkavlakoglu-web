@@ -8,7 +8,7 @@ import { approvePost, requestChanges, changeCover } from './actions';
 export const dynamic = 'force-dynamic';
 
 const CAT = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
-const OK = { onay: 'Makale onaylandı ve yayına alındı.', duzelt: 'Düzeltme notunuz iletildi.', gorsel: 'Kapak görseli güncellendi.' };
+const OK = { onay: 'Makale onaylandı ve yayına alındı.', 'onay-tx': 'Makale onaylandı ve yayına alındı. Almanca, Arnavutça, Fransızca, Rusça ve Arapça versiyonları yarın sabah 08:47’de hazırlanıp yayına eklenecek.', duzelt: 'Düzeltme notunuz iletildi.', gorsel: 'Kapak görseli güncellendi.' };
 const ERR = { gorsel: 'Görsel JPG, PNG veya WEBP olmalı.', boyut: 'Görsel en fazla 5 MB olabilir.', yukleme: 'Görsel yüklenemedi, tekrar deneyin.' };
 
 export default async function ApprovalPage({ searchParams }) {
