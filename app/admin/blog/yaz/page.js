@@ -7,7 +7,6 @@ import { submitArticle } from '../actions';
 export const dynamic = 'force-dynamic';
 
 const ERR = { baslik: 'Lütfen bir başlık yazın.', metin: 'Metin çok kısa görünüyor.', kayit: 'Kaydedilemedi, lütfen tekrar deneyin.' };
-const CATS = [['bariatric', 'Obezite cerrahisi'], ['metabolic', 'Metabolik cerrahi'], ['oncologic', 'Onkolojik cerrahi'], ['', 'Diğer']];
 
 export default async function WriteArticle({ searchParams }) {
   const sp = (await searchParams) || {};
@@ -44,12 +43,6 @@ export default async function WriteArticle({ searchParams }) {
           <span>Başlık</span>
           <input name="title" className="inp write-title" required maxLength={160} placeholder="Örn. Tüp mide ameliyatından sonra beslenme" />
         </label>
-        <fieldset className="write-cats">
-          <legend>Konu</legend>
-          {CATS.map(([v, l], i) => (
-            <label key={l}><input type="radio" name="category" value={v} defaultChecked={i === 0} /><span>{l}</span></label>
-          ))}
-        </fieldset>
         <label className="write-l">
           <span>Metin</span>
           <textarea name="body" className="inp write-body" required rows={22} placeholder="Makalenizi buraya yazın veya yapıştırın. Paragrafları boş satırla ayırmanız yeterli." />

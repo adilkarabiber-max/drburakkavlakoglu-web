@@ -17,6 +17,7 @@ const IC = {
   hero: <><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 15l5-4.5 4 3.5 3-2.5 6 5" /><circle cx="15.5" cy="8.5" r="1.6" /></>,
   ba: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M12 5v14" /><path d="M6 15l2.5-3 2 2M14.5 15l2-2.5 2.5 2.5" /></>,
   chat: <><path d="M12 4c-4.7 0-8.5 3.13-8.5 7 0 2.05 1.07 3.9 2.78 5.17L5.5 19.8l3.62-1.9c.9.23 1.87.35 2.88.35 4.7 0 8.5-3.13 8.5-7S16.7 4 12 4z" /><path d="M8.5 10h7M8.5 13h4.5" /></>,
+  onay: <><path d="M20 6.5L9.5 17 4 11.5" /><rect x="2.5" y="2.5" width="19" height="19" rx="4" /></>,
   audiences: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></>,
 };
 const Svg = ({ k }) => (
@@ -27,6 +28,7 @@ const NAV = [
   { href: '/admin', label: 'Genel Bakış', key: 'dashboard' },
   { href: '/admin/crm', label: 'CRM', key: 'crm', count: true, also: ['leads'] },
   { href: '/admin/hedef-kitleler', label: 'Hedef Kitleler', key: 'audiences' },
+  { href: '/admin/onay', label: 'Onay Bekleyenler', key: 'onay', roles: ['admin', 'developer', 'editor'], appr: true },
   { href: '/admin/blog', label: 'Makaleler', key: 'blog', roles: ['admin', 'developer', 'editor'] },
   { href: '/admin/header', label: 'Site Medyası', key: 'hero', roles: ['admin', 'developer'] },
   { href: '/admin/seo', label: 'SEO', key: 'seo', roles: ['admin', 'developer', 'editor'] },
@@ -35,6 +37,7 @@ const NAV = [
 export default async function Shell({ profile, active, children }) {
   let newCount = 0;
   let chatCount = 0;
+  let apprCount = 0;
   let tracking = {};
   let maint = false;
   let metaOn = false;
@@ -57,6 +60,13 @@ export default async function Shell({ profile, active, children }) {
       });
     } catch {}
   }
+  if (['admin', 'developer', 'editor'].includes(profile?.role)) {
+    try {
+      const sb = await createClient();
+      const { count } = await sb.from('blog_posts').select('id', { count: 'exact', head: true }).in('review_status', ['doctor', 'ready']);
+      apprCount = count || 0;
+    } catch {}
+  }
   const initials = (profile?.full_name || profile?.username || profile?.email || '?')
     .split(/[\s@.]+/)
     .filter(Boolean)
@@ -77,6 +87,7 @@ export default async function Shell({ profile, active, children }) {
               <Svg k={n.key} />
               {n.label}
               {n.count && newCount ? <span className="nv-count" aria-label={`${newCount} yeni`}>{newCount}</span> : null}
+              {n.appr && apprCount ? <span className="nv-count" aria-label={`${apprCount} onay bekliyor`}>{apprCount}</span> : null}
               {n.chat && chatCount ? <span className="nv-count" aria-label={`${chatCount} okunmamış`}>{chatCount}</span> : null}
             </Link>
           ))}

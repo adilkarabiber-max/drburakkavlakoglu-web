@@ -4,7 +4,6 @@ import { useRef, useState } from 'react';
 import Markdown from '@/components/Markdown';
 import Flag from '@/components/Flag';
 import DateTimePicker from '@/components/admin/DateTimePicker';
-import Select from '@/components/admin/Select';
 import { blogScore } from '@/lib/seo-score';
 import { slugify } from '@/lib/blog';
 import { titleCheck, descCheck } from '@/lib/seo-check';
@@ -15,7 +14,6 @@ import { aiAssist } from '@/app/admin/blog/ai-actions';
 const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça' };
 const LANG_FLAG = { tr: 'TR', en: 'GB', de: 'DE', sq: 'AL', fr: 'FR', ru: 'RU', ar: 'SA' };
 const TEMPLATE = `Giriş paragrafı: odak anahtar kelimeyi burada kullanın ve okura makalede ne öğreneceğini söyleyin.\n\n## [Konu] nedir?\n\nKısa ve net bir tanım.\n\n## Kimler için uygundur?\n\n- Madde\n- Madde\n\n## Nasıl yapılır?\n\nAdım adım süreç.\n\n## İyileşme süreci\n\nİlk günler, ilk haftalar, uzun dönem.\n\n## Riskler ve dikkat edilmesi gerekenler\n\nDengeli ve dürüst bilgi.\n\n## Sık sorulan sorular\n\n### Soru 1?\n\nCevap.\n\n### Soru 2?\n\nCevap.\n\n> Bu makale genel bilgilendirme amaçlıdır; tanı ve tedavi için muayene gerekir.\n`;
-const CATS = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
 const SITE = SITE_URL.replace(/^https?:\/\//, '');
 
 function Ring({ score, tone }) {
@@ -154,7 +152,7 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
           <ol>
             <li><b>Başlık</b> yazın. Adres kendiliğinden oluşur, değiştirmenize gerek yok.</li>
             <li><b>Metni</b> aşağıdaki büyük kutuya yazın ya da Word’den yapıştırın. Paragrafları boş satırla ayırmanız yeterli; ara başlık için satırı seçip <b>H2</b>’ye basabilirsiniz.</li>
-            <li>Sağdan <b>Tedavi</b> konusunu seçin. Özet, SEO ve kapak alanlarını boş bırakabilirsiniz; ekibimiz doldurur.</li>
+            <li>Özet, SEO ve kapak alanlarını boş bırakabilirsiniz; ekibimiz doldurur.</li>
             <li><b>Onaya gönder</b>’e basın. Düzenlenip çevrildikten sonra yayınlanır. Hazırsa doğrudan <b>Yayınla</b> da diyebilirsiniz.</li>
           </ol>
         </details>
@@ -360,10 +358,7 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
               ))}
             </div>
           </fieldset>
-          <div className="field">
-            <span>Tedavi</span>
-            <Select name="category" value={f.category} onChange={(v) => setF((o) => ({ ...o, category: v }))} options={[['', '—'], ...Object.entries(CATS)]} ariaLabel="Tedavi" />
-          </div>
+          <input type="hidden" name="category" value={f.category} />
           <div className="field">
             <span>Yayın tarihi</span>
             <DateTimePicker name="published_at" defaultValue={toLocal || ''} emptyLabel={published ? 'Yayın tarihi' : 'Yayınla’ya basınca'} />

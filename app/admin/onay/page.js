@@ -1,0 +1,97 @@
+import Link from 'next/link';
+import Shell from '@/components/admin/Shell';
+import NoAccess from '@/components/admin/NoAccess';
+import Markdown from '@/components/Markdown';
+import { getStaff } from '@/lib/admin';
+import { approvePost, requestChanges } from './actions';
+
+export const dynamic = 'force-dynamic';
+
+const CAT = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
+const OK = { onay: 'Makale onaylandı ve yayına alındı.', duzelt: 'Düzeltme notunuz iletildi.' };
+
+export default async function ApprovalPage({ searchParams }) {
+  const sp = (await searchParams) || {};
+  const { supabase, user, profile } = await getStaff();
+  if (!profile?.is_active || !['admin', 'developer', 'editor'].includes(profile.role)) {
+    return (
+      <Shell profile={profile || { email: user.email }} active="onay">
+        <NoAccess email={user.email} />
+      </Shell>
+    );
+  }
+  const { data } = await supabase
+    .from('blog_posts')
+    .select('id, locale, slug, title, excerpt, body, category, focus_keyword, meta_title, meta_description, review_status, review_note, review_assignee, updated_at')
+    .in('review_status', ['doctor', 'ready', 'changes'])
+    .order('updated_at', { ascending: false })
+    .limit(50);
+  const posts = data || [];
+  const waiting = posts.filter((p) => p.review_status !== 'changes');
+  const changes = posts.filter((p) => p.review_status === 'changes');
+  const fmt = (d) => new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const words = (s) => String(s || '').split(/\s+/).filter(Boolean).length;
+
+  return (
+    <Shell profile={profile} active="onay">
+      <div className="page-head">
+        <div>
+          <span className="eyebrow">Makaleler</span>
+          <h1 className="h1">Onayınızı bekleyenler</h1>
+          <p className="muted">Makaleyi okuyun; uygunsa <b>Onayla ve yayınla</b>, değişiklik gerekiyorsa notunuzu yazıp <b>Düzeltme iste</b>’ye basın.</p>
+        </div>
+      </div>
+      {OK[sp.ok] ? <p className="note-ok" role="status">{OK[sp.ok]}</p> : null}
+
+      {!waiting.length ? (
+        <div className="card empty-card"><p className="muted">Şu an onay bekleyen makale yok.</p></div>
+      ) : (
+        <div className="appr-list">
+          {waiting.map((p) => (
+            <details key={p.id} className="card appr">
+              <summary>
+                <div>
+                  <strong className="appr-title">{p.title}</strong>
+                  <span className="muted appr-meta">{CAT[p.category] || 'Genel'} · {p.locale.toUpperCase()} · {words(p.body)} kelime · {fmt(p.updated_at)}</span>
+                </div>
+                <span className="chip chip--gold">Onay bekliyor</span>
+              </summary>
+              <div className="appr-body">
+                {p.excerpt ? <p className="appr-excerpt">{p.excerpt}</p> : null}
+                <Markdown source={p.body} className="prose appr-prose" />
+                <div className="appr-seo">
+                  <span><b>Google başlığı:</b> {p.meta_title || p.title}</span>
+                  <span><b>Google açıklaması:</b> {p.meta_description || '—'}</span>
+                  <span><b>Anahtar kelime:</b> {p.focus_keyword || '—'}</span>
+                </div>
+                <div className="appr-actions">
+                  <form action={approvePost}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <button className="btn btn--gold" type="submit">Onayla ve yayınla</button>
+                  </form>
+                  <form action={requestChanges} className="appr-change">
+                    <input type="hidden" name="id" value={p.id} />
+                    <input className="inp" name="note" placeholder="Düzeltme notunuz (ör. 3. paragraftaki ifade değişsin)" maxLength={2000} />
+                    <button className="btn btn--ghost" type="submit">Düzeltme iste</button>
+                  </form>
+                  <Link className="btn btn--ghost" href={`/admin/blog/${p.id}`}>Kendim düzenleyeyim</Link>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
+
+      {changes.length ? (
+        <section className="card" style={{ marginTop: 18 }}>
+          <h2 className="h2">Düzeltme istenenler</h2>
+          <ul className="appr-changes">
+            {changes.map((p) => (
+              <li key={p.id}><Link href={`/admin/blog/${p.id}`}>{p.title}</Link><span className="muted"> — {p.review_note}</span></li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </Shell>
+  );
+}
