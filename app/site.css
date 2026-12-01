@@ -1847,3 +1847,7 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 .ask--done p { margin: 2px 0 0; }
 @media (max-width: 900px) { .ask-row { grid-template-columns: 1fr 1fr; } .ask-q { grid-column: 1 / -1; } .ask-row .btn { grid-column: 1 / -1; justify-content: center; } }
 @media (max-width: 560px) { .ask { padding: 20px 16px; } .ask-row { grid-template-columns: 1fr; } }
+.ask-row > * { min-width: 0; }
+.ask-row .tel { width: auto; }
+.ask-row .tel input { min-width: 0; width: 100%; }
+@media (min-width: 901px) { .ask-row { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.5fr) auto; } }
