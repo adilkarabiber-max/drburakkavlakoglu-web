@@ -1835,3 +1835,15 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 .faq-page { max-width: 880px; margin: 0 auto; }
 .faq-page > .tp-disc { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
 .faq-page .faq summary { font-size: 18px; }
+.ask { margin-top: 40px; padding: 26px 28px; border-radius: 20px; background: rgba(255,255,255,.72); border: 1px solid var(--line); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,68,95,.06); }
+.ask-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; }
+.ask-head p { margin: 0 0 16px; font-size: 14px; }
+.ask-row { display: grid; grid-template-columns: 1fr 1.15fr 1.6fr auto; gap: 10px; align-items: stretch; }
+.ask-row .inp, .ask-row .tel { margin: 0; min-height: 48px; }
+.ask-row .btn { white-space: nowrap; min-height: 48px; }
+.ask .consent { margin-top: 12px; font-size: 12px; }
+.ask .form-error { margin: 10px 0 0; }
+.ask--done { display: flex; gap: 14px; align-items: center; }
+.ask--done p { margin: 2px 0 0; }
+@media (max-width: 900px) { .ask-row { grid-template-columns: 1fr 1fr; } .ask-q { grid-column: 1 / -1; } .ask-row .btn { grid-column: 1 / -1; justify-content: center; } }
+@media (max-width: 560px) { .ask { padding: 20px 16px; } .ask-row { grid-template-columns: 1fr; } }

@@ -1,3 +1,4 @@
+import AskForm from '@/components/AskForm';
 import CertGallery from '@/components/CertGallery';
 import { notFound } from 'next/navigation';
 import InquiryForm from '@/components/InquiryForm';
@@ -165,6 +166,7 @@ export default async function SlugPage({ params, searchParams }) {
                 </details>
               ))}
             </div>
+            <AskForm locale={locale} f={d.form} />
             <p className="tp-disc">{d.footer.facil}</p>
           </div>
         </section>

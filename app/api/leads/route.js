@@ -34,6 +34,7 @@ export async function POST(request) {
   }
 
   const locale = LOCALES.includes(body?.locale) ? body.locale : null;
+  const isQuestion = body?.category === 'question';
   const category = CATEGORY_KEYS.includes(body?.category) ? body.category : null;
   const fullName = str(body?.full_name, 120);
   const country = COUNTRY_CODES.includes(body?.phone_country) ? body.phone_country : null;
@@ -41,7 +42,7 @@ export async function POST(request) {
   const e164 = country ? `${DIAL[country]}${digits}` : '';
   const email = str(body?.email, 200);
 
-  if (!locale || !category || !fullName || fullName.length < 2 || !country) {
+  if (!locale || (!category && !isQuestion) || !fullName || fullName.length < 2 || !country) {
     return NextResponse.json({ ok: false, error: 'invalid_fields' }, { status: 400 });
   }
   if (!/^\+[1-9][0-9]{6,14}$/.test(e164)) {
@@ -58,7 +59,7 @@ export async function POST(request) {
   const height = num(d.height_cm, 100, 250);
   const weight = num(d.weight_kg, 30, 400);
   const details = {
-    treatment_choice: str(body?.treatment, 80) || undefined,
+    treatment_choice: isQuestion ? 'Soru' : str(body?.treatment, 80) || undefined,
     height_cm: height,
     weight_kg: weight,
     bmi: height && weight ? Math.round((weight / Math.pow(height / 100, 2)) * 10) / 10 : undefined,
@@ -103,7 +104,7 @@ export async function POST(request) {
 
   try {
     const supabase = createAdminClient();
-    const { data: cat } = await supabase.from('treatment_categories').select('id').eq('key', category).maybeSingle();
+    const { data: cat } = await supabase.from('treatment_categories').select('id').eq('key', category || '').maybeSingle();
 
     const { error } = await supabase.from('leads').insert({
       locale,
