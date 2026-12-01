@@ -158,6 +158,7 @@ export default async function SlugPage({ params, searchParams }) {
         </section>
         <section className="sec">
           <div className="wrap faq-page">
+            <AskForm locale={locale} f={d.form} />
             <div>
               {d.faq.items.map(([q, a]) => (
                 <details key={q} className="faq">
@@ -166,7 +167,6 @@ export default async function SlugPage({ params, searchParams }) {
                 </details>
               ))}
             </div>
-            <AskForm locale={locale} f={d.form} />
             <p className="tp-disc">{d.footer.facil}</p>
           </div>
         </section>
