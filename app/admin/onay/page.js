@@ -28,6 +28,13 @@ export default async function ApprovalPage({ searchParams }) {
     .order('updated_at', { ascending: false })
     .limit(50);
   const posts = data || [];
+  const { data: qd } = await supabase
+    .from('blog_posts')
+    .select('id, title, locale, review_status, ai_tasks, translation_status')
+    .or('review_status.eq.submitted,ai_tasks.neq.[],translation_status.in.(requested,in_progress)')
+    .order('updated_at', { ascending: false })
+    .limit(50);
+  const queued = qd || [];
   const waiting = posts.filter((p) => p.review_status !== 'changes');
   const changes = posts.filter((p) => p.review_status === 'changes');
   const fmt = (d) => new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -39,6 +46,10 @@ export default async function ApprovalPage({ searchParams }) {
         <div>
           <span className="eyebrow">Makaleler</span>
           <h1 className="h1">Onayınızı bekleyenler</h1>
+          <div className="appr-counts">
+            <span className="chip chip--gold">Onay bekliyor: <b>{waiting.length}</b></span>
+            <span className="chip chip--claude">Claude işlemi bekliyor: <b>{queued.length}</b></span>
+          </div>
           <p className="muted">Makaleyi okuyun; uygunsa <b>Onayla ve yayınla</b>, değişiklik gerekiyorsa notunuzu yazıp <b>Düzeltme iste</b>’ye basın.</p>
         </div>
       </div>
@@ -57,7 +68,7 @@ export default async function ApprovalPage({ searchParams }) {
                   <strong className="appr-title">{p.title}</strong>
                   <span className="muted appr-meta">{CAT[p.category] || 'Genel'} · {p.locale.toUpperCase()} · {words(p.body)} kelime · {fmt(p.updated_at)}</span>
                 </div>
-                <span className="chip chip--gold">{p.review_status === 'doctor' ? 'Onay bekliyor' : 'Onay bekliyor'}</span>
+                <span className="chip chip--gold">Onay bekliyor</span>
               </summary>
               <div className="appr-body">
                 <div className="appr-cover">
@@ -94,6 +105,17 @@ export default async function ApprovalPage({ searchParams }) {
           ))}
         </div>
       )}
+
+      <section className="card" style={{ marginTop: 18 }}>
+        <h2 className="h2">Claude işlemi bekleyenler <span className="muted" style={{ fontSize: 14, fontWeight: 500 }}>· her gün 08:47’de yapılır, sonra buraya onaya düşer</span></h2>
+        {queued.length ? (
+          <ul className="appr-changes">
+            {queued.map((p) => (
+              <li key={p.id}><Link href={`/admin/blog/${p.id}`}>{p.title}</Link><span className="muted"> — {p.locale.toUpperCase()}{p.review_status === 'submitted' ? ' · düzenleme + SEO + çeviri' : ''}{Array.isArray(p.ai_tasks) && p.ai_tasks.length ? ` · ${p.ai_tasks.length} görev` : ''}{['requested', 'in_progress'].includes(p.translation_status) ? ' · çeviri' : ''}</span></li>
+            ))}
+          </ul>
+        ) : <p className="muted">Claude’un yapacağı iş yok.</p>}
+      </section>
 
       {changes.length ? (
         <section className="card" style={{ marginTop: 18 }}>
