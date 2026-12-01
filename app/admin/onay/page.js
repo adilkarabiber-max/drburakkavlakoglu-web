@@ -31,10 +31,9 @@ export default async function ApprovalPage({ searchParams }) {
   const { data: qd } = await supabase
     .from('blog_posts')
     .select('id, title, locale, review_status, ai_tasks, translation_status')
-    .or('review_status.eq.submitted,ai_tasks.neq.[],translation_status.in.(requested,in_progress)')
     .order('updated_at', { ascending: false })
-    .limit(50);
-  const queued = qd || [];
+    .limit(500);
+  const queued = (qd || []).filter((p) => p.review_status === 'submitted' || (Array.isArray(p.ai_tasks) && p.ai_tasks.length > 0) || ['requested', 'in_progress'].includes(p.translation_status));
   const waiting = posts.filter((p) => p.review_status !== 'changes');
   const changes = posts.filter((p) => p.review_status === 'changes');
   const fmt = (d) => new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
