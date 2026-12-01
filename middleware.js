@@ -153,5 +153,5 @@ async function handleAdmin(request) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|admin-sw.js|admin.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|pdf)$).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|admin-sw.js|admin.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|pdf|html)$).*)'],
 };
