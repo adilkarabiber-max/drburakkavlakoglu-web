@@ -22,7 +22,7 @@ export default async function Notifications({ searchParams }) {
         <div>
           <span className="eyebrow">Mobil bildirimler</span>
           <h1 className="h1">Bildirimler</h1>
-          <p className="muted" style={{ margin: 0 }}>Yeni hasta talebi geldiğinde ve takip zamanı geldiğinde telefonunuza bildirim gelir.</p>
+          <p className="muted" style={{ margin: 0 }}>Yeni hasta talebi geldiğinde, takip zamanı geldiğinde ve onayınızı bekleyen yeni bir makale olduğunda telefonunuza bildirim gelir.</p>
         </div>
       </div>
       <NotifySetup devices={devices || []} onboarding={sp.kurulum === '1'} />

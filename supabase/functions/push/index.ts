@@ -99,6 +99,17 @@ Deno.serve(async (req) => {
         });
         return json({ ok: true, ...r });
       }
+      if (body.type === 'article' && /^[0-9a-f-]{36}$/i.test(body.post_id || '')) {
+        const { data: a } = await db.from('blog_posts').select('id, title, locale, review_status').eq('id', body.post_id).maybeSingle();
+        if (!a || !['doctor', 'ready'].includes(a.review_status)) return json({ ok: false });
+        const r = await deliver(await staffSubs('articles'), {
+          title: 'Yeni makale onayınızı bekliyor',
+          body: `${String(a.title || '').slice(0, 120)} (${String(a.locale || '').toUpperCase()})`,
+          url: '/admin/onay',
+          tag: `article-${a.id}`,
+        });
+        return json({ ok: true, ...r });
+      }
       if (body.type === 'due') {
         const now = new Date();
         const { data: due } = await db

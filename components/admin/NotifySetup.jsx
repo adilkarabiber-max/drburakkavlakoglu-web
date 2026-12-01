@@ -158,6 +158,7 @@ export default function NotifySetup({ devices, onboarding = false }) {
                 </span>
                 <label className="check"><input type="checkbox" defaultChecked={d.prefs?.new_lead !== false} onChange={(ev) => setPushPref(d.id, 'new_lead', ev.target.checked)} />Yeni talepler</label>
                 <label className="check"><input type="checkbox" defaultChecked={d.prefs?.due !== false} onChange={(ev) => setPushPref(d.id, 'due', ev.target.checked)} />Takip hatırlatmaları</label>
+                <label className="check"><input type="checkbox" defaultChecked={d.prefs?.articles !== false} onChange={(ev) => setPushPref(d.id, 'articles', ev.target.checked)} />Onay bekleyen makaleler</label>
                 <button type="button" className="linkbtn" onClick={async () => { await removePushSub(d.id); router.refresh(); }}>Kaldır</button>
               </li>
             ))}
