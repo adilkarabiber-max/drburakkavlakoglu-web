@@ -102,3 +102,12 @@ export async function changeFaq(formData) {
   refresh();
   redirect('/admin/onay?ok=duzelt');
 }
+
+export async function rejectFaq(formData) {
+  const supabase = await editor();
+  const id = String(formData.get('id') || '');
+  if (!okId(id)) redirect('/admin/onay');
+  await supabase.from('faq_items').update({ review_status: 'rejected', status: 'draft', updated_at: new Date().toISOString() }).eq('id', id);
+  refresh();
+  redirect('/admin/onay?ok=red');
+}

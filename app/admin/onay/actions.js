@@ -70,3 +70,14 @@ export async function changeCover(formData) {
   revalidatePath('/admin/blog');
   redirect('/admin/onay?ok=gorsel');
 }
+
+export async function rejectPost(formData) {
+  const supabase = await staff();
+  const id = String(formData.get('id') || '');
+  if (!okId(id)) redirect('/admin/onay');
+  const note = String(formData.get('note') || '').trim().slice(0, 2000);
+  await supabase.from('blog_posts').update({ review_status: 'rejected', review_note: note || 'Reddedildi.', status: 'draft', updated_at: new Date().toISOString() }).eq('id', id);
+  revalidatePath('/admin/onay');
+  revalidatePath('/admin/blog');
+  redirect('/admin/onay?ok=red');
+}

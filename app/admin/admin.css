@@ -1020,3 +1020,6 @@ textarea.inp { resize: vertical; }
 }
 .appr-type { display: inline-block; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; background: #E6F1F5; color: #00445F; }
 .appr-type--faq { background: #EDE7F8; color: #4B2E83; }
+.btn--reject { background: #fff; border: 1px solid #E3B4AC; color: #A23B26; border-radius: 999px; }
+.btn--reject:hover { background: #FBECE9; }
+.chip--bad { background: #FBECE9; color: #A23B26; }

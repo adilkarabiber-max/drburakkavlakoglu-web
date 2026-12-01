@@ -89,7 +89,7 @@ export default async function BlogList({ searchParams }) {
                       <small className="muted" style={{ display: 'block' }}>/{p.locale}/blog/{p.slug}{p.category ? ` · ${CAT_LABEL[p.category]}` : ''}</small>
                     </td>
                     <td>{LANG[p.locale]}</td>
-                    <td><span className={`chip ${p.state === 'published' ? 'chip--ok' : p.state === 'planned' ? 'chip--gold' : ''}`}>{STATE[p.state]}</span>{p.claude ? <span className="chip chip--claude" style={{ marginLeft: 6 }}>Claude işlemi bekliyor</span> : null}{p.appr ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Onay bekliyor</span> : null}{p.review_status === 'changes' ? <span className="chip" style={{ marginLeft: 6 }}>Düzeltme istendi</span> : null}</td>
+                    <td><span className={`chip ${p.state === 'published' ? 'chip--ok' : p.state === 'planned' ? 'chip--gold' : ''}`}>{STATE[p.state]}</span>{p.claude ? <span className="chip chip--claude" style={{ marginLeft: 6 }}>Claude işlemi bekliyor</span> : null}{p.appr ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Onay bekliyor</span> : null}{p.review_status === 'changes' ? <span className="chip" style={{ marginLeft: 6 }}>Düzeltme istendi</span> : null}{p.review_status === 'rejected' ? <span className="chip chip--bad" style={{ marginLeft: 6 }}>Reddedildi</span> : null}</td>
                     <td className="muted" style={{ whiteSpace: 'nowrap' }}>{formatDate(p.state === 'draft' ? p.updated_at : p.published_at)}</td>
                     <td><span className={`score-pill score-pill--${p.sc.tone}`}>{p.sc.score}</span></td>
                   </tr>

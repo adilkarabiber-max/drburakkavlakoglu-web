@@ -121,6 +121,24 @@ Deno.serve(async (req) => {
         });
         return json({ ok: true, ...r });
       }
+      if (body.type === 'digest' && typeof body.text === 'string' && body.text.trim()) {
+        // Personal morning summary: "Günaydın <ad>" + what Claude did
+        const { data: staff } = await db.from('profiles').select('id, full_name, username').eq('is_active', true).in('role', ['admin', 'developer']);
+        let sent = 0;
+        for (const p of staff || []) {
+          const subs = await staffSubs('digest', [p.id]);
+          if (!subs.length) continue;
+          const first = String(p.full_name || p.username || '').trim().split(/\s+/)[0] || '';
+          const r = await deliver(subs, {
+            title: `Günaydın ${first}`.trim(),
+            body: String(body.text).slice(0, 300),
+            url: String(body.url || '/admin/onay'),
+            tag: `digest-${new Date().toISOString().slice(0, 10)}`,
+          });
+          sent += r.sent;
+        }
+        return json({ ok: true, sent });
+      }
       if (body.type === 'due') {
         const now = new Date();
         const { data: due } = await db

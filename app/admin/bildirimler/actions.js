@@ -31,7 +31,7 @@ export async function removePushSub(id) {
 }
 
 export async function setPushPref(id, key, on) {
-  if (!['new_lead', 'due', 'articles', 'chat'].includes(key)) return { ok: false };
+  if (!['new_lead', 'due', 'articles', 'chat', 'digest'].includes(key)) return { ok: false };
   const { supabase, user } = await me();
   const { data } = await supabase.from('push_subscriptions').select('prefs').eq('id', String(id)).eq('user_id', user.id).maybeSingle();
   if (!data) return { ok: false };

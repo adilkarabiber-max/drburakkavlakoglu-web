@@ -36,10 +36,10 @@ export default async function ClaudeIntegration() {
           <p>Claude bağlı. Makaleler editöründeki “Claude asistan” araçları kullanılabilir. Model: <code>{AI_MODEL}</code></p>
         ) : (
           <>
-            <p><strong>adilkarabiber</strong> kullanıcısı üzerinden bağlı. Hocanın “Makale yaz” ile gönderdiği makaleler her sabah Claude tarafından düzenlenir (SEO alanları + İngilizce taslak) ve onayınıza gelir.</p>
+            <p><strong>adilkarabiber</strong> kullanıcısı üzerinden bağlı. “Makale yaz” ile gönderilen makaleler her sabah Claude tarafından düzenlenir (SEO alanları + İngilizce taslak) ve onayınıza gelir.</p>
             <p className="hint">Editördeki anlık araçlar (Taslak yaz, Kısalt, Çevir…) için ayrıca API anahtarı gerekir; isterseniz aşağıdaki adımlarla açabilirsiniz.</p>
             <ol className="steps-list">
-              <li>console.anthropic.com adresinden bir API anahtarı oluşturun (hocanın veya kliniğin kendi hesabıyla).</li>
+              <li>console.anthropic.com adresinden bir API anahtarı oluşturun (kliniğin kendi hesabıyla).</li>
               <li>Vercel’de projenin ayarlarında <code>ANTHROPIC_API_KEY</code> adıyla ortam değişkeni olarak ekleyin.</li>
               <li>Siteyi yeniden yayınlayın; bu sayfada durum “Bağlı” olur.</li>
             </ol>

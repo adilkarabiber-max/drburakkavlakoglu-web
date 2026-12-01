@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const LANG = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', sq: 'Arnavutça', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça' };
 const OK = { save: 'Kaydedildi.', publish: 'Yayına alındı. Diğer dillere çevirisi sabah 08:47’de yapılır.', review: 'Onaya gönderildi.', unpublish: 'Yayından kaldırıldı.', sil: 'Silindi.' };
-const STATUS = (f) => (f.review_status === 'doctor' ? ['chip--gold', 'Onay bekliyor'] : f.review_status === 'changes' ? ['', 'Düzeltme istendi'] : f.status === 'published' ? ['chip--ok', 'Yayında'] : ['', 'Taslak']);
+const STATUS = (f) => (f.review_status === 'doctor' ? ['chip--gold', 'Onay bekliyor'] : f.review_status === 'changes' ? ['', 'Düzeltme istendi'] : f.review_status === 'rejected' ? ['chip--bad', 'Reddedildi'] : f.status === 'published' ? ['chip--ok', 'Yayında'] : ['', 'Taslak']);
 
 function FaqForm({ f, locale, back }) {
   return (

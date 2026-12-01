@@ -3,13 +3,13 @@ import Shell from '@/components/admin/Shell';
 import NoAccess from '@/components/admin/NoAccess';
 import Markdown from '@/components/Markdown';
 import { getStaff } from '@/lib/admin';
-import { approvePost, requestChanges, changeCover } from './actions';
-import { approveFaq, approveAllFaq, changeFaq } from '@/app/admin/sss/actions';
+import { approvePost, requestChanges, changeCover, rejectPost } from './actions';
+import { approveFaq, approveAllFaq, changeFaq, rejectFaq } from '@/app/admin/sss/actions';
 
 export const dynamic = 'force-dynamic';
 
 const CAT = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
-const OK = { onay: 'Makale onaylandı ve yayına alındı.', 'onay-tx': 'Makale onaylandı ve yayına alındı. Almanca, Arnavutça, Fransızca, Rusça ve Arapça versiyonları yarın sabah 08:47’de hazırlanıp yayına eklenecek.', duzelt: 'Düzeltme notunuz iletildi.', gorsel: 'Kapak görseli güncellendi.', sss: 'Soru onaylandı ve yayına alındı.', 'sss-hepsi': 'Tüm sorular onaylandı ve yayına alındı.' };
+const OK = { onay: 'Makale onaylandı ve yayına alındı.', 'onay-tx': 'Makale onaylandı ve yayına alındı. Almanca, Arnavutça, Fransızca, Rusça ve Arapça versiyonları yarın sabah 08:47’de hazırlanıp yayına eklenecek.', duzelt: 'Düzeltme notunuz iletildi.', gorsel: 'Kapak görseli güncellendi.', sss: 'Soru onaylandı ve yayına alındı.', red: 'Reddedildi; yayına alınmayacak.', 'sss-hepsi': 'Tüm sorular onaylandı ve yayına alındı.' };
 const ERR = { gorsel: 'Görsel JPG, PNG veya WEBP olmalı.', boyut: 'Görsel en fazla 5 MB olabilir.', yukleme: 'Görsel yüklenemedi, tekrar deneyin.' };
 
 export default async function ApprovalPage({ searchParams }) {
@@ -104,6 +104,10 @@ export default async function ApprovalPage({ searchParams }) {
                     <button className="btn btn--ghost" type="submit">Düzeltme iste</button>
                   </form>
                   <Link className="btn btn--ghost" href={`/admin/blog/${p.id}`}>Kendim düzenleyeyim</Link>
+                  <form action={rejectPost}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <button className="btn btn--reject" type="submit">Reddet</button>
+                  </form>
                 </div>
               </div>
             </details>
@@ -141,6 +145,10 @@ export default async function ApprovalPage({ searchParams }) {
                       <button className="btn btn--ghost" type="submit">Düzeltme iste</button>
                     </form>
                     <Link className="btn btn--ghost" href={`/admin/sss?dil=${f.locale}`}>Kendim düzenleyeyim</Link>
+                    <form action={rejectFaq}>
+                      <input type="hidden" name="id" value={f.id} />
+                      <button className="btn btn--reject" type="submit">Reddet</button>
+                    </form>
                   </div>
                 </div>
               </details>
