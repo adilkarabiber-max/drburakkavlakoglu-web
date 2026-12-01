@@ -6,7 +6,6 @@ import { aiReady, AI_MODEL } from '@/lib/ai';
 
 export const dynamic = 'force-dynamic';
 
-// Estimated cost per action (Claude Sonnet 5.5: $2 / 1M input, $10 / 1M output tokens; checked Dec 2026)
 
 export default async function ClaudeIntegration() {
   const { user, profile } = await getStaff();
