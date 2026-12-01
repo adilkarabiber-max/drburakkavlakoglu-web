@@ -45,6 +45,14 @@ export default function MenuCloser() {
     const onToggle = (e) => {
       const d = e.target;
       if (d instanceof HTMLDetailsElement && d.open && d.matches('.hdr details:not(.mnav-cat)')) closeAll(d);
+      // iOS Safari: content of a <details> opened inside the blurred header sometimes isn't painted – force a repaint
+      if (d instanceof HTMLDetailsElement && d.matches('.mnav-cat')) {
+        const panel = d.closest('.mnav-panel');
+        if (panel) {
+          panel.style.transform = 'translateZ(0.01px)';
+          requestAnimationFrame(() => { void panel.offsetHeight; panel.style.transform = ''; });
+        }
+      }
     };
     document.addEventListener('click', onDown);
     document.addEventListener('keydown', onKey);
