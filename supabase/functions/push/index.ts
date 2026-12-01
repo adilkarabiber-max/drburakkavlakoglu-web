@@ -10,6 +10,12 @@ const CAT: Record<string, string> = { bariatric: 'Obezite cerrahisi', metabolic:
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
+// Greeting by Istanbul local time
+const greeting = () => {
+  const h = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Europe/Istanbul' }).format(new Date()));
+  return h >= 5 && h < 12 ? 'Günaydın' : h >= 12 && h < 18 ? 'İyi günler' : 'İyi akşamlar';
+};
+
 async function config() {
   const { data } = await db.from('push_config').select('vapid_public, vapid_private_jwk, trigger_secret').eq('id', 1).single();
   if (data?.vapid_public && data?.vapid_private_jwk) return data;
@@ -125,12 +131,13 @@ Deno.serve(async (req) => {
         // Personal morning summary: "Günaydın <ad>" + what Claude did
         const { data: staff } = await db.from('profiles').select('id, full_name, username').eq('is_active', true).in('role', ['admin', 'developer']);
         let sent = 0;
+        const hi = greeting();
         for (const p of staff || []) {
           const subs = await staffSubs('digest', [p.id]);
           if (!subs.length) continue;
           const first = String(p.full_name || p.username || '').trim().split(/\s+/)[0] || '';
           const r = await deliver(subs, {
-            title: `Günaydın ${first}`.trim(),
+            title: `${hi} ${first}`.trim(),
             body: String(body.text).slice(0, 300),
             url: String(body.url || '/admin/onay'),
             tag: `digest-${new Date().toISOString().slice(0, 10)}`,
