@@ -8,4 +8,4 @@ export const BLOG_ERR = {
   yukleme: 'Görsel yüklenemedi. Lütfen tekrar deneyin.',
   kayit: 'Kaydedilemedi. Lütfen tekrar deneyin.',
 };
-export const BLOG_OK = { publish: 'Yazı yayınlandı.', save: 'Kaydedildi.', unpublish: 'Yazı yayından kaldırıldı, taslak olarak duruyor.', ceviri: 'Makale çeviriye gönderildi. SEO düzenlemesi ve çeviriler hazır olunca burada görünecek.', 'ceviri-iptal': 'Çeviri talebi geri alındı.' };
+export const BLOG_OK = { submit: 'Makale onaya gönderildi. SEO düzenlemesi ve çevirisi yapılınca onayınıza gelecek.', publish: 'Yazı yayınlandı.', save: 'Kaydedildi.', unpublish: 'Yazı yayından kaldırıldı, taslak olarak duruyor.', ceviri: 'Makale çeviriye gönderildi. SEO düzenlemesi ve çeviriler hazır olunca burada görünecek.', 'ceviri-iptal': 'Çeviri talebi geri alındı.' };

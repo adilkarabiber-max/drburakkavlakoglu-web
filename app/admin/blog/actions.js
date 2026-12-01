@@ -80,6 +80,10 @@ export async function savePost(formData) {
     row.status = 'published';
     row.review_status = 'none';
     row.published_at = when || prev?.published_at || new Date().toISOString();
+  } else if (intent === 'submit') {
+    row.status = prev?.status || 'draft';
+    row.review_status = 'submitted';
+    row.submitted_at = new Date().toISOString();
   } else if (intent === 'unpublish') {
     row.status = 'draft';
   } else {

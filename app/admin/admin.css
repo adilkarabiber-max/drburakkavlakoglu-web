@@ -936,3 +936,11 @@ textarea.inp { resize: vertical; }
 .write-send { padding: 14px 28px; font-size: 16px; }
 .write-done { max-width: 640px; padding: 40px; text-align: center; display: grid; gap: 12px; justify-items: center; }
 .write-done-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.ed-guide { padding: 16px 20px; }
+.ed-guide summary { cursor: pointer; list-style: none; font-size: 15px; }
+.ed-guide summary::-webkit-details-marker { display: none; }
+.ed-guide summary::before { content: 'ℹ︎'; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: #E6F1F5; color: #006087; font-size: 13px; }
+.ed-guide ol { margin: 12px 0 2px; padding-left: 22px; display: grid; gap: 6px; font-size: 14px; line-height: 1.55; }
+.ed-seo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.ed-seo-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+@media (max-width: 1300px) { .ed-seo-grid { grid-template-columns: 1fr; } }

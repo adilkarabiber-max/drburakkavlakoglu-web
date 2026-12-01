@@ -149,6 +149,15 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
     <form action={action} className="blog-ed">
       {post.id ? <input type="hidden" name="id" value={post.id} /> : null}
       <div className="blog-main">
+        <details className="card ed-guide" open={!post.id}>
+          <summary><strong>Makale nasıl girilir?</strong> <span className="muted">(4 adım)</span></summary>
+          <ol>
+            <li><b>Başlık</b> yazın. Adres kendiliğinden oluşur, değiştirmenize gerek yok.</li>
+            <li><b>Metni</b> aşağıdaki büyük kutuya yazın ya da Word’den yapıştırın. Paragrafları boş satırla ayırmanız yeterli; ara başlık için satırı seçip <b>H2</b>’ye basabilirsiniz.</li>
+            <li>Sağdan <b>Tedavi</b> konusunu seçin. Özet, SEO ve kapak alanlarını boş bırakabilirsiniz; ekibimiz doldurur.</li>
+            <li><b>Onaya gönder</b>’e basın. Düzenlenip çevrildikten sonra yayınlanır. Hazırsa doğrudan <b>Yayınla</b> da diyebilirsiniz.</li>
+          </ol>
+        </details>
         {claudeStart && aiOn && !f.body.trim() ? (
           <section className="card ai-start">
             <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude ile makale ekle</h2>
@@ -228,50 +237,7 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
             </div>
           ) : null}
         </section>
-      </div>
-
-      <aside className="blog-side">
-        <section className="card">
-          <div className="card-head">
-            <h2 className="h2">Yayın</h2>
-            <span className={`chip ${published ? 'chip--ok' : ''}`}>{published ? 'Yayında' : 'Taslak'}</span>
-          </div>
-          <fieldset className="field lang-pick">
-            <legend>Dil</legend>
-            <div className="lang-opts">
-              {Object.entries(LANG).map(([k, v]) => (
-                <label key={k} className={`lang-opt${f.locale === k ? ' on' : ''}`}>
-                  <input type="radio" name="locale" value={k} checked={f.locale === k} onChange={set('locale')} />
-                  <Flag code={LANG_FLAG[k]} width={24} />
-                  <span>{v}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <div className="field">
-            <span>Tedavi</span>
-            <Select name="category" value={f.category} onChange={(v) => setF((o) => ({ ...o, category: v }))} options={[['', '—'], ...Object.entries(CATS)]} ariaLabel="Tedavi" />
-          </div>
-          <div className="field">
-            <span>Yayın tarihi</span>
-            <DateTimePicker name="published_at" defaultValue={toLocal || ''} emptyLabel={published ? 'Yayın tarihi' : 'Yayınla’ya basınca'} />
-          </div>
-          <div className="actions">
-            {published ? (
-              <>
-                <button className="btn btn--primary" type="submit" name="intent" value="save">Güncelle</button>
-                <button className="btn btn--ghost" type="submit" name="intent" value="unpublish">Yayından kaldır</button>
-              </>
-            ) : (
-              <>
-                <button className="btn btn--gold" type="submit" name="intent" value="publish">Yayınla</button>
-                <button className="btn btn--ghost" type="submit" name="intent" value="save">Taslak kaydet</button>
-              </>
-            )}
-          </div>
-          {published ? <a className="side-link" href={`/${post.locale}/blog/${post.slug}`} target="_blank" rel="noopener noreferrer">Yazıyı görüntüle ↗</a> : null}
-        </section>
-
+        <div className="ed-seo-grid">
         <section className="card">
           <div className="card-head"><h2 className="h2">SEO puanı</h2></div>
           <div className="score-box">
@@ -290,6 +256,7 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
           </div>
         </section>
 
+          <div className="ed-seo-col">
         <section className="card">
           <div className="card-head"><h2 className="h2">Arama görünümü</h2></div>
           <label className="field">
@@ -336,6 +303,11 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
             </label>
           ) : null}
         </section>
+          </div>
+        </div>
+      </div>
+
+      <aside className="blog-side">
         <section className={`card ai-card${aiOn ? '' : ' ai-card--off'}`}>
           <div className="card-head">
             <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude asistan</h2>
@@ -371,6 +343,48 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
           {ai.err ? <p className="form-error" role="alert">{ai.err}</p> : null}
           <p className="hint">Claude’un yazdıkları otomatik yayınlanmaz; doktor onayından sonra yayınlayın.</p>
         </section>
+        <section className="card">
+          <div className="card-head">
+            <h2 className="h2">Yayın</h2>
+            <span className={`chip ${published ? 'chip--ok' : ''}`}>{published ? 'Yayında' : 'Taslak'}</span>
+          </div>
+          <fieldset className="field lang-pick">
+            <legend>Dil</legend>
+            <div className="lang-opts">
+              {Object.entries(LANG).map(([k, v]) => (
+                <label key={k} className={`lang-opt${f.locale === k ? ' on' : ''}`}>
+                  <input type="radio" name="locale" value={k} checked={f.locale === k} onChange={set('locale')} />
+                  <Flag code={LANG_FLAG[k]} width={24} />
+                  <span>{v}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="field">
+            <span>Tedavi</span>
+            <Select name="category" value={f.category} onChange={(v) => setF((o) => ({ ...o, category: v }))} options={[['', '—'], ...Object.entries(CATS)]} ariaLabel="Tedavi" />
+          </div>
+          <div className="field">
+            <span>Yayın tarihi</span>
+            <DateTimePicker name="published_at" defaultValue={toLocal || ''} emptyLabel={published ? 'Yayın tarihi' : 'Yayınla’ya basınca'} />
+          </div>
+          <div className="actions">
+            {published ? (
+              <>
+                <button className="btn btn--primary" type="submit" name="intent" value="save">Güncelle</button>
+                <button className="btn btn--ghost" type="submit" name="intent" value="unpublish">Yayından kaldır</button>
+              </>
+            ) : (
+              <>
+                <button className="btn btn--gold" type="submit" name="intent" value="publish">Yayınla</button>
+                <button className="btn btn--ghost" type="submit" name="intent" value="submit">Onaya gönder</button>
+                <button className="btn btn--ghost" type="submit" name="intent" value="save">Taslak kaydet</button>
+              </>
+            )}
+          </div>
+          {published ? <a className="side-link" href={`/${post.locale}/blog/${post.slug}`} target="_blank" rel="noopener noreferrer">Yazıyı görüntüle ↗</a> : null}
+        </section>
+
       </aside>
     </form>
   );

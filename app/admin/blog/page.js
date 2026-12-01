@@ -51,8 +51,7 @@ export default async function BlogList({ searchParams }) {
           ) : (
             <span className="btn btn--claude is-off" aria-disabled="true" title="Claude bağlantısı henüz kurulmadı"><img src="/logos/int/claude.svg" alt="" width="18" height="18" />Claude ile makale ekle</span>
           )}
-          <Link href="/admin/blog/yeni" className="btn btn--ghost">Gelişmiş editör</Link>
-          <Link href="/admin/blog/yaz" className="btn btn--gold">+ Makale yaz</Link>
+          <Link href="/admin/blog/yeni" className="btn btn--gold">+ Yeni makale</Link>
         </div>
       </div>
       {sp.silindi ? <p className="note-ok" role="status">Yazı silindi.</p> : null}
