@@ -1815,3 +1815,15 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 .prose-fig { margin: 28px 0; }
 .prose-fig img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .prose-fig figcaption { margin-top: 8px; font-size: 13.5px; color: var(--muted); text-align: center; }
+
+/* Certificates */
+.cert-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.cert-head .h2 { display: flex; align-items: center; gap: 10px; }
+.cert-n { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(0, 96, 135, .08); color: #006087; }
+.cert-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.cert-grid button { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 10px; border: 1px solid var(--glass-border, #e3e9ef); border-radius: 16px; background: #fff; cursor: zoom-in; transition: transform .2s ease, box-shadow .2s ease; }
+.cert-grid button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 68, 95, .12); }
+.cert-grid img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.cert-more { display: flex; justify-content: center; margin-top: 18px; }
+@media (max-width: 900px) { .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cert-head .btn { width: 100%; justify-content: center; } }

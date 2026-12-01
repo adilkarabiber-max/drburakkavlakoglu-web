@@ -1,3 +1,4 @@
+import CertGallery from '@/components/CertGallery';
 import { notFound } from 'next/navigation';
 import InquiryForm from '@/components/InquiryForm';
 import Icon from '@/components/Icon';
@@ -223,6 +224,7 @@ export default async function SlugPage({ params, searchParams }) {
             <ul className="bio-areas">{bio.admin.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
           <Quality h={h} card />
+          <CertGallery locale={locale} />
           <div className="bio-card">
             <h2 className="h2">{bio.pubH}</h2>
             <p className="lead">{bio.pubS}</p>
