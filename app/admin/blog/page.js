@@ -61,7 +61,7 @@ export default async function BlogList({ searchParams }) {
       <div className="kpis">
         <div className="card kpi"><span className="kpi-top">Toplam makale</span><strong>{all.length}</strong><small>{Object.keys(LANG).filter((l) => all.some((p) => p.locale === l)).map((l) => `${l.toUpperCase()} ${all.filter((p) => p.locale === l).length}`).join(' · ') || '—'}</small></div>
         <div className="card kpi"><span className="kpi-top">Yayında</span><strong>{pub.length}</strong><small>{all.filter((p) => p.state === 'planned').length} zamanlanmış</small></div>
-        <div className="card kpi"><span className="kpi-top">Onay / çeviri bekleyen</span><strong>{all.filter((p) => p.review_status === 'submitted' || ['requested', 'in_progress'].includes(p.translation_status)).length}</strong><small>{all.filter((p) => p.state === 'draft').length} taslak</small></div>
+        <div className="card kpi"><span className="kpi-top">Onay / çeviri bekleyen</span><strong>{all.filter((p) => ['submitted', 'ready'].includes(p.review_status) || ['requested', 'in_progress'].includes(p.translation_status)).length}</strong><small>{all.filter((p) => p.state === 'draft').length} taslak</small></div>
         <div className="card kpi"><span className="kpi-top">Ortalama SEO puanı</span><strong className={`score-num score-num--${avg >= 80 ? 'ok' : avg >= 50 ? 'warn' : 'bad'}`}>{all.length ? avg : '—'}</strong><small>100 üzerinden</small></div>
       </div>
 
@@ -87,7 +87,7 @@ export default async function BlogList({ searchParams }) {
                       <small className="muted" style={{ display: 'block' }}>/{p.locale}/blog/{p.slug}{p.category ? ` · ${CAT_LABEL[p.category]}` : ''}</small>
                     </td>
                     <td>{LANG[p.locale]}</td>
-                    <td><span className={`chip ${p.state === 'published' ? 'chip--ok' : p.state === 'planned' ? 'chip--gold' : ''}`}>{STATE[p.state]}</span>{p.review_status === 'submitted' ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Hocadan geldi · düzenlenecek</span> : null}{p.translation_status === 'requested' || p.translation_status === 'in_progress' ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Çeviri bekliyor</span> : null}</td>
+                    <td><span className={`chip ${p.state === 'published' ? 'chip--ok' : p.state === 'planned' ? 'chip--gold' : ''}`}>{STATE[p.state]}</span>{p.review_status === 'submitted' ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Hocadan geldi · düzenlenecek</span> : p.review_status === 'ready' ? <span className="chip chip--ok" style={{ marginLeft: 6 }}>Hazır · onayınızı bekliyor</span> : null}{p.translation_status === 'requested' || p.translation_status === 'in_progress' ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Çeviri bekliyor</span> : null}</td>
                     <td className="muted" style={{ whiteSpace: 'nowrap' }}>{formatDate(p.state === 'draft' ? p.updated_at : p.published_at)}</td>
                     <td><span className={`score-pill score-pill--${p.sc.tone}`}>{p.sc.score}</span></td>
                   </tr>
