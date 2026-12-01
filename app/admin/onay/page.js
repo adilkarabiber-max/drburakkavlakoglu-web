@@ -54,7 +54,7 @@ export default async function ApprovalPage({ searchParams }) {
                   <strong className="appr-title">{p.title}</strong>
                   <span className="muted appr-meta">{CAT[p.category] || 'Genel'} · {p.locale.toUpperCase()} · {words(p.body)} kelime · {fmt(p.updated_at)}</span>
                 </div>
-                <span className="chip chip--gold">Onay bekliyor</span>
+                <span className="chip chip--gold">{p.review_status === 'doctor' ? 'Hoca onayında' : 'Onay bekliyor'}</span>
               </summary>
               <div className="appr-body">
                 {p.excerpt ? <p className="appr-excerpt">{p.excerpt}</p> : null}
