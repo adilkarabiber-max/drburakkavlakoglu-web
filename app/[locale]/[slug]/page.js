@@ -7,6 +7,7 @@ import { WhyUs, Quality, ContactV, formProps, VideoSection } from '@/components/
 import { isLocale, getDict, LOCALES, CATEGORY_KEYS } from '@/lib/i18n';
 import { getHome, PAGE_SLUGS, pageKeyFromSlug, residenceOptions } from '@/lib/home-content';
 import { getBio } from '@/lib/bio';
+import { listFaq } from '@/lib/faq';
 import { PUBLICATIONS } from '@/lib/publications';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
@@ -144,10 +145,13 @@ export default async function SlugPage({ params, searchParams }) {
   }
 
   if (key === 'faq') {
+    const extra = await listFaq(locale);
+    const seen = new Set(d.faq.items.map(([q]) => q.trim().toLocaleLowerCase('tr')));
+    const items = [...d.faq.items, ...extra.filter((f) => !seen.has(f.question.trim().toLocaleLowerCase('tr'))).map((f) => [f.question, f.answer])];
     const faqJsonLd = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: d.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     };
     return (
       <>
@@ -160,7 +164,7 @@ export default async function SlugPage({ params, searchParams }) {
           <div className="wrap faq-page">
             <AskForm locale={locale} f={d.form} />
             <div>
-              {d.faq.items.map(([q, a]) => (
+              {items.map(([q, a]) => (
                 <details key={q} className="faq">
                   <summary>{q}</summary>
                   <p>{a}</p>

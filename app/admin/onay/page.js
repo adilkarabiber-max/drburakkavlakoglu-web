@@ -4,11 +4,12 @@ import NoAccess from '@/components/admin/NoAccess';
 import Markdown from '@/components/Markdown';
 import { getStaff } from '@/lib/admin';
 import { approvePost, requestChanges, changeCover } from './actions';
+import { approveFaq, approveAllFaq, changeFaq } from '@/app/admin/sss/actions';
 
 export const dynamic = 'force-dynamic';
 
 const CAT = { bariatric: 'Obezite cerrahisi', metabolic: 'Metabolik cerrahi', oncologic: 'Onkolojik cerrahi' };
-const OK = { onay: 'Makale onaylandı ve yayına alındı.', 'onay-tx': 'Makale onaylandı ve yayına alındı. Almanca, Arnavutça, Fransızca, Rusça ve Arapça versiyonları yarın sabah 08:47’de hazırlanıp yayına eklenecek.', duzelt: 'Düzeltme notunuz iletildi.', gorsel: 'Kapak görseli güncellendi.' };
+const OK = { onay: 'Makale onaylandı ve yayına alındı.', 'onay-tx': 'Makale onaylandı ve yayına alındı. Almanca, Arnavutça, Fransızca, Rusça ve Arapça versiyonları yarın sabah 08:47’de hazırlanıp yayına eklenecek.', duzelt: 'Düzeltme notunuz iletildi.', gorsel: 'Kapak görseli güncellendi.', sss: 'Soru onaylandı ve yayına alındı.', 'sss-hepsi': 'Tüm sorular onaylandı ve yayına alındı.' };
 const ERR = { gorsel: 'Görsel JPG, PNG veya WEBP olmalı.', boyut: 'Görsel en fazla 5 MB olabilir.', yukleme: 'Görsel yüklenemedi, tekrar deneyin.' };
 
 export default async function ApprovalPage({ searchParams }) {
@@ -28,6 +29,8 @@ export default async function ApprovalPage({ searchParams }) {
     .order('updated_at', { ascending: false })
     .limit(50);
   const posts = data || [];
+  const { data: fq } = await supabase.from('faq_items').select('id, locale, question, answer, topic').eq('review_status', 'doctor').order('sort');
+  const faqs = fq || [];
   const { data: qd } = await supabase
     .from('blog_posts')
     .select('id, title, locale, review_status, ai_tasks, translation_status')
@@ -46,7 +49,8 @@ export default async function ApprovalPage({ searchParams }) {
           <span className="eyebrow">Makaleler</span>
           <h1 className="h1">Onayınızı bekleyenler</h1>
           <div className="appr-counts">
-            <span className="chip chip--gold">Onay bekliyor: <b>{waiting.length}</b></span>
+            <span className="chip chip--gold">Makale onay bekliyor: <b>{waiting.length}</b></span>
+            <span className="chip chip--gold">Soru onay bekliyor: <b>{faqs.length}</b></span>
             <span className="chip chip--claude">Claude işlemi bekliyor: <b>{queued.length}</b></span>
           </div>
           <p className="muted">Makaleyi okuyun; uygunsa <b>Onayla ve yayınla</b>, değişiklik gerekiyorsa notunuzu yazıp <b>Düzeltme iste</b>’ye basın.</p>
@@ -104,6 +108,43 @@ export default async function ApprovalPage({ searchParams }) {
           ))}
         </div>
       )}
+
+      {faqs.length ? (
+        <section style={{ marginTop: 22 }}>
+          <div className="appr-faq-head">
+            <h2 className="h2">Sık sorulan sorular · onay bekleyen {faqs.length}</h2>
+            <form action={approveAllFaq}><button className="btn btn--gold" type="submit">Hepsini onayla ve yayınla</button></form>
+          </div>
+          <div className="appr-list">
+            {faqs.map((f) => (
+              <details key={f.id} className="card appr">
+                <summary>
+                  <div className="appr-sum">
+                    <strong className="appr-title">{f.question}</strong>
+                    <span className="muted appr-meta">{f.topic || 'Genel'} · {f.locale.toUpperCase()}</span>
+                  </div>
+                  <span className="chip chip--gold">Onay bekliyor</span>
+                </summary>
+                <div className="appr-body">
+                  <p className="appr-faq-a">{f.answer}</p>
+                  <div className="appr-actions">
+                    <form action={approveFaq}>
+                      <input type="hidden" name="id" value={f.id} />
+                      <button className="btn btn--gold" type="submit">Onayla ve yayınla</button>
+                    </form>
+                    <form action={changeFaq} className="appr-change">
+                      <input type="hidden" name="id" value={f.id} />
+                      <input className="inp" name="note" placeholder="Düzeltme notunuz" maxLength={2000} />
+                      <button className="btn btn--ghost" type="submit">Düzeltme iste</button>
+                    </form>
+                    <Link className="btn btn--ghost" href={`/admin/sss?dil=${f.locale}`}>Kendim düzenleyeyim</Link>
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="card" style={{ marginTop: 18 }}>
         <h2 className="h2">Claude işlemi bekleyenler <span className="muted" style={{ fontSize: 14, fontWeight: 500 }}>· her gün 08:47’de yapılır, sonra buraya onaya düşer</span></h2>
