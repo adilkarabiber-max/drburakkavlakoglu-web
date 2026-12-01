@@ -103,7 +103,7 @@ export default async function SiteLayout({ children, params }) {
     name: BRAND,
     url: SITE_URL,
     ...(phone ? { telephone: phone } : {}),
-    address: { '@type': 'PostalAddress', streetAddress: 'Vital Fulya Plaza, Teşvikiye Mh.', addressLocality: 'Şişli, İstanbul', addressCountry: 'TR' },
+    address: { '@type': 'PostalAddress', addressLocality: 'İstanbul', addressCountry: 'TR' },
     availableLanguage: ['tr', 'en', 'de', 'sq', 'fr', 'ru', 'ar'],
     ...(socialLinks.length ? { sameAs: socialLinks.map((k) => social[k]) } : {}),
   };
@@ -261,7 +261,7 @@ export default async function SiteLayout({ children, params }) {
               </div>
               <div className="stack">
                 <strong>{h.nav.contact}</strong>
-                <span className="ftr-text">{address}</span>
+                {address ? <span className="ftr-text">{address}</span> : null}
                 {phone ? <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> : null}
                 {email ? <a href={`mailto:${email}`}>{email}</a> : null}
               </div>

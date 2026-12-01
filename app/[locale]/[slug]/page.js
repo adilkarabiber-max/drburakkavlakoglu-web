@@ -182,7 +182,7 @@ export default async function SlugPage({ params, searchParams }) {
     '@type': 'Physician',
     name: 'Prof. Dr. Burak Kavlakoğlu',
     medicalSpecialty: ['Surgical', 'Oncologic'],
-    address: { '@type': 'PostalAddress', streetAddress: 'Vital Fulya Plaza, Teşvikiye Mh.', addressLocality: 'Şişli, İstanbul', addressCountry: 'TR' },
+    address: { '@type': 'PostalAddress', addressLocality: 'İstanbul', addressCountry: 'TR' },
   };
   return (
     <>

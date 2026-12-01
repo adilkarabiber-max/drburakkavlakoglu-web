@@ -701,10 +701,12 @@ export function ContactBlock({ h, fp, settings, headingTag = 'h2' }) {
             {h.contact.h1} <strong>{h.contact.h2}</strong>
           </H>
           <ul className="cinfo">
-            <li>
-              <span className="cinfo-icon"><Icon name="pin" size={18} /></span>
-              <span>{address}</span>
-            </li>
+            {address ? (
+              <li>
+                <span className="cinfo-icon"><Icon name="pin" size={18} /></span>
+                <span>{address}</span>
+              </li>
+            ) : null}
             {phone ? (
               <li>
                 <span className="cinfo-icon"><Icon name="phone" size={18} /></span>
@@ -792,7 +794,7 @@ export function ContactV({ locale, d, h, fp, settings, wa, headingTag = 'h2' }) 
             ))}
           </ul>
           <ul className="cinfo">
-            <li><Icon name="pin" size={16} /> <span>{address}</span></li>
+            {address ? <li><Icon name="pin" size={16} /> <span>{address}</span></li> : null}
             {phone ? <li><Icon name="phone" size={16} /> <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a></li> : null}
             {email ? <li><Icon name="mail" size={16} /> <a href={`mailto:${email}`}>{email}</a></li> : null}
           </ul>
