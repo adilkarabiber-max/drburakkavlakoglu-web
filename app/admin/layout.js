@@ -4,7 +4,7 @@ import './admin.css';
 const googleSans = localFont({ src: '../fonts/GoogleSans-Variable.woff', weight: '400 700', variable: '--font-gsans', display: 'swap' });
 
 export const metadata = {
-  title: 'Kavlakoğlu Yönetim Paneli',
+  title: 'Burak Kavlakoğlu Yönetim Paneli',
   robots: { index: false, follow: false },
   manifest: '/admin.webmanifest',
   appleWebApp: { capable: true, title: 'Kavlakoğlu', statusBarStyle: 'default' },
