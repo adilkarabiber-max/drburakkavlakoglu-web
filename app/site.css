@@ -1832,3 +1832,6 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 /* Page head grey band runs up behind the floating header (no white strip above) */
 .pagehead { margin-top: -76px; padding-top: 148px; }
 @media (max-width: 760px) { .pagehead { margin-top: -72px; padding-top: 128px; } }
+.faq-page { max-width: 880px; margin: 0 auto; }
+.faq-page > .tp-disc { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
+.faq-page .faq summary { font-size: 18px; }

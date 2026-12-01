@@ -156,7 +156,7 @@ export default async function SlugPage({ params, searchParams }) {
           </div>
         </section>
         <section className="sec">
-          <div className="wrap faq-wrap">
+          <div className="wrap faq-page">
             <div>
               {d.faq.items.map(([q, a]) => (
                 <details key={q} className="faq">
