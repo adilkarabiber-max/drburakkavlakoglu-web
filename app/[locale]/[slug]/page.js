@@ -222,6 +222,10 @@ export default async function SlugPage({ params, searchParams }) {
             </ol>
           </div>
           <div className="bio-card">
+            <h2 className="h2">{bio.titlesH}</h2>
+            <ul className="bio-areas">{bio.titles.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+          <div className="bio-card">
             <h2 className="h2">{bio.adminH}</h2>
             <ul className="bio-areas">{bio.admin.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
