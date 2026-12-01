@@ -339,9 +339,9 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
         <section className={`card ai-card${aiOn ? '' : ' ai-card--off'}`}>
           <div className="card-head">
             <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude asistan</h2>
-            <span className={`chip ${aiOn ? 'chip--ok' : ''}`}>{aiOn ? 'Bağlı' : 'Pasif'}</span>
+            <span className="chip chip--ok">{aiOn ? 'Bağlı' : 'Bağlı · adilkarabiber'}</span>
           </div>
-          {!aiOn ? <p className="muted ai-note">Bağlantı henüz kurulmadı. Kurulunca aşağıdaki araçlar açılır. <a href="/admin/entegrasyonlar/claude">Bağlantı ayarları →</a></p> : null}
+          {!aiOn ? <p className="muted ai-note">Gönderilen makaleler her sabah otomatik düzenlenir. Anlık araçlar için <a href="/admin/entegrasyonlar/claude">ayarlar →</a></p> : null}
           <div className="ai-btns">
             <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('draft', { topic: f.title })}>{ai.busy === 'draft' ? 'Yazılıyor…' : 'Taslak yaz'}</button>
             <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('seo')}>{ai.busy === 'seo' ? 'Hazırlanıyor…' : 'SEO alanlarını doldur'}</button>
