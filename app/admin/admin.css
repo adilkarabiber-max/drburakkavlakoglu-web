@@ -897,3 +897,15 @@ textarea.inp { resize: vertical; }
 .btn--claude.is-off img { filter: grayscale(1); opacity: .6; }
 .ai-start-row { display: grid; grid-template-columns: 2fr 1.3fr auto; gap: 10px; margin-top: 10px; }
 @media (max-width: 760px) { .ai-start-row { grid-template-columns: 1fr; } }
+
+/* Translation request */
+.tx-panel { margin-bottom: 18px; }
+.tx-form { display: grid; gap: 12px; }
+.tx-langs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tx-lang { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line, #dde5ec); border-radius: 999px; background: #fff; font-size: 13.5px; cursor: pointer; }
+.tx-lang:has(input:checked) { border-color: #006087; background: rgba(0, 96, 135, .07); }
+.tx-lang input { accent-color: #006087; }
+.tx-form .btn { justify-self: start; }
+.tx-list { margin-top: 14px; display: grid; gap: 8px; }
+.tx-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tx-list li { display: flex; align-items: center; gap: 8px; }

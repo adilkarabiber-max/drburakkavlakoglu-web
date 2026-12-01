@@ -139,3 +139,20 @@ export async function uploadBodyImage(formData) {
   if (error) return { error: 'Yükleme başarısız.' };
   return { url: supabase.storage.from('blog').getPublicUrl(path).data.publicUrl };
 }
+
+// Doctor writes Turkish → "Çeviriye gönder": the article is queued; SEO edit + translations are done by the team.
+const TX_LANGS = ['en', 'de', 'sq', 'fr', 'ru', 'ar'];
+export async function requestTranslation(formData) {
+  const { supabase } = await editor();
+  const id = String(formData.get('id') || '');
+  if (!/^[0-9a-f-]{36}$/i.test(id)) redirect('/admin/blog');
+  const cancel = formData.get('cancel') === '1';
+  const targets = formData.getAll('targets').map(String).filter((l) => TX_LANGS.includes(l));
+  const note = txt(formData.get('note'), 1000);
+  const upd = cancel
+    ? { translation_status: 'none', translation_requested_at: null }
+    : { translation_status: 'requested', translation_targets: targets.length ? targets : ['en'], translation_note: nul(note), translation_requested_at: new Date().toISOString() };
+  await supabase.from('blog_posts').update(upd).eq('id', id);
+  revalidatePath('/admin/blog');
+  redirect(`/admin/blog/${id}?ok=${cancel ? 'ceviri-iptal' : 'ceviri'}`);
+}
