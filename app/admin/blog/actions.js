@@ -78,6 +78,7 @@ export async function savePost(formData) {
   const when = toIso(String(formData.get('published_at') || ''));
   if (intent === 'publish') {
     row.status = 'published';
+    row.review_status = 'none';
     row.published_at = when || prev?.published_at || new Date().toISOString();
   } else if (intent === 'unpublish') {
     row.status = 'draft';
@@ -155,4 +156,29 @@ export async function requestTranslation(formData) {
   await supabase.from('blog_posts').update(upd).eq('id', id);
   revalidatePath('/admin/blog');
   redirect(`/admin/blog/${id}?ok=${cancel ? 'ceviri-iptal' : 'ceviri'}`);
+}
+
+// Simple form for the doctor: title + topic + plain text → draft waiting for review (SEO fields + translation done later)
+export async function submitArticle(formData) {
+  const { supabase, user } = await editor();
+  const title = txt(formData.get('title'), 160);
+  const body = String(formData.get('body') || '').replace(/\r\n?/g, '\n').trim().slice(0, 60000);
+  if (!title) redirect('/admin/blog/yaz?hata=baslik');
+  if (body.length < 50) redirect('/admin/blog/yaz?hata=metin');
+  const category = CATS.includes(formData.get('category')) ? formData.get('category') : null;
+  const slug = slugify(title, 'tr') || `makale-${Date.now().toString(36)}`;
+  const row = {
+    locale: 'tr', title, body, category, status: 'draft', author_id: user.id,
+    slug: `${slug}`.slice(0, 80),
+    review_status: 'submitted', submitted_at: new Date().toISOString(),
+    translation_note: nul(txt(formData.get('note'), 1000)),
+  };
+  let { error } = await supabase.from('blog_posts').insert(row);
+  if (error && error.code === '23505') {
+    row.slug = `${row.slug.slice(0, 72)}-${Date.now().toString(36).slice(-6)}`;
+    ({ error } = await supabase.from('blog_posts').insert(row));
+  }
+  if (error) redirect('/admin/blog/yaz?hata=kayit');
+  revalidatePath('/admin/blog');
+  redirect('/admin/blog/yaz?ok=1');
 }

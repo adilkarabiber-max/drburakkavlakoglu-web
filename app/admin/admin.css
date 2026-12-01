@@ -919,3 +919,20 @@ textarea.inp { resize: vertical; }
 .idea-list small { color: var(--muted); font-size: 12.5px; }
 .idea-list .btn { flex: none; }
 @media (max-width: 760px) { .idea-list { grid-template-columns: 1fr; } }
+.write-form { display: grid; gap: 22px; max-width: 900px; padding: 28px; }
+.write-l { display: grid; gap: 8px; font-weight: 600; font-size: 14px; }
+.write-l small { font-weight: 400; color: var(--muted, #6b7280); }
+.write-title { font-size: 20px; font-weight: 600; padding: 14px 16px; }
+.write-body { font-size: 16px; line-height: 1.7; padding: 16px; resize: vertical; min-height: 420px; font-family: inherit; }
+.write-cats { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.write-cats legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.write-cats label { cursor: pointer; }
+.write-cats input { position: absolute; opacity: 0; pointer-events: none; }
+.write-cats span { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(0,0,0,.12); font-size: 14px; background: #fff; }
+.write-cats input:checked + span { background: #006087; border-color: #006087; color: #fff; }
+.write-cats input:focus-visible + span { outline: 2px solid #006087; outline-offset: 2px; }
+.write-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.write-foot p { margin: 0; font-size: 13px; max-width: 520px; }
+.write-send { padding: 14px 28px; font-size: 16px; }
+.write-done { max-width: 640px; padding: 40px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.write-done-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }

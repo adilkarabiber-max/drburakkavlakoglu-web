@@ -23,7 +23,7 @@ export default async function BlogList({ searchParams }) {
   }
   const { data } = await supabase
     .from('blog_posts')
-    .select('id, locale, slug, title, excerpt, body, category, cover_url, cover_alt, meta_title, meta_description, focus_keyword, noindex, status, published_at, updated_at, translation_status')
+    .select('id, locale, slug, title, excerpt, body, category, cover_url, cover_alt, meta_title, meta_description, focus_keyword, noindex, status, published_at, updated_at, translation_status, review_status')
     .order('updated_at', { ascending: false })
     .limit(500);
   const now = Date.now();
@@ -51,7 +51,8 @@ export default async function BlogList({ searchParams }) {
           ) : (
             <span className="btn btn--claude is-off" aria-disabled="true" title="Claude bağlantısı henüz kurulmadı"><img src="/logos/int/claude.svg" alt="" width="18" height="18" />Claude ile makale ekle</span>
           )}
-          <Link href="/admin/blog/yeni" className="btn btn--gold">+ Yeni makale</Link>
+          <Link href="/admin/blog/yeni" className="btn btn--ghost">Gelişmiş editör</Link>
+          <Link href="/admin/blog/yaz" className="btn btn--gold">+ Makale yaz</Link>
         </div>
       </div>
       {sp.silindi ? <p className="note-ok" role="status">Yazı silindi.</p> : null}
@@ -60,7 +61,7 @@ export default async function BlogList({ searchParams }) {
       <div className="kpis">
         <div className="card kpi"><span className="kpi-top">Toplam makale</span><strong>{all.length}</strong><small>{Object.keys(LANG).filter((l) => all.some((p) => p.locale === l)).map((l) => `${l.toUpperCase()} ${all.filter((p) => p.locale === l).length}`).join(' · ') || '—'}</small></div>
         <div className="card kpi"><span className="kpi-top">Yayında</span><strong>{pub.length}</strong><small>{all.filter((p) => p.state === 'planned').length} zamanlanmış</small></div>
-        <div className="card kpi"><span className="kpi-top">Çeviri bekleyen</span><strong>{all.filter((p) => ['requested', 'in_progress'].includes(p.translation_status)).length}</strong><small>{all.filter((p) => p.state === 'draft').length} taslak</small></div>
+        <div className="card kpi"><span className="kpi-top">Onay / çeviri bekleyen</span><strong>{all.filter((p) => p.review_status === 'submitted' || ['requested', 'in_progress'].includes(p.translation_status)).length}</strong><small>{all.filter((p) => p.state === 'draft').length} taslak</small></div>
         <div className="card kpi"><span className="kpi-top">Ortalama SEO puanı</span><strong className={`score-num score-num--${avg >= 80 ? 'ok' : avg >= 50 ? 'warn' : 'bad'}`}>{all.length ? avg : '—'}</strong><small>100 üzerinden</small></div>
       </div>
 
@@ -86,7 +87,7 @@ export default async function BlogList({ searchParams }) {
                       <small className="muted" style={{ display: 'block' }}>/{p.locale}/blog/{p.slug}{p.category ? ` · ${CAT_LABEL[p.category]}` : ''}</small>
                     </td>
                     <td>{LANG[p.locale]}</td>
-                    <td><span className={`chip ${p.state === 'published' ? 'chip--ok' : p.state === 'planned' ? 'chip--gold' : ''}`}>{STATE[p.state]}</span>{p.translation_status === 'requested' || p.translation_status === 'in_progress' ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Çeviri bekliyor</span> : null}</td>
+                    <td><span className={`chip ${p.state === 'published' ? 'chip--ok' : p.state === 'planned' ? 'chip--gold' : ''}`}>{STATE[p.state]}</span>{p.review_status === 'submitted' ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Hocadan geldi · düzenlenecek</span> : null}{p.translation_status === 'requested' || p.translation_status === 'in_progress' ? <span className="chip chip--gold" style={{ marginLeft: 6 }}>Çeviri bekliyor</span> : null}</td>
                     <td className="muted" style={{ whiteSpace: 'nowrap' }}>{formatDate(p.state === 'draft' ? p.updated_at : p.published_at)}</td>
                     <td><span className={`score-pill score-pill--${p.sc.tone}`}>{p.sc.score}</span></td>
                   </tr>

@@ -231,41 +231,6 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
       </div>
 
       <aside className="blog-side">
-        <section className={`card ai-card${aiOn ? '' : ' ai-card--off'}`}>
-          <div className="card-head">
-            <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude asistan</h2>
-            <span className={`chip ${aiOn ? 'chip--ok' : ''}`}>{aiOn ? 'Bağlı' : 'Pasif'}</span>
-          </div>
-          {!aiOn ? <p className="muted ai-note">Bağlantı henüz kurulmadı. Kurulunca aşağıdaki araçlar açılır. <a href="/admin/entegrasyonlar/claude">Bağlantı ayarları →</a></p> : null}
-          <div className="ai-btns">
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('draft', { topic: f.title })}>{ai.busy === 'draft' ? 'Yazılıyor…' : 'Taslak yaz'}</button>
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('seo')}>{ai.busy === 'seo' ? 'Hazırlanıyor…' : 'SEO alanlarını doldur'}</button>
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !f.body.trim()} onClick={() => runAi('improve', { missing: sc.items.filter((i) => i.pts < i.max).map((i) => i.label) })}>{ai.busy === 'improve' ? 'Düzenleniyor…' : 'SEO puanını yükselt'}</button>
-          </div>
-          <div className="ai-sub">
-            <span>Seçili metin</span>
-            <div className="ai-chips">
-              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('short')}>Kısalt</button>
-              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('simple')}>Sadeleştir</button>
-              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('formal')}>Akıcı yap</button>
-            </div>
-          </div>
-          <div className="ai-sub">
-            <span>Diğer dillere çevir (taslak)</span>
-            <div className="ai-chips">
-              {Object.keys(LANG).filter((l) => l !== f.locale).map((l) => (
-                <label key={l} className={`ai-lang${tx.includes(l) ? ' on' : ''}`}>
-                  <input type="checkbox" disabled={!aiOn || !!ai.busy} checked={tx.includes(l)} onChange={(e) => setTx((o) => (e.target.checked ? [...o, l] : o.filter((x) => x !== l)))} />
-                  <Flag code={LANG_FLAG[l]} width={18} />{l.toUpperCase()}
-                </label>
-              ))}
-            </div>
-            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !tx.length || !f.body.trim()} onClick={() => runAi('translate', { targets: tx })}>{ai.busy === 'translate' ? 'Çevriliyor…' : 'Çevir'}</button>
-          </div>
-          {ai.msg ? <p className="note-ok" role="status">{ai.msg}</p> : null}
-          {ai.err ? <p className="form-error" role="alert">{ai.err}</p> : null}
-          <p className="hint">Claude’un yazdıkları otomatik yayınlanmaz; doktor onayından sonra yayınlayın.</p>
-        </section>
         <section className="card">
           <div className="card-head">
             <h2 className="h2">Yayın</h2>
@@ -370,6 +335,41 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
               <span>Kapak görselini kaldır</span>
             </label>
           ) : null}
+        </section>
+        <section className={`card ai-card${aiOn ? '' : ' ai-card--off'}`}>
+          <div className="card-head">
+            <h2 className="h2 ai-h"><img src="/logos/int/claude.svg" alt="" width="22" height="22" />Claude asistan</h2>
+            <span className={`chip ${aiOn ? 'chip--ok' : ''}`}>{aiOn ? 'Bağlı' : 'Pasif'}</span>
+          </div>
+          {!aiOn ? <p className="muted ai-note">Bağlantı henüz kurulmadı. Kurulunca aşağıdaki araçlar açılır. <a href="/admin/entegrasyonlar/claude">Bağlantı ayarları →</a></p> : null}
+          <div className="ai-btns">
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('draft', { topic: f.title })}>{ai.busy === 'draft' ? 'Yazılıyor…' : 'Taslak yaz'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy} onClick={() => runAi('seo')}>{ai.busy === 'seo' ? 'Hazırlanıyor…' : 'SEO alanlarını doldur'}</button>
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !f.body.trim()} onClick={() => runAi('improve', { missing: sc.items.filter((i) => i.pts < i.max).map((i) => i.label) })}>{ai.busy === 'improve' ? 'Düzenleniyor…' : 'SEO puanını yükselt'}</button>
+          </div>
+          <div className="ai-sub">
+            <span>Seçili metin</span>
+            <div className="ai-chips">
+              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('short')}>Kısalt</button>
+              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('simple')}>Sadeleştir</button>
+              <button type="button" disabled={!aiOn || !!ai.busy} onClick={() => rewriteSel('formal')}>Akıcı yap</button>
+            </div>
+          </div>
+          <div className="ai-sub">
+            <span>Diğer dillere çevir (taslak)</span>
+            <div className="ai-chips">
+              {Object.keys(LANG).filter((l) => l !== f.locale).map((l) => (
+                <label key={l} className={`ai-lang${tx.includes(l) ? ' on' : ''}`}>
+                  <input type="checkbox" disabled={!aiOn || !!ai.busy} checked={tx.includes(l)} onChange={(e) => setTx((o) => (e.target.checked ? [...o, l] : o.filter((x) => x !== l)))} />
+                  <Flag code={LANG_FLAG[l]} width={18} />{l.toUpperCase()}
+                </label>
+              ))}
+            </div>
+            <button type="button" className="btn btn--ghost" disabled={!aiOn || !!ai.busy || !tx.length || !f.body.trim()} onClick={() => runAi('translate', { targets: tx })}>{ai.busy === 'translate' ? 'Çevriliyor…' : 'Çevir'}</button>
+          </div>
+          {ai.msg ? <p className="note-ok" role="status">{ai.msg}</p> : null}
+          {ai.err ? <p className="form-error" role="alert">{ai.err}</p> : null}
+          <p className="hint">Claude’un yazdıkları otomatik yayınlanmaz; doktor onayından sonra yayınlayın.</p>
         </section>
       </aside>
     </form>
