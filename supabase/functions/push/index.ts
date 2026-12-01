@@ -110,6 +110,17 @@ Deno.serve(async (req) => {
         });
         return json({ ok: true, ...r });
       }
+      if (body.type === 'faq') {
+        const { count } = await db.from('faq_items').select('id', { count: 'exact', head: true }).eq('review_status', 'doctor');
+        if (!count) return json({ ok: false });
+        const r = await deliver(await staffSubs('articles'), {
+          title: 'Sık sorulan sorular onayınızı bekliyor',
+          body: `${count} yeni soru-cevap onay bekliyor`,
+          url: '/admin/onay',
+          tag: 'faq-review',
+        });
+        return json({ ok: true, ...r });
+      }
       if (body.type === 'due') {
         const now = new Date();
         const { data: due } = await db

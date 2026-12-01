@@ -63,11 +63,13 @@ export default async function ApprovalPage({ searchParams }) {
         <div className="card empty-card"><p className="muted">Şu an onay bekleyen makale yok.</p></div>
       ) : (
         <div className="appr-list">
+          <h2 className="h2" style={{ margin: '6px 0 2px' }}>Makaleler · {waiting.length} makale onay bekliyor</h2>
           {waiting.map((p) => (
             <details key={p.id} className="card appr">
               <summary>
                 {p.cover_url ? <img className="appr-thumb" src={p.cover_url} alt="" /> : <span className="appr-thumb appr-thumb--empty" aria-hidden="true" />}
                 <div className="appr-sum">
+                  <span className="appr-type">Makale</span>
                   <strong className="appr-title">{p.title}</strong>
                   <span className="muted appr-meta">{CAT[p.category] || 'Genel'} · {p.locale.toUpperCase()} · {words(p.body)} kelime · {fmt(p.updated_at)}</span>
                 </div>
@@ -112,7 +114,7 @@ export default async function ApprovalPage({ searchParams }) {
       {faqs.length ? (
         <section style={{ marginTop: 22 }}>
           <div className="appr-faq-head">
-            <h2 className="h2">Sık sorulan sorular · onay bekleyen {faqs.length}</h2>
+            <h2 className="h2">Sık sorulan sorular · {faqs.length} soru onay bekliyor</h2>
             <form action={approveAllFaq}><button className="btn btn--gold" type="submit">Hepsini onayla ve yayınla</button></form>
           </div>
           <div className="appr-list">
@@ -120,6 +122,7 @@ export default async function ApprovalPage({ searchParams }) {
               <details key={f.id} className="card appr">
                 <summary>
                   <div className="appr-sum">
+                    <span className="appr-type appr-type--faq">Sık sorulan soru</span>
                     <strong className="appr-title">{f.question}</strong>
                     <span className="muted appr-meta">{f.topic || 'Genel'} · {f.locale.toUpperCase()}</span>
                   </div>

@@ -1018,3 +1018,5 @@ textarea.inp { resize: vertical; }
   .fbar-tog { flex: 1 1 calc(50% - 6px); min-width: 0; height: 38px; padding: 0 10px; font-size: 13px; }
   .fbar-end { flex: 1 1 100%; justify-content: space-between; padding: 2px 4px 0; }
 }
+.appr-type { display: inline-block; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; background: #E6F1F5; color: #00445F; }
+.appr-type--faq { background: #EDE7F8; color: #4B2E83; }
