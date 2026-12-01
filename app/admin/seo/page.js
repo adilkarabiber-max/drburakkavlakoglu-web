@@ -390,7 +390,7 @@ export default async function Seo({ searchParams }) {
             <ul className="evlist">
               <li style={{ gridTemplateColumns: '1fr auto' }}><span><strong>Site haritası</strong><small>{SITE_URL}/sitemap.xml · {stats.total - all.filter((p) => p.o.noindex && !p.off).length} adres</small></span><a className="btn btn--ghost btn--sm" href="/sitemap.xml" target="_blank" rel="noopener noreferrer">Aç ↗</a></li>
               <li style={{ gridTemplateColumns: '1fr auto' }}><span><strong>robots.txt</strong><small>/admin, /api ve bakım sayfası engelli</small></span><a className="btn btn--ghost btn--sm" href="/robots.txt" target="_blank" rel="noopener noreferrer">Aç ↗</a></li>
-              <li style={{ gridTemplateColumns: '1fr auto' }}><span><strong>Search Console</strong><small>{cfg.tracking?.gsc ? 'Doğrulama kodu ekli' : 'Henüz bağlı değil'}</small></span><Link className="btn btn--ghost btn--sm" href="/admin/entegrasyonlar/search-console">Ayarla</Link></li>
+              <li style={{ gridTemplateColumns: '1fr auto' }}><span><strong>Search Console</strong><small>Bağlı · HTML dosyasıyla doğrulandı</small></span><Link className="btn btn--ghost btn--sm" href="/admin/entegrasyonlar/search-console">Ayarla</Link></li>
               <li style={{ gridTemplateColumns: '1fr auto' }}><span><strong>Site dilleri</strong><small>{enabled.map((l) => LANG[l]).join(', ')}</small></span>{isAdmin(profile.role) ? <Link className="btn btn--ghost btn--sm" href="/admin/ayarlar#diller">Ayarla</Link> : <span />}</li>
             </ul>
           </section>
