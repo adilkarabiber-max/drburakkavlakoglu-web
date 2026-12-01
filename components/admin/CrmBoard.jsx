@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { moveLead } from '@/app/admin/crm/actions';
 import ContactButtons from '@/components/admin/ContactButtons';
@@ -12,6 +12,21 @@ export default function CrmBoard({ columns, options, cards: initial }) {
   const [over, setOver] = useState(null);
   const [error, setError] = useState('');
   const [, start] = useTransition();
+  const boardRef = useRef(null);
+  const [cur, setCur] = useState(columns[0]?.key);
+  const jump = (key) => {
+    const el = boardRef.current?.querySelector(`[data-col="${key}"]`);
+    if (el && boardRef.current) boardRef.current.scrollTo({ left: el.offsetLeft - boardRef.current.offsetLeft - 14, behavior: 'smooth' });
+    setCur(key);
+  };
+  const onScroll = () => {
+    const b = boardRef.current;
+    if (!b) return;
+    const cols = [...b.querySelectorAll('[data-col]')];
+    const mid = b.scrollLeft + b.clientWidth / 3;
+    const hit = cols.find((c) => c.offsetLeft - b.offsetLeft + c.offsetWidth > mid);
+    if (hit && hit.dataset.col !== cur) setCur(hit.dataset.col);
+  };
 
   const move = (id, status) => {
     const prev = cards;
@@ -31,12 +46,20 @@ export default function CrmBoard({ columns, options, cards: initial }) {
   return (
     <>
       {error ? <p className="form-error" role="alert">{error}</p> : null}
-      <div className="board">
+      <nav className="board-strip" aria-label="Aşamalar">
+        {columns.map((col) => (
+          <button key={col.key} type="button" className={col.key === cur ? 'on' : ''} onClick={() => jump(col.key)}>
+            <span className="col-dot" style={{ background: col.fg }} />{col.label}<b>{cards.filter((c) => c.status === col.key).length}</b>
+          </button>
+        ))}
+      </nav>
+      <div className="board" ref={boardRef} onScroll={onScroll}>
         {columns.map((col) => {
           const list = cards.filter((c) => c.status === col.key);
           return (
             <section
               key={col.key}
+              data-col={col.key}
               className={`col${over === col.key ? ' col--over' : ''}`}
               onDragOver={(e) => { e.preventDefault(); setOver(col.key); }}
               onDragLeave={() => setOver((o) => (o === col.key ? null : o))}
