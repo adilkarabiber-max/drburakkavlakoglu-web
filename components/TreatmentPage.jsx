@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Icon from '@/components/Icon';
 import HeroForm from '@/components/HeroForm';
 import { ReviewChips } from '@/components/TrustChips';
-import { Testimonials, HeroLines } from '@/components/Sections';
+import { Testimonials } from '@/components/Sections';
 import HeroSlides from '@/components/HeroSlides';
 import { CATEGORY_KEYS } from '@/lib/i18n';
 import { TREATMENTS, TL, FACT_ICONS, FACT_KEYS, treatmentHref } from '@/lib/treatments';
@@ -44,8 +44,8 @@ export default function TreatmentPage({ k, locale, d, h, fp, settings, proc }) {
   return (
     <>
       {/* Hero */}
-      <section className={photo ? 'hero tp-hero hero--photo' : 'hero tp-hero'}>
-        <div className="hero-media" aria-hidden="true">{photo ? <HeroSlides slides={[{ url: photo, focus: 'center' }]} /> : <HeroLines />}</div>
+      <section className={photo ? 'hero tp-hero hero--photo' : 'hero tp-hero hero--photo hero--banner'}>
+        <div className="hero-media" aria-hidden="true">{photo ? <HeroSlides slides={[{ url: photo, focus: 'center' }]} /> : <img src="/img/hero-banner.webp" alt="" />}</div>
         <div className="hero-shade" aria-hidden="true" />
         <div className="wrap hero-in">
           <div className="hero-copy tp-hero-copy">
