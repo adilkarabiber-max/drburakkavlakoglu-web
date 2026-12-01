@@ -909,3 +909,13 @@ textarea.inp { resize: vertical; }
 .tx-list { margin-top: 14px; display: grid; gap: 8px; }
 .tx-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .tx-list li { display: flex; align-items: center; gap: 8px; }
+
+/* Article ideas */
+.ideas { margin-bottom: 18px; }
+.idea-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.idea-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-soft, #e8eef3); border-radius: 14px; background: #fff; }
+.idea-list li > div { display: grid; gap: 2px; min-width: 0; }
+.idea-list strong { font-size: 14.5px; }
+.idea-list small { color: var(--muted); font-size: 12.5px; }
+.idea-list .btn { flex: none; }
+@media (max-width: 760px) { .idea-list { grid-template-columns: 1fr; } }

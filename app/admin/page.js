@@ -11,6 +11,7 @@ import { countryName } from '@/lib/audiences';
 import { CHANNELS, channelLabel } from '@/lib/traffic';
 import { buildTasks, TASK_LABEL } from '@/lib/tasks';
 import ContactButtons from '@/components/admin/ContactButtons';
+import { articleIdeas } from '@/lib/article-ideas';
 import NotifyBanner from '@/components/admin/NotifyBanner';
 import { Glyph, SiteIcon } from '@/components/admin/SourceIcon';
 import { getStaff, canSeeLeads, STATUS, STATUS_KEYS, formatDate, CAT_LABEL, EVENT, FORM_LABEL, initials, timeAgo } from '@/lib/admin';
@@ -53,6 +54,11 @@ export default async function Dashboard({ searchParams }) {
 
   const R = { p_from: fromTs.toISOString(), p_to: toTs.toISOString() };
   const top = (dim, type = 'page_view') => supabase.rpc('site_stats_top', { ...R, p_dim: dim, p_type: type });
+  const [{ data: ideaPosts }, { data: kwRow }] = await Promise.all([
+    supabase.from('blog_posts').select('locale, title, meta_title, focus_keyword'),
+    supabase.from('site_settings').select('value').eq('key', 'seo_keywords').maybeSingle(),
+  ]);
+  const ideas = articleIdeas(kwRow?.value?.groups, ideaPosts || [], 8);
   const [daily, topPages, waPages, recentEv, statusRes, periodRes, recentRes, totals, geoC, geoCity, devs, refs, live] = await Promise.all([
     supabase.rpc('site_stats_daily', R),
     top('path'),
@@ -163,6 +169,29 @@ export default async function Dashboard({ searchParams }) {
         ))}
       </div>
 
+
+      {ideas.length ? (
+        <section className="card ideas">
+          <div className="card-head">
+            <div>
+              <h2 className="h2">Makale önerileri</h2>
+              <p className="muted" style={{ margin: 0 }}>Henüz makalesi olmayan anahtar kelimeler. Türkçe öncelikli, aylık arama hacmine göre.</p>
+            </div>
+            <Link href="/admin/seo" className="btn btn--ghost">Tüm anahtar kelimeler</Link>
+          </div>
+          <ul className="idea-list">
+            {ideas.map((x) => (
+              <li key={`${x.locale}-${x.kw}`}>
+                <div>
+                  <strong>{x.kw}</strong>
+                  <small>{x.locale === 'tr' ? 'Türkçe' : 'İngilizce'}{x.volume ? ` · ${x.volume.toLocaleString('tr-TR')} aylık arama` : ''}{x.partial ? ' · Kısmen işleniyor' : ''}</small>
+                </div>
+                <Link className="btn btn--primary btn--sm" href={`/admin/blog/yeni?dil=${x.locale}&kw=${encodeURIComponent(x.kw)}${x.category ? `&kat=${x.category}` : ''}`}>Makale ekle</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <div className="two">
         <section className="card">
