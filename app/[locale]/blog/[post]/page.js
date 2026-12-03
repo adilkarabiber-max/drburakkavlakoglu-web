@@ -7,6 +7,9 @@ import { localeConfig } from '@/lib/site-config';
 import { getPost, relatedPosts, BLOG_TEXT, RELATED_H, readingMinutes } from '@/lib/blog';
 import { treatmentHref } from '@/lib/treatments';
 import Markdown from '@/components/Markdown';
+import Icon from '@/components/Icon';
+import { procHref, PL } from '@/lib/procedures';
+import { treatmentsForPost, TREAT_H } from '@/lib/blog-treatments';
 import { HeroLines, formProps } from '@/components/Sections';
 import HeroForm from '@/components/HeroForm';
 import { getHome, residenceOptions } from '@/lib/home-content';
@@ -44,6 +47,10 @@ export default async function BlogPost({ params }) {
   const updated = p.updated_at && new Date(p.updated_at) - new Date(p.published_at) > 86400000;
   const fp = formProps(locale, d, getHome(locale), residenceOptions(locale));
   const more = await relatedPosts(p, 3);
+  const pl = PL[locale] || PL.en;
+  const treats = treatmentsForPost(p, 2);
+  // Category overview card: the post's category, else the category of the best-matching procedure
+  const treatCat = [p.category, treats[0]?.cat].find((c) => c && d.treatments?.[c]) || null;
   const cat = p.category && d.treatments?.[p.category] ? { name: d.treatments[p.category].n, href: treatmentHref(locale, p.category) } : null;
   const url = `${SITE_URL}/${locale}/blog/${p.slug}`;
   const ld = {
@@ -99,6 +106,25 @@ export default async function BlogPost({ params }) {
           {p.cover_url ? <img className="blog-cover" src={p.cover_url} alt={p.cover_alt || ''} /> : null}
           {p.excerpt ? <p className="blog-excerpt">{p.excerpt}</p> : null}
           <Markdown source={p.body} className="prose blog-prose" />
+          {treats.length || treatCat ? (
+            <aside className="blog-treat stack-lg" aria-label={TREAT_H[locale] || TREAT_H.en}>
+              <h2 className="h3">{TREAT_H[locale] || TREAT_H.en}</h2>
+              <div className="tp-procs">
+                {treats.map(({ cat: c, key, p: pr }) => (
+                  <Link key={key} href={procHref(locale, c, key)} className="tp-proc">
+                    <strong>{pr[locale]?.name || pr.en?.name}</strong>
+                    <span className="tp-proc-more">{pl.more} <Icon name="arrow" size={15} /></span>
+                  </Link>
+                ))}
+                {treatCat ? (
+                  <Link href={treatmentHref(locale, treatCat)} className="tp-proc">
+                    <strong>{d.treatments[treatCat].n}</strong>
+                    <span className="tp-proc-more">{pl.overview} <Icon name="arrow" size={15} /></span>
+                  </Link>
+                ) : null}
+              </div>
+            </aside>
+          ) : null}
           <Link href={`/${locale}/blog`} className="blog-back">← {t.back}</Link>
         </div>
       </article>
