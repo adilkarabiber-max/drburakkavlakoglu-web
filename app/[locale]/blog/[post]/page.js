@@ -4,7 +4,7 @@ import { isLocale, getDict, SITE_URL } from '@/lib/i18n';
 import { getSettings } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
 import { localeConfig } from '@/lib/site-config';
-import { getPost, listPosts, BLOG_TEXT, readingMinutes } from '@/lib/blog';
+import { getPost, relatedPosts, BLOG_TEXT, RELATED_H, readingMinutes } from '@/lib/blog';
 import { treatmentHref } from '@/lib/treatments';
 import Markdown from '@/components/Markdown';
 import { HeroLines, formProps } from '@/components/Sections';
@@ -43,7 +43,7 @@ export default async function BlogPost({ params }) {
   const fmt = new Intl.DateTimeFormat(t.date, { dateStyle: 'long', timeZone: 'Europe/Istanbul' });
   const updated = p.updated_at && new Date(p.updated_at) - new Date(p.published_at) > 86400000;
   const fp = formProps(locale, d, getHome(locale), residenceOptions(locale));
-  const more = (await listPosts(locale, 4)).filter((x) => x.slug !== p.slug).slice(0, 3);
+  const more = await relatedPosts(p, 3);
   const cat = p.category && d.treatments?.[p.category] ? { name: d.treatments[p.category].n, href: treatmentHref(locale, p.category) } : null;
   const url = `${SITE_URL}/${locale}/blog/${p.slug}`;
   const ld = {
@@ -117,6 +117,7 @@ export default async function BlogPost({ params }) {
       {more.length ? (
         <section className="sec">
           <div className="wrap">
+            <h2 className="h2">{RELATED_H[locale] || RELATED_H.en}</h2>
             <div className="blog-grid">
               {more.map((x) => (
                 <Link key={x.id} href={`/${locale}/blog/${x.slug}`} className="blog-card">
