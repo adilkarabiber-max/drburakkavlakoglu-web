@@ -98,11 +98,12 @@ export function HeroLines() {
   );
 }
 
-const HERO_DEFAULT_SLIDES = [
-  { url: '/img/media/ameliyathane-ekip.webp', focus: '50% 80%', focusM: '50% 30%' },
-  { url: '/img/media/dimer-diabetes-2024-panel.webp', focus: '50% 70%', focusM: '50% 55%' },
-  { url: '/img/media/ibc-oxford-oturum.webp', focus: '50% 34%', focusM: '50% 48%' },
-  { url: '/img/media/ibc-turkiye-summit-2025.webp', focus: '50% 41%', focusM: '50% 52%' },
+// Built-in banner: fixed collage of congress / operating-room photos in the same banner box
+const HERO_COLLAGE = [
+  { f: 'ameliyathane-ekip', focus: '58% 45%' },
+  { f: 'ibc-oxford-roportaj', focus: '50% 30%' },
+  { f: 'ibc-turkiye-summit-2025', focus: '50% 45%' },
+  { f: 'dimer-diabetes-2024-panel', focus: '50% 60%' },
 ];
 
 export function Hero({ d, h, fp, settings }) {
@@ -111,7 +112,8 @@ export function Hero({ d, h, fp, settings }) {
   const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '/img/hero-banner.webp';
   const custom = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
   // No slides chosen in the panel → built-in photo set (operating room, congresses) in the same banner box
-  const slides = custom.length || video || image !== '/img/hero-banner.webp' ? custom : HERO_DEFAULT_SLIDES;
+  const slides = custom;
+  const collage = !custom.length && !video && image === '/img/hero-banner.webp';
   return (
     <section className={video || slides.length || image ? `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}` : 'hero'}>
       <div className="hero-media" aria-hidden="true">
@@ -121,6 +123,12 @@ export function Hero({ d, h, fp, settings }) {
           </video>
         ) : slides.length ? (
           <HeroSlides slides={slides} />
+        ) : collage ? (
+          <div className="hero-collage">
+            {HERO_COLLAGE.map((x, k) => (
+              <img key={x.f} src={`/img/media/${x.f}-sm.webp`} alt="" style={{ objectPosition: x.focus }} loading={k < 2 ? 'eager' : 'lazy'} fetchPriority={k === 0 ? 'high' : 'auto'} decoding="async" />
+            ))}
+          </div>
         ) : image ? (
           <img src={image} alt="" />
         ) : (
