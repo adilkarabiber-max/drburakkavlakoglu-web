@@ -1897,16 +1897,16 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
 .hero-media .hero-blend { position: absolute; inset: 0; overflow: hidden; background: #F7F9FC; }
 .hero-blend .hb { position: absolute; top: 0; bottom: 0; margin: 0; }
 .hero-blend .hb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-blend .hb-a { left: 0; width: 46%; z-index: 1; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 100%); mask-image: linear-gradient(90deg, #000 62%, transparent 100%); }
+.hero-blend .hb-a { left: 0; width: 44%; z-index: 1; -webkit-mask-image: linear-gradient(90deg, #000 68%, transparent 100%); mask-image: linear-gradient(90deg, #000 68%, transparent 100%); }
 .hero-blend .hb-c { right: 0; width: 46%; z-index: 1; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
-.hero-blend .hb-b { left: 28%; width: 36%; z-index: 2; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); }
-.hero-blend .hb-a img { object-position: 62% 62%; }
+.hero-blend .hb-b { left: 31%; width: 34%; z-index: 2; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); }
+.hero-blend .hb-a img { object-position: 50% 30%; }
 .hero-blend .hb-b img { object-position: 62% 25%; }
 .hero-blend .hb-c img { object-position: 50% 45%; }
 @media (max-width: 640px) {
   .hero-blend .hb-a { width: 64%; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
   .hero-blend .hb-b { left: auto; right: 0; width: 62%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%); mask-image: linear-gradient(90deg, transparent 0%, #000 42%); }
   .hero-blend .hb-c { display: none; }
-  .hero-blend .hb-a img { object-position: 58% 70%; }
+  .hero-blend .hb-a img { object-position: 62% 30%; }
   .hero-blend .hb-b img { object-position: 70% 20%; }
 }

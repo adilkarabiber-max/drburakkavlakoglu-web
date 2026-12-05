@@ -116,7 +116,7 @@ export function Hero({ d, h, fp, settings }) {
           <HeroSlides slides={slides} />
         ) : blend ? (
           <div className="hero-blend">
-            <figure className="hb hb-a"><img src="/img/media/ameliyathane-ekip.webp" alt="" fetchPriority="high" decoding="async" /></figure>
+            <figure className="hb hb-a"><img src="/img/media/kongre-sunumu.webp" alt="" fetchPriority="high" decoding="async" /></figure>
             <figure className="hb hb-c"><img src="/img/media/ibc-turkiye-summit-2025.webp" alt="" loading="lazy" decoding="async" /></figure>
             <figure className="hb hb-b"><img src="/img/media/ibc-oxford-roportaj.webp" alt="" decoding="async" /></figure>
           </div>
