@@ -1706,7 +1706,7 @@ html, body { overflow-x: clip; }
 }
 
 /* Home banner hero: doctor clear at top, veil only behind the text */
-.hero--banner .hero-media img { object-position: 42% 18%; }
+.hero--banner .hero-media img { object-position: 42% 0%; }
 .hero--banner .hero-shade { background: linear-gradient(180deg, rgba(247,249,252,0) 0%, rgba(247,249,252,0) 38%, rgba(247,249,252,.82) 60%, rgba(247,249,252,.97) 78%, #F7F9FC 100%) !important; }
 .hero--banner .hero-in { align-items: end; }
 .hero--banner .hero-copy { padding-top: 300px; }
