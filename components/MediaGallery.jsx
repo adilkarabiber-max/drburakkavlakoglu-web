@@ -34,7 +34,6 @@ export default function MediaGallery({ groups, t }) {
                   <button type="button" onClick={() => setOpen(i)} aria-label={x.caption}>
                     <img src={x.thumb} alt={x.caption} loading="lazy" decoding="async" />
                   </button>
-                  <span className="media-cap">{x.caption}</span>
                 </li>
               );
             })}
@@ -45,7 +44,7 @@ export default function MediaGallery({ groups, t }) {
         <div className="bag-lb media-lb" role="dialog" aria-modal="true" aria-label={cur.caption} onClick={() => setOpen(-1)}>
           <figure onClick={(e) => e.stopPropagation()}>
             <img src={cur.src} alt={cur.caption} />
-            <figcaption>{cur.caption} <span>{open + 1} / {n}</span></figcaption>
+            <figcaption><span>{open + 1} / {n}</span></figcaption>
           </figure>
           <button type="button" className="bag-lb-x" onClick={() => setOpen(-1)} aria-label={t.close}>×</button>
           <button type="button" className="bag-lb-p" onClick={(e) => { e.stopPropagation(); setOpen((i) => (i - 1 + n) % n); }} aria-label={t.prev}>‹</button>
