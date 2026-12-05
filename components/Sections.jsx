@@ -850,7 +850,6 @@ export function MediaTeaser({ locale }) {
             <li key={x.f}>
               <Link href={href}>
                 <img src={`/img/media/${x.f}-sm.webp`} alt={x[locale] || x.en} loading="lazy" decoding="async" />
-                <span>{x[locale] || x.en}</span>
               </Link>
             </li>
           ))}
