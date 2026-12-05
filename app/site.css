@@ -1892,18 +1892,21 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
   .media-teaser li { flex: 0 0 68%; scroll-snap-align: start; }
 }
 
-/* Banner: soft-blended photo collage. Two photos of the doctor fill the free area left of the
-   enquiry form and dissolve into each other and into the page (no hard seams, nothing behind the form). */
-.hero-media .hero-blend { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 1280px); transform: translateX(-50%); overflow: hidden; }
+/* Banner: soft-blended photo collage across the full screen width. The doctor's two photos sit in the
+   free area left of the enquiry form (positions follow the centred content column); the area behind and
+   right of the form is a soft, blurred continuation so the banner fills the screen without hard seams. */
+.hero-media .hero-blend { position: absolute; inset: 0; width: auto; transform: none; overflow: hidden; --g: max(0px, calc((100% - 1280px) / 2)); --w: min(100%, 1280px); }
 .hero-blend .hb { position: absolute; top: 0; bottom: 0; margin: 0; }
 .hero-blend .hb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-blend .hb-c { display: none; }
-.hero-blend .hb-a { left: 0; width: 38%; z-index: 1; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 72%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 72%, transparent 100%); }
-.hero-blend .hb-b { left: 25%; width: 36%; z-index: 2; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 66%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 66%, transparent 100%); }
+.hero-blend .hb-a { left: 0; width: calc(var(--g) + var(--w) * .38); z-index: 1; -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%); mask-image: linear-gradient(90deg, #000 72%, transparent 100%); }
+.hero-blend .hb-b { left: calc(var(--g) + var(--w) * .25); width: calc(var(--w) * .36); z-index: 2; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 66%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 66%, transparent 100%); }
+.hero-blend .hb-c { left: calc(var(--g) + var(--w) * .5); right: 0; z-index: 1; opacity: .75; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%); mask-image: linear-gradient(90deg, transparent 0%, #000 25%); }
+.hero-blend .hb-c img { filter: blur(22px) saturate(1.1); transform: scale(1.12); object-position: 30% 40%; }
 .hero-blend .hb-a img { object-position: 35% 30%; }
 .hero-blend .hb-b img { object-position: 70% 30%; }
 @media (max-width: 1000px) {
-  .hero-blend .hb-a { left: 0; width: 56%; -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%); mask-image: linear-gradient(90deg, #000 60%, transparent 100%); }
+  .hero-blend .hb-c { display: none; }
+  .hero-blend .hb-a { width: 56%; -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%); mask-image: linear-gradient(90deg, #000 60%, transparent 100%); }
   .hero-blend .hb-b { left: auto; right: 0; width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%); mask-image: linear-gradient(90deg, transparent 0%, #000 40%); }
 }
 @media (max-width: 640px) {
