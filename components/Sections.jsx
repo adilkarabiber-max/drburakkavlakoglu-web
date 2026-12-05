@@ -103,10 +103,10 @@ export function Hero({ d, h, fp, settings }) {
   const video = typeof media.video_url === 'string' && media.video_url.startsWith('https://') ? media.video_url : '';
   const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '/img/hero-banner.webp';
   const slides = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
-  // Nothing chosen in the panel → built-in soft-blended collage (same banner box)
-  const blend = !video && !slides.length && image === '/img/hero-banner.webp';
+  // Nothing chosen in the panel → cut-out portrait (no background) on the page's light background
+  const cutout = !video && !slides.length && image === '/img/hero-banner.webp';
   return (
-    <section className={video || slides.length || image ? `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}` : 'hero'}>
+    <section className={cutout ? 'hero hero--cutout' : `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}`}>
       <div className="hero-media" aria-hidden="true">
         {video ? (
           <video autoPlay muted loop playsInline poster={media.poster_url || slides[0]?.url || image || undefined}>
@@ -114,14 +114,7 @@ export function Hero({ d, h, fp, settings }) {
           </video>
         ) : slides.length ? (
           <HeroSlides slides={slides} />
-        ) : blend ? (
-          <div className="hero-blend">
-            <figure className="hb hb-d"><img src="/img/media/cerrahi-egitim-merkezi-sm.webp" alt="" loading="lazy" decoding="async" /></figure>
-            <figure className="hb hb-a"><img src="/img/media/cerrahi-egitim-merkezi.webp" alt="" fetchPriority="high" decoding="async" /></figure>
-            <figure className="hb hb-c"><img src="/img/media/oxford-christ-church-sm.webp" alt="" loading="lazy" decoding="async" /></figure>
-            <figure className="hb hb-b"><img src="/img/media/oxford-christ-church.webp" alt="" decoding="async" /></figure>
-          </div>
-        ) : image ? (
+        ) : image && !cutout ? (
           <img src={image} alt="" />
         ) : (
           <HeroLines />
@@ -130,6 +123,9 @@ export function Hero({ d, h, fp, settings }) {
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-in">
         <div className="hero-copy">
+          {cutout ? (
+            <figure className="hero-cut"><img src="/img/doctor-hero.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="800" height="800" fetchPriority="high" /></figure>
+          ) : null}
           {!(video || slides.length || image) ? (
             <figure className="hero-portrait hero-portrait--banner"><img src="/img/hero-banner.webp" alt="Prof. Dr. Burak Kavlakoğlu ve ameliyat ekibi" width="410" height="250" fetchPriority="high" /></figure>
           ) : null}
