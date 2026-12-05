@@ -103,6 +103,8 @@ export function Hero({ d, h, fp, settings }) {
   const video = typeof media.video_url === 'string' && media.video_url.startsWith('https://') ? media.video_url : '';
   const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '/img/hero-banner.webp';
   const slides = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
+  // Nothing chosen in the panel → built-in soft-blended collage (same banner box)
+  const blend = !video && !slides.length && image === '/img/hero-banner.webp';
   return (
     <section className={video || slides.length || image ? `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}` : 'hero'}>
       <div className="hero-media" aria-hidden="true">
@@ -112,6 +114,12 @@ export function Hero({ d, h, fp, settings }) {
           </video>
         ) : slides.length ? (
           <HeroSlides slides={slides} />
+        ) : blend ? (
+          <div className="hero-blend">
+            <figure className="hb hb-a"><img src="/img/media/ameliyathane-ekip.webp" alt="" fetchPriority="high" decoding="async" /></figure>
+            <figure className="hb hb-c"><img src="/img/media/ibc-turkiye-summit-2025.webp" alt="" loading="lazy" decoding="async" /></figure>
+            <figure className="hb hb-b"><img src="/img/media/ibc-oxford-roportaj.webp" alt="" decoding="async" /></figure>
+          </div>
         ) : image ? (
           <img src={image} alt="" />
         ) : (
