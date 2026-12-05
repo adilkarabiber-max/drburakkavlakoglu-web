@@ -98,22 +98,11 @@ export function HeroLines() {
   );
 }
 
-// Built-in banner: fixed collage of congress / operating-room photos in the same banner box
-const HERO_COLLAGE = [
-  { f: 'ameliyathane-ekip', focus: '58% 45%' },
-  { f: 'ibc-oxford-roportaj', focus: '50% 30%' },
-  { f: 'ibc-turkiye-summit-2025', focus: '50% 45%' },
-  { f: 'dimer-diabetes-2024-panel', focus: '50% 60%' },
-];
-
 export function Hero({ d, h, fp, settings }) {
   const media = settings.hero || {};
   const video = typeof media.video_url === 'string' && media.video_url.startsWith('https://') ? media.video_url : '';
   const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '/img/hero-banner.webp';
-  const custom = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
-  // No slides chosen in the panel → built-in photo set (operating room, congresses) in the same banner box
-  const slides = custom;
-  const collage = !custom.length && !video && image === '/img/hero-banner.webp';
+  const slides = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
   return (
     <section className={video || slides.length || image ? `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}` : 'hero'}>
       <div className="hero-media" aria-hidden="true">
@@ -123,12 +112,6 @@ export function Hero({ d, h, fp, settings }) {
           </video>
         ) : slides.length ? (
           <HeroSlides slides={slides} />
-        ) : collage ? (
-          <div className="hero-collage">
-            {HERO_COLLAGE.map((x, k) => (
-              <img key={x.f} src={`/img/media/${x.f}-sm.webp`} alt="" style={{ objectPosition: x.focus }} loading={k < 2 ? 'eager' : 'lazy'} fetchPriority={k === 0 ? 'high' : 'auto'} decoding="async" />
-            ))}
-          </div>
         ) : image ? (
           <img src={image} alt="" />
         ) : (
