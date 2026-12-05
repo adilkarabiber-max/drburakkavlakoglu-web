@@ -103,10 +103,8 @@ export function Hero({ d, h, fp, settings }) {
   const video = typeof media.video_url === 'string' && media.video_url.startsWith('https://') ? media.video_url : '';
   const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '/img/hero-banner.webp';
   const slides = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
-  // Nothing chosen in the panel → cut-out portrait (no background) on the page's light background
-  const cutout = !video && !slides.length && image === '/img/hero-banner.webp';
   return (
-    <section className={cutout ? 'hero hero--cutout' : `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}`}>
+    <section className={video || slides.length || image ? `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}` : 'hero'}>
       <div className="hero-media" aria-hidden="true">
         {video ? (
           <video autoPlay muted loop playsInline poster={media.poster_url || slides[0]?.url || image || undefined}>
@@ -114,7 +112,7 @@ export function Hero({ d, h, fp, settings }) {
           </video>
         ) : slides.length ? (
           <HeroSlides slides={slides} />
-        ) : image && !cutout ? (
+        ) : image ? (
           <img src={image} alt="" />
         ) : (
           <HeroLines />
@@ -123,9 +121,6 @@ export function Hero({ d, h, fp, settings }) {
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-in">
         <div className="hero-copy">
-          {cutout ? (
-            <figure className="hero-cut"><img src="/img/doctor-cutout.webp" alt="Prof. Dr. Burak Kavlakoğlu" width="471" height="857" fetchPriority="high" /></figure>
-          ) : null}
           {!(video || slides.length || image) ? (
             <figure className="hero-portrait hero-portrait--banner"><img src="/img/hero-banner.webp" alt="Prof. Dr. Burak Kavlakoğlu ve ameliyat ekibi" width="410" height="250" fetchPriority="high" /></figure>
           ) : null}
