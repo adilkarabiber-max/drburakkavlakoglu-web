@@ -21,6 +21,7 @@ import { pageHref, DEFAULT_ADDRESS } from '@/lib/home-content';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 import BaGallery from '@/components/BaGallery';
 import HeroSlides from '@/components/HeroSlides';
+import { MEDIA_T, MEDIA_GROUPS, MEDIA_HOME } from '@/lib/media';
 import PatientVideos from '@/components/PatientVideos';
 import JourneyFx from '@/components/JourneyFx';
 import { BLOG_TEXT } from '@/lib/blog';
@@ -97,11 +98,20 @@ export function HeroLines() {
   );
 }
 
+const HERO_DEFAULT_SLIDES = [
+  { url: '/img/media/ameliyathane-ekip.webp', focus: '50% 80%', focusM: '50% 30%' },
+  { url: '/img/media/dimer-diabetes-2024-panel.webp', focus: '50% 70%', focusM: '50% 55%' },
+  { url: '/img/media/ibc-oxford-oturum.webp', focus: '50% 34%', focusM: '50% 48%' },
+  { url: '/img/media/ibc-turkiye-summit-2025.webp', focus: '50% 41%', focusM: '50% 52%' },
+];
+
 export function Hero({ d, h, fp, settings }) {
   const media = settings.hero || {};
   const video = typeof media.video_url === 'string' && media.video_url.startsWith('https://') ? media.video_url : '';
   const image = typeof media.image_url === 'string' && media.image_url.startsWith('https://') ? media.image_url : '/img/hero-banner.webp';
-  const slides = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
+  const custom = (Array.isArray(media.slides) ? media.slides : []).filter((x) => typeof x?.url === 'string' && x.url.startsWith('https://')).slice(0, 8);
+  // No slides chosen in the panel → built-in photo set (operating room, congresses) in the same banner box
+  const slides = custom.length || video || image !== '/img/hero-banner.webp' ? custom : HERO_DEFAULT_SLIDES;
   return (
     <section className={video || slides.length || image ? `hero hero--photo${image === '/img/hero-banner.webp' ? ' hero--banner' : ''}` : 'hero'}>
       <div className="hero-media" aria-hidden="true">
@@ -816,6 +826,35 @@ export function ContactV({ locale, d, h, fp, settings, wa, headingTag = 'h2' }) 
           </div>
         </div>
         <HeroForm {...fp} idp="cf" />
+      </div>
+    </section>
+  );
+}
+
+/* Media teaser: four photos from congresses / OR, links to the media page */
+export function MediaTeaser({ locale }) {
+  const t = MEDIA_T[locale] || MEDIA_T.en;
+  const all = MEDIA_GROUPS.flatMap((g) => g.items);
+  const items = MEDIA_HOME.map((f) => all.find((x) => x.f === f)).filter(Boolean);
+  const href = pageHref(locale, 'media');
+  return (
+    <section className="sec" id="media">
+      <div className="wrap stack-xl">
+        <SecHead eyebrow={t.eyebrow} title={t.h} text={t.home}>
+          <Link href={href} className="btn btn--ghost">
+            {t.all} <Icon name="arrow" size={16} />
+          </Link>
+        </SecHead>
+        <ul className="media-teaser">
+          {items.map((x) => (
+            <li key={x.f}>
+              <Link href={href}>
+                <img src={`/img/media/${x.f}-sm.webp`} alt={x[locale] || x.en} loading="lazy" decoding="async" />
+                <span>{x[locale] || x.en}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

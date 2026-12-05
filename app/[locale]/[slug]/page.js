@@ -12,6 +12,8 @@ import { PUBLICATIONS } from '@/lib/publications';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
 import TreatmentPage from '@/components/TreatmentPage';
+import MediaGallery from '@/components/MediaGallery';
+import { MEDIA_T, MEDIA_GROUPS } from '@/lib/media';
 import LegalPage from '@/components/LegalPage';
 import { LEGAL_SLUGS, LEGAL_TITLES, legalKeyFromSlug } from '@/lib/legal';
 import { TREATMENTS, TREATMENT_SLUGS, treatmentKeyFromSlug } from '@/lib/treatments';
@@ -57,6 +59,7 @@ export async function generateMetadata({ params }) {
     about: { title: h.nav.about, description: h.about.p },
     contact: { title: h.nav.contact, description: h.free.p },
     faq: { title: d.faq.h, description: d.faq.items[0][1] },
+    media: { title: MEDIA_T[locale].h, description: MEDIA_T[locale].lead },
   }[key];
   return withSeo({ ...meta, alternates: { canonical: `/${locale}/${slug}`, languages } }, `/${locale}/${slug}`, await getSettings());
 }
@@ -140,6 +143,32 @@ export default async function SlugPage({ params, searchParams }) {
     return (
       <>
         <ContactV locale={locale} d={d} h={h} fp={fp} settings={settings} wa={wa} headingTag="h1" />
+      </>
+    );
+  }
+
+  if (key === 'media') {
+    const t = MEDIA_T[locale];
+    const groups = MEDIA_GROUPS.map((g) => ({
+      key: g.key,
+      title: g.t[locale] || g.t.en,
+      items: g.items.map((x) => ({ src: `/img/media/${x.f}.webp`, thumb: `/img/media/${x.f}-sm.webp`, caption: x[locale] || x.en })),
+    }));
+    return (
+      <>
+        <section className="pagehead">
+          <div className="wrap stack-lg">
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h1 className="h1">{t.h}</h1>
+            <p className="lead">{t.lead}</p>
+          </div>
+        </section>
+        <section className="sec">
+          <div className="wrap">
+            <MediaGallery groups={groups} t={t} />
+          </div>
+        </section>
+        <VideoSection locale={locale} />
       </>
     );
   }

@@ -40,7 +40,7 @@ export default function HeroSlides({ slides }) {
               src={s.url}
               alt=""
               className={MOVES[k % MOVES.length]}
-              style={{ objectPosition: s.focus || 'center' }}
+              style={{ '--fp': s.focus || 'center', '--fpm': s.focusM || s.focus || 'center' }}
               loading={k === 0 ? 'eager' : 'lazy'}
               fetchPriority={k === 0 ? 'high' : 'low'}
               decoding="async"

@@ -3,7 +3,7 @@ import { isLocale, getDict, LOCALES } from '@/lib/i18n';
 import { getHome, residenceOptions } from '@/lib/home-content';
 import { getSettings, whatsappNumber } from '@/lib/settings';
 import { withSeo } from '@/lib/seo';
-import { formProps, Hero, Treatments, WhyUs, Journey, Testimonials, Stats, Quality, ContactV, BeforeAfter, BlogTeaser, VideoSection } from '@/components/Sections';
+import { formProps, Hero, Treatments, WhyUs, Journey, Testimonials, Stats, Quality, ContactV, BeforeAfter, BlogTeaser, VideoSection, MediaTeaser } from '@/components/Sections';
 import BmiCalculator from '@/components/BmiCalculator';
 import { BMI } from '@/lib/bmi';
 import { listCases } from '@/lib/before-after';
@@ -44,6 +44,7 @@ export default async function Home({ params }) {
       <VideoSection locale={locale} />
       <Stats locale={locale} h={h} settings={settings} />
       <Quality h={h} />
+      <MediaTeaser locale={locale} />
       <BmiCalculator L={BMI[locale]} />
       <BeforeAfter locale={locale} d={d} cases={cases} />
       <BlogTeaser locale={locale} d={d} posts={posts} />

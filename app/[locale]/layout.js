@@ -1,3 +1,4 @@
+import { MEDIA_T } from '@/lib/media';
 import { notFound } from 'next/navigation';
 import { LEGAL_KEYS, legalHref } from '@/lib/legal';
 import { treatmentHref } from '@/lib/treatments';
@@ -80,6 +81,7 @@ export default async function SiteLayout({ children, params }) {
   const email = settings.contact?.email || '';
   const address = settings.contact?.address || DEFAULT_ADDRESS;
   const faqHref = pageHref(locale, 'faq');
+  const mediaHref = pageHref(locale, 'media');
   const social = settings.social || {};
   const socialLinks = ['instagram', 'facebook', 'youtube', 'tiktok', 'linkedin'].filter((k) => typeof social[k] === 'string' && social[k].startsWith('https://'));
   // Always-visible buttons; links come from site_settings (social.facebook / social.instagram / contact.whatsapp) once entered
@@ -159,6 +161,7 @@ export default async function SiteLayout({ children, params }) {
               </div>
               <Link href={aboutHref}>{h.nav.about}</Link>
               <Link href={faqHref}>{h.nav.faq}</Link>
+              <Link href={mediaHref}>{MEDIA_T[locale].eyebrow}</Link>
               {hasBlog ? <Link href={`/${locale}/blog`}>{BLOG_TEXT[locale].nav}</Link> : null}
               <Link href={inquiryHref}>{h.nav.ask}</Link>
             </nav>
@@ -201,6 +204,7 @@ export default async function SiteLayout({ children, params }) {
                   <hr />
                   <Link href={aboutHref}>{h.nav.about}</Link>
                   <Link href={faqHref}>{h.nav.faq}</Link>
+              <Link href={mediaHref}>{MEDIA_T[locale].eyebrow}</Link>
                   {hasBlog ? <Link href={`/${locale}/blog`}>{BLOG_TEXT[locale].nav}</Link> : null}
                   <Link href={inquiryHref}>{h.nav.ask}</Link>
                   <Link href={contactHref} className="btn btn--dark btn--block">{h.nav.contact}</Link>
@@ -249,6 +253,7 @@ export default async function SiteLayout({ children, params }) {
                 <strong>{h.footer.links}</strong>
                 <Link href={aboutHref}>{h.nav.about}</Link>
                 <Link href={faqHref}>{h.nav.faq}</Link>
+              <Link href={mediaHref}>{MEDIA_T[locale].eyebrow}</Link>
                 {hasBlog ? <Link href={`/${locale}/blog`}>{BLOG_TEXT[locale].nav}</Link> : null}
                 <Link href={inquiryHref}>{h.nav.ask}</Link>
                 <Link href={contactHref}>{h.nav.contact}</Link>
