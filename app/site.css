@@ -1892,24 +1892,25 @@ html[dir="rtl"] [aria-label$="/ 5"] { direction: ltr; }
   .media-teaser li { flex: 0 0 68%; scroll-snap-align: start; }
 }
 
-/* Banner: soft-blended photo collage across the full screen width. The doctor's two photos sit in the
-   free area left of the enquiry form (positions follow the centred content column); the area behind and
-   right of the form is a soft, blurred continuation so the banner fills the screen without hard seams. */
-.hero-media .hero-blend { position: absolute; inset: 0; width: auto; transform: none; overflow: hidden; --g: max(0px, calc((100% - 1280px) / 2)); --w: min(100%, 1280px); }
-.hero-blend .hb { position: absolute; top: 0; bottom: 0; margin: 0; }
-.hero-blend .hb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-blend .hb-a { left: 0; width: calc(var(--g) + var(--w) * .38); z-index: 1; -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%); mask-image: linear-gradient(90deg, #000 72%, transparent 100%); }
-.hero-blend .hb-b { left: calc(var(--g) + var(--w) * .25); width: calc(var(--w) * .36); z-index: 2; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 66%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 66%, transparent 100%); }
-.hero-blend .hb-c { left: calc(var(--g) + var(--w) * .5); right: 0; z-index: 1; opacity: .75; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%); mask-image: linear-gradient(90deg, transparent 0%, #000 25%); }
-.hero-blend .hb-c img { filter: blur(22px) saturate(1.1); transform: scale(1.12); object-position: 30% 40%; }
-.hero-blend .hb-a img { object-position: 35% 30%; }
-.hero-blend .hb-b img { object-position: 70% 30%; }
+/* Banner: two uncropped photos (natural aspect, never cut at the sides). Soft fades sit only on the
+   background parts of each photo, so the people stay whole; the doctor's photos stay left of the form.
+   Person boxes (x, % of photo width): training centre 17–55 %, Christ Church 60–84 %. */
+.hero-media .hero-blend { position: absolute; inset: 0; width: auto; transform: none; overflow: hidden; --g: max(0px, calc((100% - 1280px) / 2)); --h: 760px; }
+.hero-blend .hb { position: absolute; top: 0; height: var(--h); width: calc(var(--h) * .75); margin: 0; }
+.hero-blend .hb img { height: 100%; width: 100%; max-width: none; object-fit: cover; display: block; }
+.hero-blend .hb-a { left: calc(var(--g) - 20px); z-index: 1; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 58%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 58%, transparent 100%); }
+.hero-blend .hb-b { left: calc(var(--g) - 20px + var(--h) * .278); z-index: 2; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 56%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 56%, #000 88%, transparent 100%); }
+.hero-blend .hb-c { left: calc(var(--g) + 800px); right: 0; width: auto; top: 0; bottom: 0; height: auto; z-index: 1; opacity: .7; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+.hero-blend .hb-c img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; filter: blur(22px) saturate(1.1); transform: scale(1.12); }
+.hero-blend .hb-d { left: 0; width: calc(var(--g) + 80px); top: 0; bottom: 0; height: auto; z-index: 0; opacity: .7; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, #000 70%, transparent 100%); }
+.hero-blend .hb-d img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 40%; filter: blur(22px) saturate(1.1); transform: scale(1.12); }
 @media (max-width: 1000px) {
-  .hero-blend .hb-c { display: none; }
-  .hero-blend .hb-a { width: 56%; -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%); mask-image: linear-gradient(90deg, #000 60%, transparent 100%); }
-  .hero-blend .hb-b { left: auto; right: 0; width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%); mask-image: linear-gradient(90deg, transparent 0%, #000 40%); }
+  .hero-media .hero-blend { --h: 420px; }
+  .hero-blend .hb-d { width: 50%; }
+  .hero-blend .hb-c { left: 50%; z-index: 0; }
+  .hero-blend .hb-a { left: calc(50% - var(--h) * .576); }
+  .hero-blend .hb-b { left: calc(50% - var(--h) * .576 + var(--h) * .278); }
 }
 @media (max-width: 640px) {
-  .hero-blend .hb-a { width: 62%; }
-  .hero-blend .hb-b { width: 62%; }
+  .hero-media .hero-blend { --h: 330px; }
 }
