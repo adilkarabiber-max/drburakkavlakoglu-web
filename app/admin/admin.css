@@ -381,7 +381,7 @@ textarea.inp { resize: vertical; }
 .blog-ed { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
 .blog-main, .blog-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .blog-side { position: sticky; top: 18px; }
-@media (max-width: 1100px) { .blog-ed { grid-template-columns: 1fr; } .blog-side { position: static; } }
+@media (max-width: 1100px) { .blog-ed { display: flex; flex-direction: column; } .blog-side { display: contents; } .blog-side .pub-card { order: -1; } }
 .inp--lg { font-size: 20px; font-weight: 600; color: var(--ink); }
 .slug-row { display: flex; align-items: center; gap: 6px; }
 .slug-row .muted { font-size: 13.5px; white-space: nowrap; }
