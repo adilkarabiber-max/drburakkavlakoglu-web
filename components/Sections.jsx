@@ -506,7 +506,7 @@ export function FreeConsult({ locale, d, h, phone, wa }) {
 
 /* 8 — Quality / certificates */
 // Association logos, same order as quality.certs in every language
-const QLOGOS = ['/img/logos/tcd.webp', '/img/logos/toss.webp', '/img/logos/bmcd.webp', '/img/logos/thpbcd.webp', '/img/logos/essr.webp', '/img/logos/ito.webp'];
+const QLOGOS = ['/img/logos/tcd.webp', '/img/logos/toss.webp', '/img/logos/bmcd.webp', '/img/logos/thpbcd.webp', '/img/logos/essr.webp', '/img/logos/ibc.webp', '/img/logos/ito.webp'];
 export function Quality({ h, card = false }) {
   const grid = (
         <div className="qgrid">
