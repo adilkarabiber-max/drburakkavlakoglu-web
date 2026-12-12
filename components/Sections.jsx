@@ -513,7 +513,7 @@ export function Quality({ h, card = false }) {
           {h.quality.certs.map(([title, by], i) => (
             <div key={title} className="qcard">
               {QLOGOS[i] ? (
-                <span className="qcard-logo qcard-logo--img"><img src={QLOGOS[i]} alt={title} loading="lazy" /></span>
+                <span className={`qcard-logo qcard-logo--img${QLOGOS[i].includes('ibc') ? ' qcard-logo--wide' : ''}`}><img src={QLOGOS[i]} alt={title} loading="lazy" /></span>
               ) : (
                 <span className="qcard-logo qcard-logo--icon">
                   <Icon name="badge" size={36} strokeWidth={1.4} />
