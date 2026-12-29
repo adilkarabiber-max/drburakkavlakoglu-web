@@ -167,7 +167,7 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
             <li><b>Başlık</b> yazın. Adres kendiliğinden oluşur, değiştirmenize gerek yok.</li>
             <li><b>Metni</b> aşağıdaki büyük kutuya yazın ya da Word’den yapıştırın. Paragrafları boş satırla ayırmanız yeterli; ara başlık için satırı seçip <b>H2</b>’ye basabilirsiniz.</li>
             <li>Özet, SEO ve kapak alanlarını boş bırakabilirsiniz; ekibimiz doldurur.</li>
-            <li><b>Onaya gönder</b>’e basın. Düzenlenip çevrildikten sonra yayınlanır. Hazırsa doğrudan <b>Yayınla</b> da diyebilirsiniz.</li>
+            <li><b>Onaya gönder</b>’e basın. Düzenlenip onaylandıktan sonra yayınlanır.</li>
           </ol>
         </details>
         {claudeStart && aiOn && !f.body.trim() ? (
