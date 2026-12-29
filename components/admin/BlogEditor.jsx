@@ -156,9 +156,13 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
   const dc = descCheck(shownDesc);
   const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
   const published = post.status === 'published';
+  // The chosen action is written into a hidden field on click, so it reaches the server even if the browser drops the clicked button from the form data.
+  const intentRef = useRef(null);
+  const pick = (v) => () => { if (intentRef.current) intentRef.current.value = v; };
 
   return (
     <form action={action} className="blog-ed">
+      <input type="hidden" name="intent" ref={intentRef} defaultValue="save" />
       {post.id ? <input type="hidden" name="id" value={post.id} /> : null}
       <div className="blog-main">
         <details className="card ed-guide" open={!post.id}>
@@ -345,24 +349,23 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
           <div className="actions">
             {published ? (
               <>
-                <button className="btn btn--primary" type="submit" name="intent" value="save">Güncelle</button>
-                <button className="btn btn--ghost" type="submit" name="intent" value="unpublish">Yayından kaldır</button>
+                <button className="btn btn--primary" type="submit" onClick={pick('save')}>Güncelle</button>
+                <button className="btn btn--ghost" type="submit" onClick={pick('unpublish')}>Yayından kaldır</button>
               </>
             ) : (
               <>
-                <button className="btn btn--gold" type="submit" name="intent" value="submit">Onaya gönder</button>
+                <button className="btn btn--gold" type="submit" onClick={pick('submit')}>Onaya gönder</button>
                 <button
                   className="btn btn--ghost"
                   type="submit"
-                  name="intent"
-                  value="publish"
                   onClick={(e) => {
-                    if (!window.confirm('Bu makale onaya gönderilmeden doğrudan sitede yayınlanacak. Emin misiniz?\n\nOnay için “Onaya gönder” butonunu kullanın.')) e.preventDefault();
+                    if (!window.confirm('Bu makale onaya gönderilmeden doğrudan sitede yayınlanacak. Emin misiniz?\n\nOnay için “Onaya gönder” butonunu kullanın.')) { e.preventDefault(); return; }
+                    pick('publish')();
                   }}
                 >
                   Onaysız yayınla
                 </button>
-                <button className="btn btn--ghost" type="submit" name="intent" value="save">Taslak kaydet</button>
+                <button className="btn btn--ghost" type="submit" onClick={pick('save')}>Taslak kaydet</button>
               </>
             )}
           </div>
