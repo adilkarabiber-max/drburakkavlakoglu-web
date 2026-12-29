@@ -350,8 +350,18 @@ export default function BlogEditor({ action, post, toLocal, aiOn = false, claude
               </>
             ) : (
               <>
-                <button className="btn btn--gold" type="submit" name="intent" value="publish">Yayınla</button>
-                <button className="btn btn--ghost" type="submit" name="intent" value="submit">Onaya gönder</button>
+                <button className="btn btn--gold" type="submit" name="intent" value="submit">Onaya gönder</button>
+                <button
+                  className="btn btn--ghost"
+                  type="submit"
+                  name="intent"
+                  value="publish"
+                  onClick={(e) => {
+                    if (!window.confirm('Bu makale onaya gönderilmeden doğrudan sitede yayınlanacak. Emin misiniz?\n\nOnay için “Onaya gönder” butonunu kullanın.')) e.preventDefault();
+                  }}
+                >
+                  Onaysız yayınla
+                </button>
                 <button className="btn btn--ghost" type="submit" name="intent" value="save">Taslak kaydet</button>
               </>
             )}
